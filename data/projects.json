@@ -1,0 +1,271 @@
+{
+  "projects": [
+    {
+      "heading": "The future of AI & hardware",
+      "title": "OpenAI x Hardware",
+      "tag": "Concept 2025",
+      "image": "/projects/openai.svg",
+      "gif": "/projects/openai.gif",
+      "slug": "openai",
+      "role": "Product Designer",
+      "timeline": "August - September 2025",
+      "team": [
+        "3 Designers"
+      ],
+      "skills": [
+        "Product Design",
+        "Product Strategy",
+        "Prototyping"
+      ],
+      "clickable": true,
+      "cursor": "case-study",
+      "linkType": "internal"
+    },
+    {
+      "heading": "The world's first AI poker coach",
+      "title": "PokerGPT",
+      "tag": "Shipped 2023",
+      "image": "/projects/pokergpt.svg",
+      "gif": "/projects/pokergpt.gif",
+      "slug": "pokergpt",
+      "role": "Product Designer & Frontend Engineer",
+      "timeline": "May - August 2023",
+      "team": [
+        "1 PM",
+        "2 Engineers",
+        "1 Designer (me!)"
+      ],
+      "skills": [
+        "Product Design",
+        "Frontend Engineering",
+        "User Research"
+      ],
+      "clickable": true,
+      "cursor": "case-study",
+      "linkType": "internal"
+    },
+    {
+      "heading": "Bringing autofill to macOS",
+      "title": "1Password",
+      "tag": "Shipped 2025",
+      "image": "/projects/1password.svg",
+      "gif": "/projects/1password.gif",
+      "slug": "1password",
+      "role": "Product Design Intern",
+      "timeline": "Jan - April 2025",
+      "team": [
+        "Product Manager",
+        "Engineering Manager"
+      ],
+      "skills": [
+        "User Research",
+        "Competitive Analysis",
+        "Prototyping"
+      ],
+      "clickable": true,
+      "cursor": "case-study",
+      "linkType": "internal"
+    },
+    {
+      "heading": "Patent-pending AI",
+      "title": "Royal Bank of Canada",
+      "tag": "Handed off 2024",
+      "image": "/projects/rbc/rbc.svg",
+      "gif": "/projects/rbc/rbc.gif",
+      "slug": "rbc",
+      "url": "/projects/rbc",
+      "role": "Developer, unofficial product designer",
+      "timeline": "May - August 2024",
+      "team": [
+        "1 Business Analyst",
+        "1 Data Engineer",
+        "2 Engineers"
+      ],
+      "skills": [
+        "Product Strategy",
+        "Full Stack Engineering",
+        "Pitching & Storytelling"
+      ],
+      "clickable": true,
+      "cursor": "overview",
+      "linkType": "internal"
+    },
+    {
+      "heading": "Innovation management for Fortune 500s",
+      "title": "Earth",
+      "tag": "Shipped 2023",
+      "image": "/projects/earth.svg",
+      "gif": "/projects/earth.gif",
+      "slug": "earth",
+      "role": "Product Designer & Frontend Engineer",
+      "timeline": "Jan - Dec 2023",
+      "team": [
+        "1 PM",
+        "2 Engineers",
+        "1 Designer (me!)"
+      ],
+      "skills": [
+        "Product Design",
+        "Frontend Engineering",
+        "User Research"
+      ],
+      "clickable": true,
+      "cursor": "case-study",
+      "linkType": "internal"
+    },
+    {
+      "heading": "Application tracking on LinkedIn",
+      "title": "LinkedIn",
+      "tag": "Pitched 2024",
+      "image": "/projects/linkedin.svg",
+      "gif": "/projects/linkedin.gif",
+      "slug": "linkedin",
+      "role": "Product Strategist & Designer",
+      "timeline": "Jan - Feb 2024",
+      "team": [
+        "Only me!"
+      ],
+      "skills": [
+        "Product Strategy",
+        "User Research",
+        "Prototyping"
+      ],
+      "clickable": true,
+      "cursor": "case-study",
+      "linkType": "internal"
+    },
+    {
+      "heading": "The future of software development",
+      "title": "Cognition AI",
+      "tag": "Contract 2026",
+      "image": "/projects/cognition/cognition.png",
+      "gif": "/projects/cognition/cognition.png",
+      "slug": "cognition",
+      "role": "Product Design Contractor",
+      "timeline": "Feb - May 2026",
+      "team": [
+        "Joseph Zhang, Bennett Huffman"
+      ],
+      "skills": [
+        "Product Design",
+        "Systems Thinking"
+      ],
+      "clickable": true,
+      "cursor": "site",
+      "linkType": "external",
+      "url": "https://devin.ai/"
+    },
+    {
+      "heading": "Making 0-1 building for everyone",
+      "title": "Hack Western 12",
+      "tag": "Shipped 2025",
+      "image": "/projects/hackwestern/hackwestern.svg",
+      "gif": "/projects/hackwestern/hackwestern.gif",
+      "slug": "hackwestern",
+      "url": "https://hackwestern.com",
+      "role": "Product Designer",
+      "timeline": "Jan - Dec 2025",
+      "team": [
+        "1 PM",
+        "2 Engineers",
+        "1 Designer (me!)"
+      ],
+      "skills": [
+        "Product Design",
+        "Frontend Engineering",
+        "User Research"
+      ],
+      "clickable": true,
+      "cursor": "site",
+      "linkType": "external"
+    },
+    {
+      "heading": "A dating app, but for professional connections",
+      "title": "Chattin",
+      "tag": "Shipped 2024",
+      "image": "/projects/chattin/chattin.svg",
+      "gif": "/projects/chattin/chattin.gif",
+      "slug": "chattin",
+      "url": "https://startchattin.vercel.app",
+      "role": "Founder & Product Designer",
+      "timeline": "May - July 2024",
+      "team": [
+        "Only me!"
+      ],
+      "skills": [
+        "Product Design",
+        "Marketing",
+        "Full Stack Engineering"
+      ],
+      "clickable": true,
+      "cursor": "site",
+      "linkType": "external"
+    },
+    {
+      "heading": "The face of an emerging biotech startup",
+      "title": "Biogenesis",
+      "tag": "Shipped 2024",
+      "image": "/projects/biogenesis/biogenesis.svg",
+      "gif": "/projects/biogenesis/biogenesis.gif",
+      "slug": "biogenesis",
+      "url": "https://mybiogenesis.com",
+      "role": "Founder & Product Designer",
+      "timeline": "May - July 2024",
+      "team": [
+        "Only me!"
+      ],
+      "skills": [
+        "Product Design",
+        "Marketing",
+        "Full Stack Engineering"
+      ],
+      "clickable": true,
+      "cursor": "site",
+      "linkType": "external"
+    },
+    {
+      "heading": "Mobile-first for Figma",
+      "title": "Figma",
+      "tag": "Concept 2025",
+      "image": "/projects/figma/figma.svg",
+      "gif": "/projects/figma/figma.mp4",
+      "slug": "figma",
+      "role": "Product Designer",
+      "timeline": "October 2025",
+      "team": [
+        "Emmi Wu",
+        "Christina Raganit",
+        "Angelina Cao"
+      ],
+      "skills": [
+        "Product Design",
+        "User Research",
+        "Prototyping"
+      ],
+      "cursor": "case-study",
+      "clickable": true,
+      "linkType": "internal"
+    },
+    {
+      "heading": "Novel consumer AI experiences",
+      "title": "Amazon Alexa+",
+      "tag": "Contract 2025",
+      "image": "/projects/alexa/alexa.svg",
+      "gif": "/projects/alexa/alexa.mp4",
+      "slug": "alexa",
+      "role": "Product Designer & Engineer",
+      "timeline": "Nov 2025 - Jan 2026",
+      "team": [
+        "Dean Dijour, Michael Kim"
+      ],
+      "skills": [
+        "Product Strategy",
+        "Product Design",
+        "Prototyping"
+      ],
+      "clickable": true,
+      "cursor": "overview",
+      "linkType": "internal"
+    }
+  ]
+}

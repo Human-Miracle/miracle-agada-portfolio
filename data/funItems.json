@@ -1,0 +1,113 @@
+{
+  "i": [
+    {
+      "title": "ASL Translator",
+      "description": "Sign language translator",
+      "tag": "Personal Project",
+      "image": "/fun/asl.png",
+      "link": "https://github.com/rachelchxn/asl-translator-deployed",
+      "data": "github"
+    },
+    {
+      "title": "MiracleAI",
+      "description": "AI chatbot of myself with stable diffusion",
+      "tag": "Client Project",
+      "image": "/fun/miracleai.png",
+      "link": "https://www.onova.io/innovation-insights/rachelai-a-behind-the-scenes-look-at-creating-a-virtual-ai-chatbot-in-24-hours#the-impact-of-rachelai",
+      "data": "blog"
+    },
+    {
+      "title": "bubbl",
+      "description": "App for spontaneous hangouts",
+      "tag": "1st place @ UXL designathon 2024",
+      "image": "/fun/bubbl.png",
+      "link": "https://drive.google.com/file/d/1AK_tyewVfWShq_pyKfeYv-6P3nHvEd1E/view",
+      "data": "video"
+    },
+    {
+      "title": "infu",
+      "description": "AI device to never forget people",
+      "tag": "2nd place @ Hack Western 10",
+      "image": "/fun/infu.mp4",
+      "aspectRatio": 0.700704,
+      "link": "https://devpost.com/software/infu",
+      "data": "devpost"
+    },
+    {
+      "title": "empa",
+      "description": "Real-time emotion-mapping",
+      "tag": "1st place @ Shehacks 2024",
+      "image": "/fun/empa.png",
+      "link": "https://devpost.com/software/empa",
+      "data": "devpost"
+    },
+    {
+      "title": "Visionary",
+      "description": "Eye-tracking device for eye health",
+      "tag": "Best Eye-Tracking Hack @ Hack the North 2023",
+      "image": "/fun/visionary.png",
+      "link": "https://devpost.com/software/visionary-bzvo5p",
+      "data": "devpost"
+    },
+    {
+      "title": "dataquest",
+      "description": "Machine learning and data analysis for hotels",
+      "tag": "1st place @ Dataquest 2024",
+      "image": "/fun/dataquest.png",
+      "link": "https://devpost.com/software/the-best-solution",
+      "data": "devpost"
+    },
+    {
+      "title": "TL;DW",
+      "description": "Youtube video to organized notes",
+      "tag": "Best Cohere Hack @ UofTHacks X",
+      "image": "/fun/tldw.png",
+      "link": "https://devpost.com/software/tldw-too-long-didn-t-watch",
+      "data": "devpost"
+    },
+    {
+      "title": "Zensphere",
+      "description": "AI Chrome extension mental health",
+      "tag": "Best Health Hack @ Methacks 2024",
+      "image": "/fun/zensphere.png",
+      "link": "https://devpost.com/software/zensphere",
+      "data": "devpost"
+    },
+    {
+      "title": "init",
+      "description": "Collaborative vibe coding",
+      "tag": "Hack the 6ix 2024",
+      "image": "/fun/init.mp4",
+      "aspectRatio": 1.776667,
+      "link": "https://devpost.com/software/init-gaxp0c",
+      "data": "devpost"
+    },
+    {
+      "title": "trailo",
+      "description": "AI trail generator app",
+      "tag": "Design Project",
+      "image": "/fun/trailo.mp4",
+      "aspectRatio": 0.830556,
+      "link": "https://x.com/racheljychen/status/1945714684721533250",
+      "data": "twitter"
+    },
+    {
+      "title": "AI doc editor",
+      "description": "Cursor for document editing",
+      "tag": "Concept",
+      "image": "/fun/cursordocediting.mp4",
+      "aspectRatio": 1.162963,
+      "link": "https://x.com/racheljychen/status/1941619198309896654",
+      "data": "twitter"
+    },
+    {
+      "title": "Hack Western 12",
+      "description": "Making hacking for everyone",
+      "tag": "Hackathon",
+      "image": "/fun/hw.mp4",
+      "aspectRatio": 1,
+      "link": "https://hackwestern.com/",
+      "data": "site"
+    }
+  ]
+}

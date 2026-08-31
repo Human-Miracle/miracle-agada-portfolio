@@ -1,0 +1,1904 @@
+{
+  "openai": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "What should OpenAI build as their first AI device?"
+        },
+        {
+          "type": "p",
+          "content": "As a team of 3 product designers, our goal was to land on a clear vision within 7 weeks."
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Product Strategy",
+            "Thinking broadly about OpenAI, the AI landscape, and exploring widely in the solution space.",
+            "Prototyping & Testing",
+            "Going wide in ideation and rapidly testing concepts with users.",
+            "Iterating with Feedback",
+            "Continuously iterating on concepts and validating product decisions."
+          ]
+        },
+        {
+          "type": "h4",
+          "content": "Problem"
+        },
+        {
+          "type": "h2",
+          "content": "ChatGPT is at the top of the of the stack."
+        },
+        {
+          "type": "p",
+          "content": "ChatGPT is an app, at the top of this technology stack. That’s a risky place to be because it means leaves OpenAI at the mercy of the lower layers, like the platform, the operating system, and the hardware."
+        },
+        {
+          "type": "image",
+          "content": "/projects/openai/1-problem.svg"
+        },
+        {
+          "type": "p",
+          "content": "Apple and Google are building their own consumer AI ecosystems, but with the advantage of being able to control the entire stack."
+        },
+        {
+          "type": "p",
+          "content": "However, OpenAI is currently dominating consumer AI, and Apple has recently dropped the ball on their Apple Intelligence integrations. This creates an opportunity for OpenAI to build an AI device and capture consumers in their own ecosystem."
+        },
+        {
+          "type": "h4",
+          "content": "Opportunity"
+        },
+        {
+          "type": "h2",
+          "content": "Memory as the core of OpenAI’s device ecosystem."
+        },
+        {
+          "type": "p",
+          "content": "Memory should be OpenAI’s new moat. LLMs are becoming commoditized, but personalization and context are the new differentiators. With hardware, OpenAI will benefit from:"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Independence",
+            "No longer at the mercy of the lower layers",
+            "Ecosystem lock-in",
+            "Capture users with a tightly-integrated experience like Apple does today",
+            "New input modalities",
+            "A device that can see, hear, and remember in ways an app can't"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "title": "Solution",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Tomo: the AI device that remembers so you don’t have to..."
+        },
+        {
+          "type": "p",
+          "content": "A pin and pendant wearable, serving as a camera and microphone on-the-go."
+        },
+        {
+          "type": "image",
+          "content": "/projects/openai/2-tomo.png"
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": "...powering Moments, logging memories in your everyday life in ChatGPT."
+        },
+        {
+          "type": "p",
+          "content": "Moments is a new atomic unit in ChatGPT, logging all the events, conversations, and solo adventures captured with Tomo."
+        },
+        {
+          "type": "video",
+          "content": "/projects/openai/moments.mp4"
+        }
+      ]
+    },
+    {
+      "id": "core flows",
+      "title": "Core Flows",
+      "content": [
+        {
+          "type": "demo",
+          "content": "/projects/openai/cf-smart-prompt.mp4",
+          "caption": "Smart prompts, in-the-moment",
+          "subcaption": "Get prompts relevant to you in-the-moment, with Tomo."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/openai/cf-chat-context.mp4",
+          "caption": "Chat with real-time context",
+          "subcaption": "ChatGPT can now respond to you with understanding of your real life."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/openai/cf-moments.mp4",
+          "caption": "Look back on your moments",
+          "subcaption": "In the new Moments page, you can look back on everything that’s happened, catagorized by context."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/openai/cf-apartmoment.mp4",
+          "caption": "Review a specific moment",
+          "subcaption": "Tap into each moment to see all the important things that happened."
+        },
+        {
+          "type": "h3",
+          "content": "Onboarding to Tomo"
+        },
+        {
+          "type": "p",
+          "content": "Designing for an experience that will show users how Moments work and the immediate value of Tomo."
+        },
+        {
+          "type": "video",
+          "content": "/projects/openai/onboarding.mp4"
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Research",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Researching the AI landscape and current devices on the market"
+        },
+        {
+          "type": "p",
+          "content": "We went deep into understanding OpenAI, and the world of consumer AI, agents, trends, and more. We researched existing devices and tried some out ourselves!"
+        },
+        {
+          "type": "image",
+          "content": "/projects/openai/4-ai-rabbit-hole.png"
+        }
+      ]
+    },
+    {
+      "id": "exploring-form-factors",
+      "title": "Exploring Form Factors",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Exploring product direction and form factor"
+        },
+        {
+          "type": "p",
+          "content": "We explored product direction and form factor, and designed for an experience that will show users how Moments work and the immediate value of Tomo."
+        },
+        {
+          "type": "h4",
+          "content": "Strategic Directions"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Productivity Tools",
+            "Targeting students, massive AI adopters, with a familiar form factor.",
+            "Home Devices",
+            "A less competitive space with fewer constraints on battery life and data plans.",
+            "Wearables",
+            "On-the-go form factors fit for mass adoption."
+          ]
+        },
+        {
+          "type": "image",
+          "content": "/projects/openai/5-form-factor.png"
+        },
+        {
+          "type": "h4",
+          "content": "Why Tomo?"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Enhances ChatGPT",
+            "Leverages the app’s large and fast-growing user base.",
+            "Leverages OpenAI’s strengths",
+            "Taps into OpenAI’s unique strengths of strong foundational models, memory, and agents.",
+            "Easier to scale",
+            "Much cheaper to build and easier to scale than glasses, watches etc."
+          ]
+        },
+        {
+          "type": "image",
+          "content": "/projects/openai/7-why-tomo.png"
+        }
+      ]
+    },
+    {
+      "id": "prototyping and testing",
+      "title": "Prototyping and Testing",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Prototyping interfaces for real-world memory"
+        },
+        {
+          "type": "p",
+          "content": "We explored a ton of concepts for these 3 strategic directions, here are select few of them:"
+        },
+        {
+          "type": "double-demo",
+          "content": [
+            "/projects/openai/exp1-prompt.mp4",
+            "/projects/openai/exp2-bg-mode.mp4"
+          ],
+          "caption": "ChatGPT Feature Power-ups",
+          "subcaption": "Using real-life context to enhance existing features in the app"
+        },
+        {
+          "type": "double-demo",
+          "content": [
+            "/projects/openai/exp3-decons-ar.mp4",
+            "/projects/openai/exp4-transcript.mp4"
+          ],
+          "caption": "In-the-moment Canvas",
+          "subcaption": "Exploring interfaces focused on real-time assistance"
+        },
+        {
+          "type": "double-demo",
+          "content": [
+            "/projects/openai/exp5-stories.mp4",
+            "/projects/openai/exp6-timeline.mp4"
+          ],
+          "caption": "Memory-centered UI",
+          "subcaption": "Focusing on helping users look back on their day"
+        },
+        {
+          "type": "h3",
+          "content": "Testing and iterating with feedback!"
+        },
+        {
+          "type": "p",
+          "content": "We got users to try these prototypes, observed how they used them, how they felt, and got tons of valuable feedback."
+        },
+        {
+          "type": "video",
+          "content": "/projects/openai/user-testing.mp4",
+          "border": false
+        },
+        {
+          "type": "h4",
+          "content": "Key User Insights"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Memory for recall, not reliving",
+            "People want to look back and remembering important things, rather than re-experiencing them.",
+            "Surface relevant suggestions",
+            "Users want personalized prompts, reminders, and tasks—both in the moment and as a recap at the end of their day."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Design Decisions",
+      "title": "Design Decisions",
+      "content": [
+        {
+          "type": "h2",
+          "content": "We identified the most intuitive way to bring this feature to life."
+        },
+        {
+          "type": "p",
+          "content": "With insights and iteration from prototyping and testing, we got to thinking how a  clear, intuitive solution could be integrated within the existing ChatGPT ecosystem."
+        },
+        {
+          "type": "image",
+          "content": "/projects/openai/systems-thinking.svg"
+        },
+        {
+          "type": "h4",
+          "content": "Where we landed"
+        },
+        {
+          "type": "h2",
+          "content": "Insight 1: Memory for recall, not reliving"
+        },
+        {
+          "type": "2col-demo",
+          "content": [
+            "/projects/openai/ins-chat-context.mp4",
+            "/projects/openai/ins-moment-page.png"
+          ],
+          "caption": [
+            "Moments as chat context",
+            "Moments log as a new page"
+          ],
+          "subcaption": [
+            "People want to look back and remembering important things, rather than re-experiencing them.",
+            "Users want personalized prompts, reminders, and tasks—both in the moment and as a recap at the end of their day."
+          ]
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": "Insight 2: Surface relevant suggestions"
+        },
+        {
+          "type": "2col-demo",
+          "content": [
+            "/projects/openai/ins-prompt.png",
+            "/projects/openai/ins-moment-prompt.mp4"
+          ],
+          "caption": [
+            "Smart prompts in-the-moment",
+            "Smart Prompts for every moment"
+          ],
+          "subcaption": [
+            "We want to give users relevant prompts with real-time context, in a less invasive way than our initial exploration.",
+            "With prompts for every moment, users can look back on their day and get smart suggestions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hardware-constraints",
+      "title": "Designing for Hardware Constraints",
+      "content": [
+        {
+          "type": "h2",
+          "content": "A device that is light-weight and always-recording isn’t possible, yet."
+        },
+        {
+          "type": "p",
+          "content": "We researched a bunch of products and found that high-quality camera recording doesn’t last more than a few hours."
+        },
+        {
+          "type": "image",
+          "content": "/projects/openai/research-devices.png"
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "p",
+          "content": "So we had to ask:"
+        },
+        {
+          "type": "quote",
+          "content": "How do we maximize memory despite constraints of camera battery life?"
+        },
+        {
+          "type": "h4",
+          "content": "Constraining the experience"
+        },
+        {
+          "type": "h2",
+          "content": "Context-based Capture"
+        },
+        {
+          "type": "p",
+          "content": "In this case, Tomo would use real-time cues to choose when to record, balancing battery with context capture."
+        },
+        {
+          "type": "image",
+          "content": "/projects/openai/context-based.png"
+        },
+        {
+          "type": "h4",
+          "content": "Considerations"
+        },
+        {
+          "type": "demo",
+          "content": "/projects/openai/cons-1.png",
+          "border": false,
+          "caption": "How do we communicate rationale for recording?",
+          "subcaption": "We could use a notification to let users know why Tomo is recording."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/openai/cons-2.png",
+          "border": false,
+          "caption": "Can AI detect when to record?",
+          "subcaption": "We found that with transcripts alone, AI is pretty good at identifying moments worth recording."
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": "Manual Capture"
+        },
+        {
+          "type": "p",
+          "content": "In this case, the user is always manually pressing or holding down the button to capture images and videos."
+        },
+        {
+          "type": "image",
+          "content": "/projects/openai/manual-capture.png"
+        },
+        {
+          "type": "h4",
+          "content": "Considerations"
+        },
+        {
+          "type": "demo",
+          "content": "/projects/openai/cons-3.png",
+          "border": false,
+          "caption": "How do we remind users to record?",
+          "subcaption": "We could have a subtle on-device indicator to remind users to record at specific moments with non-visual cues."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/openai/cons-4.png",
+          "border": false,
+          "caption": "What does a less visual interface look like?",
+          "subcaption": "We could use icons to represent moments without visual captures, and pull context from other sources, like LinkedIn headshots for coffee chats."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/openai/cons-5.png",
+          "border": false,
+          "caption": "How do we deal with imperfect captures?",
+          "subcaption": "We can use AI to enhance captures, like making shots more flattering, or making blurry photos clearer."
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": "Trading memory for privacy"
+        },
+        {
+          "type": "p",
+          "content": "With manual capture, we’re making this tradeoff of less memory captured for more user privacy. This is something we should lean into as a strength. Privacy really matters to users, and we want to make it a deliberate design decision that helps us gain trust with users and lowers the barrier to entry of using a product like this."
+        },
+        {
+          "type": "image",
+          "content": "/projects/openai/memory-vs-privacy.png"
+        },
+        {
+          "type": "quote",
+          "content": "This is a trade-off that we're willing to make for mass adoption."
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "Reflection",
+      "content": [
+        {
+          "type": "h2",
+          "content": "What I learned"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Social signals matter.",
+            "We can't design just for the user, but also for those who will be around them and perceive them. What does Tomo imply for social settings? How can we design hardware for self-expression?",
+            "Think in systems.",
+            "It's not just about designing an amazing feature, but how it fits into the existing system, and how it fits into users' mental models."
+          ]
+        }
+      ]
+    }
+  ],
+  "earth": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Onova's hackathons are facilitated by 3rd party platforms that are too disconnected, hindering organizer workflows and participant experience."
+        },
+        {
+          "type": "p",
+          "content": "Onova is an innovation consultancy that hosts large-scale, internal hackathons for some of the world's largest companies (like Capgemini, BMO, and McDonald’s!). However, navigating the hackathon logistical ecosystem was painful. For every client hackathon, various 3rd party platforms were pieced together by Onova’s event-organizing team to fulfill all the event requirements."
+        },
+        {
+          "type": "h4",
+          "content": "Solution"
+        },
+        {
+          "type": "h2",
+          "content": "Earth: An all-in-one platform for hosting large-scale hybrid hackathons."
+        },
+        {
+          "type": "p",
+          "content": "Earth is a unified platform that allows Onova to host large-scale hybrid hackathons. From registration and  team-formation, to project submission and judging, Earth supports every step of the hackathon lifecycle."
+        },
+        {
+          "type": "h2",
+          "content": "Here are some of the key flows on Earth..."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/earth/home-page.mp4",
+          "caption": "Customizable event home page with CMS"
+        },
+        {
+          "type": "demo",
+          "content": "/projects/earth/create-team.mp4",
+          "caption": "Create teams and invite members"
+        },
+        {
+          "type": "demo",
+          "content": "/projects/earth/admin-dashboard.mp4",
+          "caption": "Admin dashboard for event organizers"
+        },
+        {
+          "type": "h4",
+          "content": "Outcomes"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "8,000+ users",
+            "from Fortune 500 companies",
+            "7+ events",
+            "supported end-to-end",
+            "97% of users",
+            "would recommend Earth to a friend"
+          ]
+        },
+        {
+          "type": "h4",
+          "content": "Serving companies like..."
+        },
+        {
+          "type": "image",
+          "content": "/projects/earth/2-companies.png"
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "initial-findings",
+      "title": "Initial Findings",
+      "content": [
+        {
+          "type": "h2",
+          "content": "The lack of cohesion between platforms used to run events made the experience confusing and frustrating."
+        },
+        {
+          "type": "p",
+          "content": "With my stakeholders and PM, we used past survey data to identify key pain points throughout the event journey, setting a clear direction for our new product and the problems to focus on solving."
+        },
+        {
+          "type": "image",
+          "content": "/projects/earth/3-painpoints.svg"
+        }
+      ]
+    },
+    {
+      "id": "design-system",
+      "title": "Design System",
+      "content": [
+        {
+          "type": "h2",
+          "content": "I built a design system to support our rapid product development."
+        },
+        {
+          "type": "p",
+          "content": "When I came onto this project, the existing system was not built for scale. I started by working with the team to identify brand keywords, which were used to set a moodboard to guide the visual direction. In this brainstorming process, we kept 2 key considerations in mind:"
+        },
+        {
+          "type": "image",
+          "content": "/projects/earth/4-moodboard.svg"
+        },
+        {
+          "type": "p",
+          "content": ""
+        },
+        {
+          "type": "p",
+          "content": "With the brand vision and considerations, I went on to develop a simple design system to streamline the development of the core product features and allow for consistency across the platform."
+        },
+        {
+          "type": "image",
+          "content": "/projects/earth/5-design-system.svg"
+        }
+      ]
+    },
+    {
+      "id": "live-dashboard",
+      "title": "Live Dashboard",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Participants need a place that acts as the home page for their hackathon experience."
+        },
+        {
+          "type": "p",
+          "content": "To solve the problem of users having difficulty navigating the sites and information during the hackathons, I worked on providing a centralized system for participants to access all things related to the event. I joined the team early on to take over from the previous designer, so this process began with identifying areas of improvement from the previous design.I explored new layouts and presented alternatives to the internal team. These focused on displaying the core features of the page and improving on the problems of the use of space and hierarchy."
+        },
+        {
+          "type": "image",
+          "content": "/projects/earth/6-layout.svg"
+        },
+        {
+          "type": "h4",
+          "content": "Fixing the scroll challenge!"
+        },
+        {
+          "type": "p",
+          "content": "A challenge we encountered was designing the page in a way that would allow for the most important content to be presented at the top without disrupting the flow for users to get the content they are looking for."
+        },
+        {
+          "type": "image",
+          "content": "/projects/earth/7-scroll-challenge.svg"
+        },
+        {
+          "type": "p",
+          "content": "Our solution was a simple collapse and expand toggle to allow users to hide the 'important but not constantly used' header to get to the information they want to see."
+        },
+        {
+          "type": "video",
+          "content": "/projects/earth/8-final.mov"
+        }
+      ]
+    },
+    {
+      "id": "beta-launch",
+      "title": "Beta Launch & Testing",
+      "content": [
+        {
+          "type": "h2",
+          "content": "We went live with Earth at a real student hackathon."
+        },
+        {
+          "type": "p",
+          "content": "During the hackathon, I conducted user interviews, gathering valuable feedback to inform our next steps in Earth’s development process. We were able to test the platform with real users and get feedback on the platform. We were able to make changes based on the feedback and improve the platform."
+        },
+        {
+          "type": "image",
+          "content": "/projects/earth/9-beta-launch.svg"
+        }
+      ]
+    },
+    {
+      "id": "iterating",
+      "title": "Iterating with Insights",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Key Finding: Users are not discovering the live dashboard."
+        },
+        {
+          "type": "p",
+          "content": "From user interviews and Google Analytics data, we found that users are not finding their way to the 'Live Now' dashboard page and that the 'Team & Submission' page name could be improved for clarity."
+        },
+        {
+          "type": "image",
+          "content": "/projects/earth/10-nav-problem.svg"
+        },
+        {
+          "type": "p",
+          "content": "I identified that there was a lot of room for improvement in the overall architecture of Earth that would make navigation clearer and more intuitive for users, while also solving the clients' need to have private and public content pages."
+        },
+        {
+          "type": "image",
+          "content": "/projects/earth/11-info-arch.svg"
+        },
+        {
+          "type": "p",
+          "content": ""
+        },
+        {
+          "type": "p",
+          "content": "With the new structure, page naming, and visual changes to the navigation bar, we saw a massive improvement in the discovery of the live dashboard page at our next event (the big launch!)"
+        },
+        {
+          "type": "image",
+          "content": "/projects/earth/12-nav-results.svg"
+        }
+      ]
+    },
+    {
+      "id": "big-launch",
+      "title": "The Big Launch!",
+      "content": [
+        {
+          "type": "h2",
+          "content": "We launched Earth at the Capgemini x Google Cloud Gen AI Hackathon 2023."
+        },
+        {
+          "type": "p",
+          "content": "Our official launch for Earth served Capgemini and Google Cloud's partnered Gen AI Hackathon event with participation from over 1000 employees from these companies!"
+        },
+        {
+          "type": "video",
+          "content": "/projects/earth/13-launch.mp4"
+        },
+        {
+          "type": "p",
+          "content": ""
+        },
+        {
+          "type": "p",
+          "content": "With Earth, we were able to facilitate a successful event that met our client's business goals:"
+        },
+        {
+          "type": "image",
+          "content": "/projects/earth/14-goals.svg"
+        },
+        {
+          "type": "p",
+          "content": "The success of this hackathon sparked the beginning of a long-term business relationship and recurring events for the future."
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "Reflection",
+      "content": [
+        {
+          "type": "h2",
+          "content": "What I learned"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Build fast, iterate faster.",
+            "Startups don't wait for the perfect product. They build, test, and iterate. We needed to be able to build and test quickly to get feedback and improve the product.",
+            "Design and development are not separate disciplines.",
+            "A lot of my time was spent developing the front-end of the product. By understanding how the product was built, I was able to make more informed design decisions and ship faster"
+          ]
+        }
+      ]
+    }
+  ],
+  "pokergpt": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "What if we leveraged AI to provide personalized poker coaching to beginner to intermediate players?"
+        },
+        {
+          "type": "p",
+          "content": "There is no convenient and low-cost solution to support beginner to intermediate poker players in their learning. This gap in the market for beginner-friendly, intuitive poker agents, was the starting point for PokerGPT."
+        },
+        {
+          "type": "h4",
+          "content": "Solution"
+        },
+        {
+          "type": "h2",
+          "content": "PokerGPT: An AI-powered poker coach providing tailored feedback and analysis."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/pokergpt/formation.mp4",
+          "caption": "Set Game Formation with an intuitive modal"
+        },
+        {
+          "type": "demo",
+          "content": "/projects/pokergpt/chat.mp4",
+          "caption": "Ask poker questions and get structured responses"
+        },
+        {
+          "type": "demo",
+          "content": "/projects/pokergpt/handhistory.mp4",
+          "caption": "Easily input hand history with a template"
+        },
+        {
+          "type": "h4",
+          "content": "Outcomes"
+        },
+        {
+          "type": "p",
+          "content": "PokerGPT is live and has been making waves in the Toronto poker community."
+        },
+        {
+          "type": "image",
+          "content": "/projects/pokergpt/2-outcomes.svg"
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "initial-observations",
+      "title": "Initial Observations",
+      "content": [
+        {
+          "type": "h2",
+          "content": "There is no convenient and low-cost solution to support beginner to intermediate poker players in their learning."
+        },
+        {
+          "type": "p",
+          "content": "Poker solvers are hard to interpret and usually require pros, like coaches, to extract useful insights. Initial discussions with casual to semi-professional poker players and discovery led us to uncover 2 key pain points:"
+        },
+        {
+          "type": "h4",
+          "content": "Pain Points"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "1. Solvers are hard to use",
+            "Poker solvers are hard to interpret and usually require pros, like coaches, to extract useful insights.",
+            "2. Coaching is not accessible",
+            "Poker coaching is expensive and generally not accessible or convenient."
+          ]
+        },
+        {
+          "type": "quote",
+          "content": "Key Insight: Some players are prompting ChatGPT in a way to get hand analysis, pot odds, game feedback, and playing strategies!"
+        },
+        {
+          "type": "p",
+          "content": "These pain points were not exactly surprising to us since we knew what the market looked like at that moment: crazy complex poker solvers, courses and bootcamps that are time and money-intensive, and coaches that cost an arm and a leg. However, these user insights validated our solution and unique position in the market, as well as validated large language models as a tool for poker learning."
+        }
+      ]
+    },
+    {
+      "id": "market-research",
+      "title": "Market Research",
+      "content": [
+        {
+          "type": "image",
+          "content": "/projects/pokergpt/3-market-position.svg"
+        },
+        {
+          "type": "h4",
+          "content": "Poker Solvers"
+        },
+        {
+          "type": "p",
+          "content": "Platforms like GTO Wizard, Deepsolver, and more recently, Ruse AI provide interfaces to complex mathematical models to calculate hand analysis, pot odds, and Game Theory Optimal (GTO) strategies. These tools are robust but often require a solid understanding of poker theory to interpret and apply effectively, making them less suitable for beginners or intermediate players."
+        },
+        {
+          "type": "h4",
+          "content": "Courses & Bootcamps"
+        },
+        {
+          "type": "p",
+          "content": "Poker bootcamps and online courses provide structured learning for players at various stages of their poker journey. However, they are also costly and require a lot of time commitment, which is often not what beginner/casual players are looking for."
+        },
+        {
+          "type": "h4",
+          "content": "Personal Coaching"
+        },
+        {
+          "type": "p",
+          "content": "One-on-one personalized coaching can be highly effective in improving poker skills. however, it often requires a significant time investment for sessions, homework, and study, and a huge cost investment as coaches generally go for hundreds of dollars per hour of coaching."
+        },
+        {
+          "type": "p",
+          "content": ""
+        },
+        {
+          "type": "p",
+          "content": ""
+        },
+        {
+          "type": "quote",
+          "content": "How might we create an intuitive, convenient, and personalized experience for building poker skills?"
+        }
+      ]
+    },
+    {
+      "id": "becoming-my-users",
+      "title": "Becoming My Users",
+      "content": [
+        {
+          "type": "h2",
+          "content": "I didn't know how to play poker... so I learned!"
+        },
+        {
+          "type": "p",
+          "content": "Starting with Youtube videos, playing online, and I started to learn the basics and eventually threw in (and lost) a few hundred dollars."
+        },
+        {
+          "type": "image",
+          "content": "/projects/pokergpt/5-learning.png"
+        }
+      ]
+    },
+    {
+      "id": "competitor-research",
+      "title": "Competitor Research",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Competitor interfaces are highly complex and not beginner-friendly"
+        },
+        {
+          "type": "image",
+          "content": "/projects/pokergpt/6-competitors.svg"
+        },
+        {
+          "type": "p",
+          "content": "The current poker solvers on the market are highly complex and mathematical - great for the serious poker people, but not for those who want a way to casually learn and improve their performance."
+        }
+      ]
+    },
+    {
+      "id": "design-process",
+      "title": "Design Process",
+      "content": [
+        {
+          "type": "h2",
+          "content": "A poker-tailored chatbot, with bespoke features for poker players."
+        },
+        {
+          "type": "p",
+          "content": "The concept of an AI chatbot for poker solving had already been validated by our initial user research, but this also led us to another problem..."
+        },
+        {
+          "type": "p",
+          "content": ""
+        },
+        {
+          "type": "h3",
+          "content": "How might we provide a better poker learning experience than ChatGPT?"
+        },
+        {
+          "type": "p",
+          "content": "I started by exploring a design for a more structured and visual interface tailored to poker analysis responses."
+        },
+        {
+          "type": "image",
+          "content": "/projects/pokergpt/8-chatgpt-interface.png"
+        },
+        {
+          "type": "p",
+          "content": ""
+        },
+        {
+          "type": "p",
+          "content": "Next, our team looked into streamlining the flow of prompting with a built-in hand history template that makes it easy to copy over past games and suggested prompts to get the conversations started."
+        },
+        {
+          "type": "image",
+          "content": "/projects/pokergpt/9-feature-exploration.svg"
+        },
+        {
+          "type": "h3",
+          "content": "What if we bring in a game simulation?"
+        },
+        {
+          "type": "p",
+          "content": "We found that some players use ChatGPT to simulate a game, and there were also poker Discord bots emerging in popularity. There was something compelling about the idea of a chatbot that could simulate a game and provide feedback on strategies."
+        },
+        {
+          "type": "image",
+          "content": "/projects/pokergpt/game-mode.svg"
+        },
+        {
+          "type": "p",
+          "content": "While this was an interesting direction, we decided to prioritize and MVP and observe how users would use initial open-ended chatbot product. With enough data and conviction, we could potentially explore this direction further."
+        }
+      ]
+    },
+    {
+      "id": "final-designs",
+      "title": "Final Designs",
+      "content": [
+        {
+          "type": "h2",
+          "content": "We prioritized a simple, familiar, and clean interface."
+        },
+        {
+          "type": "p",
+          "content": "Our main interface is a chat with structured responses and the ability to set game formations. This offers a familiar chat-style experience with poker-tailored features."
+        },
+        {
+          "type": "image",
+          "content": "/projects/pokergpt/10-mockups.svg"
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "Reflection",
+      "content": [
+        {
+          "type": "h2",
+          "content": "What I learned"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Keep cutting it down the to MLP.",
+            "We were laser-focused on shipping a Minimum Lovable Product, and that's what allowed us to shi[] fast and quickly gather feedback.",
+            "User research is not enough.",
+            "Observing user stories and conducting interviews is not enough. Espcecially for a niche market, you need to become your users to truly empathize with their needs."
+          ]
+        }
+      ]
+    }
+  ],
+  "1password": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "1Password is a password manager, where millions of users keep their life’s secrets."
+        },
+        {
+          "type": "p",
+          "content": "Logins, payment details, and sensitive personal information—these secrets that users trust to be there the moment they need it, wherever that may be: browser, iOS and Android, windows..."
+        },
+        {
+          "type": "image",
+          "content": "/projects/1password/1-overview.png"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "title": "Problem",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Native macOS autofill is not supported on 1Password..."
+        },
+        {
+          "type": "p",
+          "content": "Users don’t get the password they need on native macOS desktop apps, which means trust is broken with users. This feature was table stakes to retain trust with users."
+        },
+        {
+          "type": "video",
+          "content": "/projects/1password/2-macos.mp4"
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": "...but it’s not easy when you don’t own the operating system!"
+        },
+        {
+          "type": "p",
+          "content": "Operating in Apple’s ecosystem means dealing with the complexities and constraints of macOS, and that means doing a lot of explorations and making a lot of tradeoffs for difficult systems problems."
+        }
+      ]
+    },
+    {
+      "id": "navigating-the-mess",
+      "title": "Navigating the Mess",
+      "content": [
+        {
+          "type": "h2",
+          "content": "The final flows were simple, but there was a big problem hidden within."
+        },
+        {
+          "type": "p",
+          "content": "Here as the final flows I handed off."
+        },
+        {
+          "type": "image",
+          "content": "/projects/1password/3-final-flows.mp4"
+        },
+        {
+          "type": "p",
+          "content": "There was this one part of the flow that was the core of our problems, let me show you how i came to discover that problem..."
+        },
+        {
+          "type": "h3",
+          "content": "I researched the password managers on macOS..."
+        },
+        {
+          "type": "image",
+          "content": "/projects/1password/4-research.png"
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h3",
+          "content": "...and found 3 key players to the problem:"
+        },
+        {
+          "type": "p",
+          "content": "These products are all competing for the same space on macOS."
+        },
+        {
+          "type": "image",
+          "content": "/projects/1password/5-players.png"
+        },
+        {
+          "type": "h4",
+          "content": "The problem on mac apps"
+        },
+        {
+          "type": "h2",
+          "content": "Apple passwords is visually dominant over 1Password for macOS."
+        },
+        {
+          "type": "p",
+          "content": "This is a problem for 1Password as a business since we want users to choose us over the competitor, but it's also a problem for users. Apple Passwords only works within Apple’s ecosystem. If you update a login in 1Password through Chrome, that update won’t sync to the Apple Passwords app on your Mac."
+        },
+        {
+          "type": "image",
+          "content": "/projects/1password/mac-app-problem.png"
+        },
+        {
+          "type": "h4",
+          "content": "The problem on Safari"
+        },
+        {
+          "type": "h2",
+          "content": "The Native macOS dropdown overlays on Safari"
+        },
+        {
+          "type": "p",
+          "content": "Since Safari is also a native app, it will have an overlay on top of the native macOS dropdown on top of the 1Password for Safari dropdown. This creates a really confusing and cluttered UI."
+        },
+        {
+          "type": "image",
+          "content": "/projects/1password/safari-problem.png"
+        },
+        {
+          "type": "h4",
+          "content": "Exploring the problem"
+        },
+        {
+          "type": "h2",
+          "content": "My mission was to bring clarity to this mess."
+        },
+        {
+          "type": "p",
+          "content": "I went into the settings of both macOS and Safari, testing every single possible combination of settings to see what would happen. I also researched Apple's API documentation to see what was possible for 3rd party apps like 1Password."
+        },
+        {
+          "type": "image",
+          "content": "/projects/1password/6-exploring-chaos.png"
+        },
+        {
+          "type": "h4",
+          "content": "Safari Explorations"
+        },
+        {
+          "type": "h2",
+          "content": "Exploration 1: Disable macOS Autofill on Safari only"
+        },
+        {
+          "type": "p",
+          "content": "If we could disable macOS Autofill on Safari only, this would leave only the 1Password for Safari dropdown visible."
+        },
+        {
+          "type": "video",
+          "content": "/projects/1password/safari-exp1.mp4"
+        },
+        {
+          "type": "quote",
+          "content": "This just wasn't possible with Apple's API limitations."
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": "Exploration 2: UI Code Fixes"
+        },
+        {
+          "type": "p",
+          "content": "If we could engineer the UI in a way to bring the 1Password for Safari dropdown to the top, this would solve the problem."
+        },
+        {
+          "type": "video",
+          "content": "/projects/1password/safari-exp2.mp4"
+        },
+        {
+          "type": "quote",
+          "content": "This solution would require a lot of engineering effort, and still result in a buggy and unreliable experience."
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": "Solution: Rely on user-level decisions"
+        },
+        {
+          "type": "p",
+          "content": "We would need to guide users to turn off Safari Autofill themselves to avoid these double prompts."
+        },
+        {
+          "type": "image",
+          "content": "/projects/1password/safari-solution.png"
+        },
+        {
+          "type": "quote",
+          "content": "I handed this off to the 1Password for Safari team!"
+        },
+        {
+          "type": "h4",
+          "content": "macOS Explorations"
+        },
+        {
+          "type": "h2",
+          "content": "The only workaround is to disable Apple Passwords"
+        },
+        {
+          "type": "p",
+          "content": "If we disable Apple Passwords, this would leave only the 1Password as the only option."
+        },
+        {
+          "type": "video",
+          "content": "/projects/1password/mac-exp.mp4"
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": "Solution: Instruct users to turn off Apple Passwords"
+        },
+        {
+          "type": "p",
+          "content": "Here is a flow that I designed from the settings of 1Password for macOS. In the new autofill tab, users are guided to set up macOS Autofill and instructed to turn off Apple Passwords."
+        },
+        {
+          "type": "image",
+          "content": "/projects/1password/macos-solution.mp4"
+        }
+      ]
+    },
+    {
+      "id": "onboarding-users",
+      "title": "Onboarding Users",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Where is the entry point to setting up macOS autofill?"
+        },
+        {
+          "type": "p",
+          "content": "The key question was now how do users discover this setting? There were many possible entry points:"
+        },
+        {
+          "type": "video",
+          "content": "/projects/1password/entry-points.mp4"
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h4",
+          "content": "Entry Points"
+        },
+        {
+          "type": "demo",
+          "content": "/projects/1password/ep-onboarding.mp4",
+          "caption": "Onboarding Modals",
+          "subcaption": "These modals are shown to users when they first opened the 1Password app, and here we could direct users to the macOS autofill feature."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/1password/ep-guided-setup.mp4",
+          "caption": "Guided Setup",
+          "subcaption": "Guided Setup is a series of mandatory steps for new users. Here we could have optional setup steps."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/1password/ep-core-product.mp4",
+          "caption": "Core Product",
+          "subcaption": "The core product is where users land regularly in 1Password. Here we could have a many different entry points to macOS autofill."
+        },
+        {
+          "type": "h4",
+          "content": "Solution"
+        },
+        {
+          "type": "h2",
+          "content": "Do More with 1Password"
+        },
+        {
+          "type": "p",
+          "content": "These are suggested setup steps for features like macOS autofill. This is a new addition to the system that I designed, recognizing that there are many other features that would be valuable to have suggestions for."
+        },
+        {
+          "type": "image",
+          "content": "/projects/1password/dmw1p.png"
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "p",
+          "content": "For this, I did an additional round of design exploration:"
+        },
+        {
+          "type": "image",
+          "content": "/projects/1password/dmw1p-exp.png"
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h3",
+          "content": "Reaching both new and existing users "
+        },
+        {
+          "type": "p",
+          "content": "New users would easily see this feature in the guided setup, and existing users would see these cards living uninstrusively in the home page of the core product."
+        },
+        {
+          "type": "video",
+          "content": "/projects/1password/new-and-existing.mp4"
+        }
+      ]
+    },
+    {
+      "id": "final-flow",
+      "title": "Final Flow",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Discovering & setting up macOS autofill:"
+        },
+        {
+          "type": "video",
+          "content": "/projects/1password/final-flow.mp4"
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "Reflection",
+      "content": [
+        {
+          "type": "h2",
+          "content": "What I learned"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "The simplest designs hold a lot of complexity.",
+            "My job as a designer is to explore the complexity and bring simplicity to users. Elegant solutions require a lot of exploration and iteration.",
+            "Flows aren't always perfect because the tech isn't always perfect. ",
+            "Technical constraints with API availability and conflicting applications were inevitable. The user flow couldn't be perfect, but we had to work with it."
+          ]
+        }
+      ]
+    }
+  ],
+  "linkedin": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Job searching is draining, tedious, and time-consuming."
+        },
+        {
+          "type": "p",
+          "content": "It's no secret that job searching sucks. Especially in an increasingly competitive market, it can feel impossible to make time for the excruciating process of securing a job. Seeing this challenge in all of my friends, I decided to choose this as my project for my Ivey Product Fellowship capstone."
+        },
+        {
+          "type": "h4",
+          "content": "Solution"
+        },
+        {
+          "type": "h2",
+          "content": "In-Platform Job-Tracking: Empowering users with application management and retaining them on LinkedIn"
+        },
+        {
+          "type": "demo",
+          "content": "/projects/linkedin/tags.mp4",
+          "caption": "More tags to organize job listings and applications"
+        },
+        {
+          "type": "demo",
+          "content": "/projects/linkedin/list-view.mp4",
+          "caption": "Spreadsheet-like list view for better organization"
+        },
+        {
+          "type": "demo",
+          "content": "/projects/linkedin/search-export.mp4",
+          "caption": "Search your jobs and export for easy transfer to other tools"
+        },
+        {
+          "type": "h4",
+          "content": "Outcomes"
+        },
+        {
+          "type": "h2",
+          "content": "Presenting to product leaders on Demo Day!"
+        },
+        {
+          "type": "image",
+          "content": "/projects/linkedin/2-demo-day.svg"
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "initial-findings",
+      "title": "Initial Findings",
+      "content": [
+        {
+          "type": "h2",
+          "content": "LinkedIn can do better for job seekers."
+        },
+        {
+          "type": "p",
+          "content": "Job-hunting is not easy, and with LinkedIn being the largest professional networking platform, there is an opportunity to improve the job-searching experience"
+        },
+        {
+          "type": "image",
+          "content": "/projects/linkedin/3-purpose.svg"
+        },
+        {
+          "type": "p",
+          "content": "LinkedIn aims to maximize productivity, success, and economic opportunity for everyone. However, there the platform clearly falls short when we look at the experience of job-seekers, particularly students, new grads, and individuals early in their careers, who are faced with an increasingly difficult market to enter."
+        },
+        {
+          "type": "image",
+          "content": "/projects/linkedin/4-hmw.svg"
+        }
+      ]
+    },
+    {
+      "id": "problem-space",
+      "title": "Into the Problem Space",
+      "content": [
+        {
+          "type": "h2",
+          "content": "There are many stages in the job-searching journey."
+        },
+        {
+          "type": "p",
+          "content": "I broke down the job-searching journey into 3 key phases and identified barriers and challenges as opportunities."
+        },
+        {
+          "type": "image",
+          "content": "/projects/linkedin/5-jtbd.svg"
+        },
+        {
+          "type": "p",
+          "content": "I found that most of the job tracking solutions on the market are not user-friendly and not integrated with the LinkedIn platform. This makes it difficult for users to manage their applications and stay organized."
+        },
+        {
+          "type": "p",
+          "content": "Next, I evaluated where in the journey lies the opportunity to create the greatest impact, considering both user value and existing constraints."
+        },
+        {
+          "type": "image",
+          "content": "/projects/linkedin/6-stages.svg"
+        },
+        {
+          "type": "p",
+          "content": "I found that most of the job tracking solutions on the market are not user-friendly and not integrated with the LinkedIn platform. This makes it difficult for users to manage their applications and stay organized."
+        },
+        {
+          "type": "quote",
+          "content": "Key Insight: We can have the greatest impact for the least effort and cost by tackling the application tracking stage of the user journey."
+        },
+        {
+          "type": "p",
+          "content": "The highest opportunity for impact is in the application-tracking stage as it is something LinkedIn as a platform has the most control over and is a clear pain point for users. With this insight, I outlined our project's goals:"
+        },
+        {
+          "type": "h4",
+          "content": "Goals"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Minimize redundancy",
+            "Minimize redundant and repetitive tasks needed in tracking job applications",
+            "Maximize efficiency",
+            "Maximize the efficiency of tracking and viewing information on job applications",
+            "Improve user experience",
+            "Improve user experience and overall feelings toward the job-hunting process"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-research",
+      "title": "User Research",
+      "content": [
+        {
+          "type": "h2",
+          "content": "People are giving up on tracking job applications!"
+        },
+        {
+          "type": "p",
+          "content": "By interviewing users and observing their job-tracking processes, I found that:"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "6/7 have used tracking tools",
+            "such as Notion, Excel, and dedicated job-tracking products like Simplify to manage the jobs postings they apply to.",
+            "5/6 of them have given up",
+            "on these tools due to the the repetitive work required and lack of value from tracking, but still hope to better manage their applications."
+          ]
+        },
+        {
+          "type": "h4",
+          "content": "Pain Points"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Lack of time",
+            "to manage the amount of applications needed to land a job.",
+            "Repetitive Processes",
+            "of applying to jobs and keeping track of job applications.",
+            "Confusion",
+            "the crowded and unintuitive user interface."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "value-proposition",
+      "title": "Value Proposition",
+      "content": [
+        {
+          "type": "h2",
+          "content": "What can we do to improve the job-searching experience?"
+        },
+        {
+          "type": "p",
+          "content": "The current user journey involves going back in forth between job boards like LinkedIn and external tracking tools like Excel, Google Sheets, and Notion."
+        },
+        {
+          "type": "image",
+          "content": "/projects/linkedin/7-value-proposition.svg"
+        },
+        {
+          "type": "p",
+          "content": ""
+        },
+        {
+          "type": "p",
+          "content": "With a new streamlined, centralized journey of job tracking, we can solve user pain points while keeping them on LinkedIn, reducing the time spent away from the platform while job-searching."
+        },
+        {
+          "type": "image",
+          "content": "/projects/linkedin/1-linkedin-overview.svg"
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "Reflection",
+      "content": [
+        {
+          "type": "h2",
+          "content": "What I learned"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Don't reinvent the wheel.",
+            "Innovation is important, but so is familiarity. I found that the best approach was to bring a familiar experience to a place where it was needed.",
+            "Design meets business goals.",
+            "As a designer, we speak for the user, but work for the business. In this project, meeting the user's needs was the best way to keep users on the platform and increase engagement."
+          ]
+        }
+      ]
+    }
+  ],
+  "rbc": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "We designed, built, and deployed a patent-pending AI solution in 4 months."
+        },
+        {
+          "type": "p",
+          "content": "RBC Amplify is an internship program that challenges teams of 4 interns to solve a real business problem with technology, from understanding the problem space, researching, and designing, to developing, deploying, and pitching to senior leaders. My team was tasked with designing and building a generative AI solution for RBC's Global HR Advice Centre."
+        },
+        {
+          "type": "image",
+          "content": "/projects/rbc/1-rbc-overview.png"
+        },
+        {
+          "type": "h4",
+          "content": "Outcomes"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "19.5%",
+            "reduction in call times",
+            "21%",
+            "decline in call volumes",
+            "$2.1M",
+            "projected annual cost savings"
+          ]
+        },
+        {
+          "type": "quote",
+          "content": "Note: Due to my NDA, I cannot disclose details on this project and its designs."
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "the-journey",
+      "title": "The Journey",
+      "content": [
+        {
+          "type": "h2",
+          "content": "It started with nothing but a real problem..."
+        },
+        {
+          "type": "p",
+          "content": "The HR Technology and HR Advice teams came together to present us with a real problem they were facing:"
+        },
+        {
+          "type": "image",
+          "content": "/projects/rbc/2-hmw.svg"
+        },
+        {
+          "type": "p",
+          "content": ""
+        },
+        {
+          "type": "p",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": "We designed, built, and pitched our solution to senior leaders and executives across the bank!"
+        },
+        {
+          "type": "p",
+          "content": "We collected beta-launch data, continuously refined our pitch, and secured executive buy-in form the Head of Global Functions Technology."
+        },
+        {
+          "type": "image",
+          "content": "/projects/rbc/4-pitch.svg"
+        },
+        {
+          "type": "h4",
+          "content": "Wins"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "97% of 156 users surveyed said that they would use heyHR",
+            "After being given a demo of the product.",
+            "We were recognized by CTO and Head of Global Functions Technology",
+            "For the impact and feasibility of our solution.",
+            "Our solution is patent-pending!",
+            "The legal team worked with us to submit a patent application due to the innovative potential of our solution."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "Reflection",
+      "content": [
+        {
+          "type": "h2",
+          "content": "What I learned"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Push back against stakeholders who think solution-first",
+            "Our problem statement had a solution in mind. We had to go beyond that and build a solution to solve the underlying problems even if it wasn't as “cool”.",
+            "How to navigate the sensitivity of various user and business needs",
+            "We had to bring value to the business, balancing: making employees feel heard, dealing with PII, managing the risk of misinformation, and working with the complexities of content ownership"
+          ]
+        }
+      ]
+    }
+  ],
+  "figma": [
+    {
+      "id": "challenge",
+      "title": "Challenge",
+      "content": [
+        {
+          "type": "h2",
+          "content": "What would a mobile-first experience look like for Figma?"
+        },
+        {
+          "type": "p",
+          "content": "We were 4 designers with 6 days to tackle this design challenge."
+        },
+        {
+          "type": "image",
+          "content": "/projects/figma/challenge.png",
+          "border": true
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "title": "Problem",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Great design thrives on collaboration..."
+        },
+        {
+          "type": "p",
+          "content": "Designers rely on constant back-and-forth: sharing ideas early, getting feedback often, and aligning quickly."
+        },
+        {
+          "type": "image",
+          "content": "/projects/figma/collaboration.png",
+          "border": true
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": "...but the moment we step away from our desks, that momentum fades."
+        },
+        {
+          "type": "p",
+          "content": "Yet today, that experience feels clunky. You ping a teammate who's out for coffee or wait for your manager to have time for a huddle tomorrow. What should feel like a quick nudge turns into a waiting game."
+        },
+        {
+          "type": "quote",
+          "content": "What if there was a powerful way to asynchronously share design ideas and feedback?"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "title": "Solution",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Live Comments: Give rich feedback on-the-go"
+        },
+        {
+          "type": "p",
+          "content": "Live comments pair sketch annotations with live voice recordings to create live comments that are convenient to make and easy to understand. This serves as an asynchronour way to share ideas and feedback with your team without losing momentum or context."
+        },
+        {
+          "type": "video",
+          "content": "/projects/figma/mobile.mp4",
+          "audio": true
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": ""
+        },
+        {
+          "type": "h2",
+          "content": "Easily understand ideas, no matter how big or small."
+        },
+        {
+          "type": "p",
+          "content": "Review live comments on desktop at a glance and replay the moment for full context."
+        },
+        {
+          "type": "video",
+          "content": "/projects/figma/desktop.mp4",
+          "audio": true
+        }
+      ]
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "content": [
+        {
+          "type": "h2",
+          "content": "We had the chance to share our work with incredible designers in NYC!"
+        },
+        {
+          "type": "p",
+          "content": "They voted us the winner of the event and shared a lot of valuable feedback!"
+        },
+        {
+          "type": "image",
+          "content": "/projects/figma/nyc.png"
+        }
+      ]
+    }
+  ],
+  "alexa": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Working with Amazon to imagine the future of consumer AI"
+        },
+        {
+          "type": "p",
+          "content": "As part of a small team, I am actively engaged with Amazon to imagine the future of consumer AI with Alexa+. Our work is exploratory, consisting of research, strategy, design, and engineering."
+        },
+        {
+          "type": "quote",
+          "content": "This project is confidential, reach out to me directly to learn more!"
+        }
+      ]
+    }
+  ],
+  "cognition": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Working with Cognition AI to imagine the future of AI"
+        },
+        {
+          "type": "p",
+          "content": "I helped design Devin Review, Devin Automation, and Devin Desktop."
+        }
+      ]
+    }
+  ]
+}
