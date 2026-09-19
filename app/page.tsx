@@ -20,12 +20,13 @@ const SINGLE_COLUMN = [
   "rbc",
 ];
 
-const EXPERIENCE = [
-  { year: "2026", org: "Notion", href: "https://notion.so", role: "Design Engineering Intern" },
-  { year: "2025", org: "Bloomberg", href: "https://bloomberg.com", role: "Software Engineering Intern" },
-  { year: "2025", org: "1Password", href: "https://1password.com", role: "Product Design Intern" },
-  { year: "2024", org: "Royal Bank of Canada", href: "https://rbc.com", role: "Software Engineering Intern" },
-  { year: "2023", org: "Onova", href: "https://onova.io", role: "Product Design + Engineering Intern" },
+/** `href` is optional — an entry without one renders as plain text. */
+const EXPERIENCE: { year: string; org: string; href?: string; role: string }[] = [
+  { year: "2026", org: "Gen Financial", href: "https://vantar.co", role: "Lead Design Engineer" },
+  { year: "2026", org: "Toptal", href: "https://toptal.com", role: "Senior Product Designer" },
+  { year: "2025", org: "Moniepoint Group", href: "https://moniepoint.com", role: "Senior Product Designer" },
+  { year: "2024", org: "Gova HQ", href: "https://www.linkedin.com/company/gova-hq/", role: "Co-founder (CPO)" },
+  { year: "2023", org: "Medeloop", href: "https://medeloop.ai", role: "Senior Product Designer" },
 ];
 
 function ProjectCard({
@@ -139,9 +140,13 @@ export default function Home() {
           >
             <div className="flex flex-col w-full gap-4 ">
               <h1 className="max-w-[700px]">
-                I&apos;m Miracle, a product designer who{" "}
-                <span className="italic">engineers</span>.
+                Product Designer + Engineer. I work from product strategy to
+                production.
               </h1>
+              <p className="max-w-[560px]">
+                From UX and systems to production code, I turn complex problems
+                into products that actually ship.
+              </p>
             </div>
             <div className="flex flex-col gap-0 w-full align-bottom justify-end">
               <div className="flex flex-col gap-3 lg:gap-1 ">
@@ -150,9 +155,13 @@ export default function Home() {
                     <h4 className="w-26 min-w-26">{e.year}</h4>
                     <div className="flex flex-col lg:flex-row gap-0.5">
                       <div className="w-56 min-w-56">
-                        <a href={e.href} target="_blank" rel="noopener noreferrer">
-                          {e.org}
-                        </a>
+                        {e.href ? (
+                          <a href={e.href} target="_blank" rel="noopener noreferrer">
+                            {e.org}
+                          </a>
+                        ) : (
+                          e.org
+                        )}
                       </div>
                       <p className="">{e.role}</p>
                     </div>
@@ -161,6 +170,13 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          {/* Parked for now — drop the `hidden` to bring it back. The bare
+              `h2` rule in globals.css is unlayered, so it outranks Tailwind's
+              layered utilities; hence the `!` on the size. */}
+          <h2 className="hidden !text-[64px] font-medium pt-12 lg:pt-20 pb-8">
+            Selected Work
+          </h2>
 
           <div
             className={`grid grid-cols-1 gap-6 transition-all duration-300 ease-in-out ${
