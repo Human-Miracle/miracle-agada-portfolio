@@ -2,11 +2,25 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import * as motion from "motion/react-client";
-import NavLink from "./NavLink";
+import { ArrowUpRight, Plus } from "lucide-react";
 import SparkleIcon from "./SparkleIcon";
 import { useChatContext } from "./ChatProvider";
+
+/**
+ * Nav destinations. Speaking and Courses have no page of their own yet, so
+ * both point at the Connect section that already carries those tiles — swap
+ * in the real routes when they exist.
+ */
+const NAV_ITEMS: { label: string; href: string; external?: boolean }[] = [
+  { label: "Work", href: "/" },
+  { label: "Fun", href: "/fun" },
+  { label: "Speaking", href: "/#connect" },
+  { label: "About", href: "/about" },
+  { label: "Courses", href: "/#connect", external: true },
+];
 
 function MenuIcon({ isOpen, onClick }: { isOpen: boolean; onClick: () => void }) {
   return (
@@ -38,13 +52,56 @@ function MenuIcon({ isOpen, onClick }: { isOpen: boolean; onClick: () => void })
   );
 }
 
+/**
+ * A nav entry plus its trailing affordance: a plus on the section links, an
+ * up-right arrow on the ones that leave the site.
+ */
+function NavItem({
+  label,
+  href,
+  external,
+  active,
+  onClick,
+}: {
+  label: string;
+  href: string;
+  external?: boolean;
+  active: boolean;
+  onClick?: () => void;
+}) {
+  return (
+    <Link
+      href={href}
+      prefetch={href.startsWith("/#") ? false : undefined}
+      onClick={onClick}
+      data-cursor="pointer"
+      aria-current={active ? "page" : undefined}
+      className="group flex items-center gap-1.5 !opacity-100 font-sans text-[17px] !text-[#111315] hover:!text-primary transition-colors duration-200"
+    >
+      {label}
+      {external ? (
+        <ArrowUpRight
+          size={15}
+          strokeWidth={1.6}
+          className="shrink-0 text-foreground/40 transition-colors duration-200 group-hover:text-primary"
+        />
+      ) : (
+        <Plus
+          size={14}
+          strokeWidth={1.6}
+          className="shrink-0 text-foreground/40 transition-colors duration-200 group-hover:text-primary"
+        />
+      )}
+    </Link>
+  );
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const { isChatOpen, setIsChatOpen } = useChatContext();
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLDivElement>(null);
-  const isProject = pathname.includes("/projects");
 
   useEffect(() => {
     const onMouseDown = (e: MouseEvent) => {
@@ -71,117 +128,107 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
-      className="flex justify-center px-6 py-5 z-50 bg-background gap-6 border-b border-foreground/10 lg:h-16 align-center items-center relative min-h-[32px]"
+  const isActive = (href: string) => href === pathname;
+
+  /** Same chat toggle the old "MiracLLM" control drove, restyled as the pill. */
+  const chatButton = (extra = "") => (
+    <button
+      onClick={() => {
+        setIsChatOpen(!isChatOpen);
+        setMenuOpen(false);
+      }}
+      data-cursor="pointer"
+      className={`inline-flex items-center justify-center px-5 h-[43px] font-sans text-[16px] font-medium uppercase tracking-[0.01em] text-background transition-colors duration-200 ${
+        isChatOpen ? "bg-primary" : "bg-[#111315] hover:bg-primary"
+      } ${extra}`}
+      aria-label={isChatOpen ? "Close MiracLLM chat" : "Open MiracLLM chat"}
     >
-      <div className="max-w-[1800px] w-full flex items-center gap-6 relative">
-        <div className="flex items-center w-full ">
-          <Link
-            href="/"
-            className="flex flex-col sm:flex-row sm:inline-flex sm:gap-4 gap-0 cursor-pointer !opacity-100"
-          >
-            <h4 className=" !opacity-100 !text-foreground !font-medium">
-              Miracle Agada
-            </h4>
-            <h4 className="flex items-center gap-0">
-              Product Designer + Engineer
-            </h4>
-          </Link>
-        </div>
+      MiracLLM
+    </button>
+  );
 
-        <div className="md:flex hidden gap-8 w-full justify-end items-center">
-          <div className="flex gap-8 items-center">
-            <NavLink href="/" active={pathname === "/"}>
-              Work
-            </NavLink>
-            <NavLink href="/fun" active={pathname === "/fun"}>
-              Fun
-            </NavLink>
-            <NavLink href="/about" active={pathname === "/about"}>
-              About
-            </NavLink>
-            <NavLink href="/Miracle_Agada_Resume.pdf">Resume</NavLink>
-          </div>
-          <div
-            className={`flex gap-2 ${
-              isProject ? "w-auto" : "lg:w-full"
-            } justify-end items-center`}
-          >
-            <button
-              onClick={() => setIsChatOpen(!isChatOpen)}
-              className={`group flex align-center items-center  hover:opacity-100 hover:text-primary transition-all duration-200 rounded-full p-2 h-8 ${
-                isChatOpen ? " bg-primary/8  w-8" : "mr-[-8px] w-auto opacity-50"
-              }`}
-              aria-label={isChatOpen ? "Close AI chat" : "Open AI chat"}
-            >
-              <SparkleIcon
-                size={16}
-                fill={isChatOpen ? "var(--primary)" : "currentColor"}
-                className="group-hover:fill-primary transition-colors duration-200"
-              />
-              <div
-                className={`text-[15px] overflow-hidden transition-all whitespace-nowrap text-current font-mono uppercase font-regular ${
-                  isChatOpen
-                    ? "pl-0 max-w-0 opacity-0"
-                    : "pl-2.5 max-w-[100px] opacity-100"
-                }`}
-              >
-                MiracLLM
-              </div>
-            </button>
-          </div>
-        </div>
-
-        <div className="md:hidden flex gap-4 items-center">
-          <div ref={buttonRef}>
-            <MenuIcon isOpen={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />
-          </div>
-        </div>
-      </div>
-
-      <div
-        ref={menuRef}
-        className={`
-        md:hidden absolute left-0 right-0 z-60 top-full p-6 border-b border-foreground/10 bg-background
-        transition-all duration-300 ease-in-out
-        ${
-          menuOpen
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 -translate-y-2 pointer-events-none"
-        }
-      `}
+  return (
+    <>
+      {/* `@container` scopes the breakpoints below to the content column
+          rather than the viewport. With the chat panel docked, that column is
+          384px narrower than the window, and viewport breakpoints kept the
+          full nav on well past the point where it still fit. */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.2, ease: "easeOut" }}
+        className="@container flex justify-center px-6 md:px-12 py-3 z-50 bg-background border-b border-foreground/10 lg:h-16 items-center relative min-h-[32px]"
       >
-        <div className="flex flex-col gap-4">
-          <NavLink href="/" active={pathname === "/"} onClick={() => setMenuOpen(false)}>
-            Work
-          </NavLink>
-          <NavLink
-            href="/fun"
-            active={pathname === "/fun"}
-            onClick={() => setMenuOpen(false)}
-          >
-            Fun
-          </NavLink>
-          <NavLink
-            href="/about"
-            active={pathname === "/about"}
-            onClick={() => setMenuOpen(false)}
-          >
-            About
-          </NavLink>
-          <NavLink
-            href="/Miracle_Agada_Resume.pdf"
-            onClick={() => setMenuOpen(false)}
-          >
-            Resume
-          </NavLink>
-        </div>
-      </div>
+        <div className="max-w-[1800px] w-full flex items-center relative">
+          {/* Equal-weight spacers either side keep the links centred without
+              taking them out of flow, so a narrow column pushes rather than
+              overlaps. */}
+          <div className="flex flex-1 justify-start">
+            <Link
+              href="/"
+              className="flex items-center cursor-pointer !opacity-100 shrink-0"
+            >
+              {/* Intrinsic size is the asset's own viewBox; the height
+                  utilities drive the rendered size and `w-auto` keeps the
+                  5.9:1 lockup ratio. */}
+              <Image
+                src="/logo.svg"
+                alt="Miracle Agada — Product Designer + Engineer"
+                width={1643}
+                height={278}
+                priority
+                className="h-[30px] w-auto @min-[820px]:h-[34px]"
+              />
+            </Link>
+          </div>
 
+          <div className="hidden @min-[820px]:flex shrink-0 items-center gap-5 @min-[1000px]:gap-8">
+            {NAV_ITEMS.map((item) => (
+              <NavItem key={item.label} {...item} active={isActive(item.href)} />
+            ))}
+          </div>
+
+          <div className="hidden @min-[820px]:flex flex-1 justify-end items-center">
+            {chatButton()}
+          </div>
+
+          <div className="@min-[820px]:hidden flex flex-1 justify-end gap-4 items-center">
+            <div ref={buttonRef}>
+              <MenuIcon isOpen={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />
+            </div>
+          </div>
+        </div>
+
+        <div
+          ref={menuRef}
+          className={`
+          @min-[820px]:hidden absolute left-0 right-0 z-60 top-full p-6 border-b border-foreground/10 bg-background
+          transition-all duration-300 ease-in-out
+          ${
+            menuOpen
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 -translate-y-2 pointer-events-none"
+          }
+        `}
+        >
+          <div className="flex flex-col gap-4 items-start">
+            {NAV_ITEMS.map((item) => (
+              <NavItem
+                key={item.label}
+                {...item}
+                active={isActive(item.href)}
+                onClick={() => setMenuOpen(false)}
+              />
+            ))}
+            {chatButton("mt-2 w-full")}
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Phones keep the floating chat affordance the site already had. It
+          lives outside the container above because `container-type` makes an
+          element the containing block for its fixed descendants, which would
+          pin this to the navbar instead of the viewport. */}
       <button
         onClick={() => setIsChatOpen(!isChatOpen)}
         className={`md:hidden fixed bottom-6 right-6 z-[60] flex items-center justify-center hover:text-primary active:scale-95 transition-all duration-200 rounded-full shadow-lg ${
@@ -193,10 +240,10 @@ export default function Navbar() {
           bottom: "max(1.5rem, env(safe-area-inset-bottom, 1.5rem))",
           right: "max(1.5rem, env(safe-area-inset-right, 1.5rem))",
         }}
-        aria-label={isChatOpen ? "Close AI chat" : "Open AI chat"}
+        aria-label={isChatOpen ? "Close MiracLLM chat" : "Open MiracLLM chat"}
       >
         <SparkleIcon size={20} fill="#FFFFFF" />
       </button>
-    </motion.div>
+    </>
   );
 }

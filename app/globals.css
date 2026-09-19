@@ -4,7 +4,7 @@
   --background: #fafcfd;
   --foreground: #32404f;
   --foreground-light: #32404f95;
-  --primary: #e65f2e;
+  --primary: #cf3a2e;
 }
 
 @theme {
@@ -22,6 +22,7 @@
   --color-primary: var(--primary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-pastiche-grotesque);
 
   --animate-spin-slow: spin-slow 8s linear infinite;
   --animate-spin-fast: spin-fast 1s linear infinite;
@@ -52,7 +53,8 @@ body {
 }
 
 h1 {
-  font-family: var(--font-tiempos-text), serif;
+  font-family: var(--font-pastiche-grotesque), sans-serif;
+  font-weight: 500;
   letter-spacing: -0.02em;
   font-size: 2.75rem;
   line-height: 1.1;
@@ -65,7 +67,7 @@ h1 {
 }
 
 h2 {
-  font-family: var(--font-tiempos-text), serif;
+  font-family: var(--font-pastiche-grotesque), sans-serif;
   letter-spacing: -0.02em;
   margin-bottom: 0.25rem;
   font-size: 2rem;
@@ -73,7 +75,7 @@ h2 {
 }
 
 h3 {
-  font-family: var(--font-tiempos-text), serif;
+  font-family: var(--font-pastiche-grotesque), sans-serif;
   letter-spacing: -0.02em;
   font-size: 1.325rem;
 }

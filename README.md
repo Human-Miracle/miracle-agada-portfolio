@@ -17,12 +17,18 @@ npm run build && npm start   # production
 
 ### MiracLLM
 
-The chat panel calls `POST /api/chat`, which talks to Claude. Without a key the endpoint
-returns a 503 and the panel shows a short message instead of failing silently.
+The chat panel calls `POST /api/chat`, which talks to Gemini (`gemini-3.8-flash` via
+`@google/genai`). Without a key the endpoint returns a 503 and the panel shows a short
+message instead of failing silently.
+
+Grab a free key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey):
 
 ```bash
-echo 'ANTHROPIC_API_KEY=sk-ant-...' > .env.local
+echo 'GEMINI_API_KEY=...' > .env.local
 ```
+
+When deploying, set `GEMINI_API_KEY` in the host's environment variables too —
+`.env.local` is gitignored and never ships.
 
 ## Layout
 

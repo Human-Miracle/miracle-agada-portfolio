@@ -6,6 +6,7 @@ import {
   crimsonPro,
   crimsonProItalic,
   tiemposText,
+  pasticheGrotesque,
 } from "./fonts";
 import CustomCursor from "@/components/CustomCursor";
 import { ChatProvider } from "@/components/ChatProvider";
@@ -87,7 +88,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${crimsonPro.variable} ${crimsonProItalic.variable} ${tiemposText.variable} antialiased custom-cursor custom-pointer font-[family-name:var(--font-geist-sans)]`}
+        className={`${geistSans.variable} ${geistMono.variable} ${crimsonPro.variable} ${crimsonProItalic.variable} ${tiemposText.variable} ${pasticheGrotesque.variable} antialiased custom-cursor custom-pointer font-[family-name:var(--font-geist-sans)]`}
       >
         <CustomCursor />
         <ChatProvider>

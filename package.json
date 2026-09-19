@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.65.0",
+    "@google/genai": "^2.23.0",
     "lucide-react": "^0.544.0",
     "motion": "^12.23.12",
     "next": "15.5.4",
