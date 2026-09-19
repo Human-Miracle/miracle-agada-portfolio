@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import * as motion from "motion/react-client";
 import { Mail } from "lucide-react";
 import aboutGroups from "@/data/aboutGroups.json";
@@ -17,6 +17,32 @@ type Photo = {
 type Group = { label: string; photos: Photo[] };
 
 const GROUPS = aboutGroups as Group[];
+
+/** A cached <img> can finish before hydration, so onLoad alone never reveals it. */
+function AboutPhoto({ photo }: { photo: Photo }) {
+  const [ready, setReady] = useState(false);
+
+  const attach = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete) setReady(true);
+  }, []);
+
+  return (
+    <Image
+      ref={attach}
+      src={photo.src}
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      className={`w-full h-auto transition-opacity duration-500 ease-in-out block pointer-events-none select-none ${
+        ready ? "opacity-100" : "opacity-0"
+      }`}
+      draggable={false}
+      sizes="(max-width: 768px) 30vw, 22vw"
+      onLoad={() => setReady(true)}
+      onError={() => setReady(true)}
+    />
+  );
+}
 
 /** Inline mail link that copies instead of navigating, with a mobile toast. */
 function CopyEmail({
@@ -193,16 +219,7 @@ export default function AboutPage() {
                     className="flex-1 min-w-0 border-1 border-foreground/10 overflow-hidden select-none"
                     data-cursor={photo.id}
                   >
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      width={photo.width}
-                      height={photo.height}
-                      className="w-full h-auto opacity-0 transition-opacity duration-500 ease-in-out block pointer-events-none select-none"
-                      draggable={false}
-                      sizes="(max-width: 768px) 30vw, 22vw"
-                      onLoad={(e) => e.currentTarget.classList.remove("opacity-0")}
-                    />
+                    <AboutPhoto photo={photo} />
                   </div>
                 ))}
               </div>
