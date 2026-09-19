@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import type { Project } from "@/lib/projects";
+import { videoHasFrame } from "@/lib/useVideoReady";
 
 const PLACEHOLDER_COLORS: Record<string, string> = {
   earth: "#7AAEE950",
@@ -104,17 +105,20 @@ export default function ProjectMedia({
   }, [resolved, paths.video, project.slug, inView]);
 
   const play = useCallback(() => {
+    setLoaded(true);
     videoRef.current
       ?.play()
       .catch((e) => console.warn(`Failed to play video for ${project.slug}:`, e));
   }, [project.slug]);
 
-  const onCanPlay = useCallback(() => {
-    const v = videoRef.current;
-    if (v && v.readyState >= 3) setLoaded(true);
-  }, []);
+  const onCanPlay = useCallback(() => setLoaded(true), []);
 
   const onLoad = useCallback(() => setLoaded(true), []);
+
+  const attachVideo = useCallback((video: HTMLVideoElement | null) => {
+    videoRef.current = video;
+    if (videoHasFrame(video)) setLoaded(true);
+  }, []);
 
   const onError = useCallback(() => {
     console.warn(`Media failed to load for ${project.slug}`);
@@ -143,7 +147,7 @@ export default function ProjectMedia({
                   />
                 )}
                 <video
-                  ref={videoRef}
+                  ref={attachVideo}
                   className={`w-full h-full object-cover scale-102 transition-opacity duration-500 ease-in-out ${
                     loaded ? "opacity-100" : "opacity-0"
                   }`}

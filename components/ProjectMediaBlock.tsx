@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useCallback, useState } from "react";
+import { useVideoReady } from "@/lib/useVideoReady";
 
 /** Inline video with hover controls; shows play/replay/mute once it's long enough to warrant them. */
 function VideoBlock({
@@ -17,48 +18,55 @@ function VideoBlock({
   onLoad?: () => void;
   audio?: boolean;
 }) {
-  const ref = useRef<HTMLVideoElement>(null);
+  const { videoRef: ref, setVideo, ready, markReady } = useVideoReady();
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
   const [showControls, setShowControls] = useState(false);
   const [muted, setMuted] = useState(true);
 
+  const syncControls = useCallback((v: HTMLVideoElement | null) => {
+    if (v?.duration && v.duration > 3) setShowControls(true);
+  }, []);
+
+  const attach = useCallback(
+    (v: HTMLVideoElement | null) => {
+      setVideo(v);
+      syncControls(v);
+    },
+    [setVideo, syncControls],
+  );
+
   return (
     <div
       className={`relative w-full ${
         border ? "border-[1px] border-foreground/10" : ""
-      } bg-foreground-light/10 animate-pulse overflow-hidden group`}
+      } ${ready ? "" : "bg-foreground-light/10 animate-pulse"} overflow-hidden group`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       <video
-        ref={ref}
+        ref={attach}
         src={src}
         autoPlay
         muted={muted}
         loop
-        className={`w-full h-auto object-cover opacity-0 transition-opacity duration-500 ease-in-out ${className}`}
+        className={`w-full h-auto object-cover transition-opacity duration-500 ease-in-out ${
+          ready ? "opacity-100" : "opacity-0"
+        } ${className}`}
         preload="auto"
         playsInline
         data-inline-autoplay
         onLoadedData={(e) => {
-          const v = e.currentTarget;
-          v.classList.remove("opacity-0");
-          v.parentElement?.classList.remove(
-            "animate-pulse",
-            "bg-foreground-light/10",
-          );
+          markReady();
+          syncControls(e.currentTarget);
           onLoad?.();
-          if (v.duration && v.duration > 3 && !showControls) setShowControls(true);
         }}
-        onLoadedMetadata={() => {
-          const d = ref.current?.duration;
-          if (d && d > 3) setShowControls(true);
-        }}
+        onLoadedMetadata={(e) => syncControls(e.currentTarget)}
         onCanPlay={(e) => {
-          const v = e.currentTarget;
-          if (v.duration && v.duration > 3 && !showControls) setShowControls(true);
+          markReady();
+          syncControls(e.currentTarget);
         }}
+        onError={markReady}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
@@ -137,6 +145,52 @@ function VideoBlock({
   );
 }
 
+/** A cached <img> can finish before hydration, so onLoad alone never reveals it. */
+function ImageBlock({
+  src,
+  alt,
+  className = "",
+  border = true,
+  onLoad,
+}: {
+  src: string;
+  alt?: string;
+  className?: string;
+  border?: boolean;
+  onLoad?: () => void;
+}) {
+  const [ready, setReady] = useState(false);
+
+  const attach = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete) setReady(true);
+  }, []);
+
+  return (
+    <div
+      className={`relative w-full ${
+        border ? "border-[1px] border-foreground/10" : ""
+      } ${ready ? "" : "bg-foreground-light/10 animate-pulse"} overflow-hidden`}
+    >
+      <Image
+        ref={attach}
+        src={src}
+        alt={alt || src}
+        width={1920}
+        height={1080}
+        className={`w-full h-auto object-cover transition-opacity duration-300 ${
+          ready ? "opacity-100" : "opacity-0"
+        } ${className}`}
+        loading="lazy"
+        onLoad={() => {
+          setReady(true);
+          onLoad?.();
+        }}
+        onError={() => setReady(true)}
+      />
+    </div>
+  );
+}
+
 export function ProjectMediaBlock({
   src,
   alt,
@@ -165,29 +219,13 @@ export function ProjectMediaBlock({
   }
 
   return (
-    <div
-      className={`relative w-full ${
-        border ? "border-[1px] border-foreground/10" : ""
-      } bg-foreground-light/10 animate-pulse overflow-hidden`}
-    >
-      <Image
-        src={src}
-        alt={alt || src}
-        width={1920}
-        height={1080}
-        className={`w-full h-auto object-cover opacity-0 transition-opacity duration-300 ${className}`}
-        loading="lazy"
-        onLoad={(e) => {
-          const img = e.currentTarget;
-          img.classList.remove("opacity-0");
-          img.parentElement?.classList.remove(
-            "animate-pulse",
-            "bg-foreground-light/10",
-          );
-          onLoad?.();
-        }}
-      />
-    </div>
+    <ImageBlock
+      src={src}
+      alt={alt}
+      className={className}
+      border={border}
+      onLoad={onLoad}
+    />
   );
 }
 
