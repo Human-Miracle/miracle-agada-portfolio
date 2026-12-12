@@ -9,6 +9,7 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import SparkleIcon from "./SparkleIcon";
 import ThemeToggle from "./ThemeToggle";
 import { useChatContext } from "./ChatProvider";
+import { CHAT_ENABLED } from "@/lib/features";
 
 /**
  * Nav destinations. Speaking has no page of its own yet, so it points at the
@@ -215,21 +216,23 @@ export default function Navbar() {
           lives outside the container above because `container-type` makes an
           element the containing block for its fixed descendants, which would
           pin this to the navbar instead of the viewport. */}
-      <button
-        onClick={() => setIsChatOpen(!isChatOpen)}
-        className={`fixed bottom-6 right-6 z-[60] flex items-center justify-center hover:text-primary active:scale-95 transition-all duration-200 rounded-full shadow-lg ${
-          isChatOpen
-            ? "bg-primary/8 w-12 h-12 opacity-0 pointer-events-none"
-            : "bg-primary w-12 h-12 opacity-100"
-        }`}
-        style={{
-          bottom: "max(1.5rem, env(safe-area-inset-bottom, 1.5rem))",
-          right: "max(1.5rem, env(safe-area-inset-right, 1.5rem))",
-        }}
-        aria-label={isChatOpen ? "Close MiracLLM chat" : "Open MiracLLM chat"}
-      >
-        <SparkleIcon size={20} fill="#FFFFFF" />
-      </button>
+      {CHAT_ENABLED && (
+        <button
+          onClick={() => setIsChatOpen(!isChatOpen)}
+          className={`fixed bottom-6 right-6 z-[60] flex items-center justify-center hover:text-primary active:scale-95 transition-all duration-200 rounded-full shadow-lg ${
+            isChatOpen
+              ? "bg-primary/8 w-12 h-12 opacity-0 pointer-events-none"
+              : "bg-primary w-12 h-12 opacity-100"
+          }`}
+          style={{
+            bottom: "max(1.5rem, env(safe-area-inset-bottom, 1.5rem))",
+            right: "max(1.5rem, env(safe-area-inset-right, 1.5rem))",
+          }}
+          aria-label={isChatOpen ? "Close MiracLLM chat" : "Open MiracLLM chat"}
+        >
+          <SparkleIcon size={20} fill="#FFFFFF" />
+        </button>
+      )}
     </>
   );
 }

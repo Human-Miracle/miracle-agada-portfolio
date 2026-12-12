@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import projectsData from "@/data/projects.json";
 import ChatPanel from "./ChatPanel";
 import SelectionAsk from "./SelectionAsk";
+import { CHAT_ENABLED } from "@/lib/features";
 
 export type PageContext = {
   page: "home" | "about" | "fun" | "project";
@@ -77,12 +78,16 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
         >
           {children}
         </div>
-        <ChatPanel
-          isOpen={isChatOpen}
-          onClose={() => setIsChatOpen(false)}
-          pageContext={pageContext}
-        />
-        <SelectionAsk />
+        {CHAT_ENABLED && (
+          <>
+            <ChatPanel
+              isOpen={isChatOpen}
+              onClose={() => setIsChatOpen(false)}
+              pageContext={pageContext}
+            />
+            <SelectionAsk />
+          </>
+        )}
       </div>
     </ChatContext.Provider>
   );

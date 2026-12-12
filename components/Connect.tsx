@@ -29,13 +29,8 @@ export default function Connect() {
             zones.
           </p>
           <p className="cn-text">
-            Open to meaningful opportunities in AI, technology and product — from building and
-            leading ambitious products to strategic advisory, fractional leadership and
-            partnerships.
-          </p>
-          <p className="cn-text">
-            Available for remote engagements, select collaborations and relocation for the right
-            opportunity.
+            Open to opportunities in AI, technology and product, including leadership, advisory and
+            strategic partnerships. Available for remote work and select relocations.
           </p>
           <a className="cn-email" href={`mailto:${EMAIL}`}>
             {EMAIL} <ArrowRight size={16} strokeWidth={1.6} aria-hidden="true" />
