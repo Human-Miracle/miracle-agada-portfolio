@@ -55,7 +55,7 @@
 }
 .hh .hh-dim { color: rgba(255, 255, 255, 0.55); }
 
-/* ---- top band: intro (left) + index and experience (right) ---- */
+/* ---- top band: experience (left), hover caption (middle), work (right) ---- */
 .hh-top {
   position: relative;
   z-index: 2;
@@ -64,14 +64,27 @@
   gap: clamp(24px, 3vw, 64px);
   align-items: start;
 }
+.hh-list { width: min(480px, 100%); }
+.hh-projects { justify-self: end; }
+
+/* ---- intro strip: sits on the wordmark, in the top band's columns ---- */
+.hh .hh-intro {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding-top: clamp(28px, 5vh, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 64px);
+  align-items: end;
+}
 .hh .hh-title {
-  margin: 18px 0 0;
-  max-width: 17ch;
+  margin: 0;
   font-family: var(--hh-display);
   font-weight: 500;
-  font-size: clamp(30px, 3.2vw, 58px);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-size: clamp(22px, 1.75vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
   color: #fff;
   text-wrap: balance;
 }
@@ -80,20 +93,16 @@
   color: rgba(255, 255, 255, 0.5);
 }
 .hh .hh-sub {
-  margin: 18px 0 0;
-  max-width: 46ch;
+  justify-self: end;
+  margin: 0;
+  width: min(480px, 100%);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.66);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.62);
+  text-wrap: pretty;
 }
 
-.hh-right {
-  justify-self: end;
-  width: min(480px, 100%);
-  display: grid;
-  gap: 28px;
-}
 .hh-list ul { list-style: none; margin: 8px 0 0; padding: 0; }
 .hh .hh-row {
   display: grid;
@@ -172,8 +181,8 @@
 .hh .hh-word {
   position: relative;
   z-index: 1;
-  margin: auto 0 0;
-  padding-top: 28px;
+  margin: 0;
+  padding-top: clamp(14px, 2.4vh, 24px);
   /* Pull the glyph box's bottom padding back so the letters sit ~40px off
      the bottom edge. */
   margin-bottom: calc(40px - 0.14em);
@@ -215,25 +224,21 @@
 .hh.ready .hh-rise { opacity: 1; translate: 0 0; }
 
 @media (max-width: 1099px) {
-  .hh-top { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); }
-  /* Caption sits under the intro, in the left column's spare space. */
-  .hh-intro { grid-column: 1; grid-row: 1; }
-  .hh-right { grid-column: 2; grid-row: 1 / span 2; }
-  .hh-cap { grid-column: 1; grid-row: 2; justify-self: start; text-align: left; padding-top: 4px; }
-  .hh-cap-in { justify-items: start; }
-  .hh .hh-cap b { font-size: clamp(40px, 5vw, 60px); }
+  .hh-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hh-cap { grid-column: 1 / -1; grid-row: 2; }
+  .hh .hh-cap b { font-size: clamp(40px, 5vw, 56px); }
+  .hh .hh-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 10px; padding-top: 20px; }
+  .hh .hh-intro .hh-mn { grid-column: 1 / -1; }
 }
 
 @media (max-width: 860px) {
   .hh-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .hh-intro, .hh-right { grid-row: auto; }
-  .hh-right { grid-column: 1; }
-  .hh-cap { grid-column: 1; grid-row: auto; order: 3; justify-self: center; text-align: center; padding-top: 8px; }
-  .hh-cap-in { justify-items: center; }
-  .hh .hh-cap b { font-size: clamp(40px, 9vw, 64px); }
-  .hh-right { justify-self: stretch; width: 100%; }
   .hh-projects { display: none; }
-  .hh .hh-sub { font-size: 15px; }
+  .hh-list { width: 100%; }
+  .hh-cap { grid-row: auto; }
+  .hh .hh-cap b { font-size: clamp(40px, 10vw, 60px); }
+  .hh .hh-intro { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+  .hh .hh-sub { justify-self: start; font-size: 14px; }
   .hh .hh-row { font-size: 10.5px; grid-template-columns: 40px minmax(0, 1fr) auto; }
 }
 

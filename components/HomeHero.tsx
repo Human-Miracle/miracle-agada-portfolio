@@ -194,21 +194,31 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
       <canvas ref={canvasRef} className="hh-gl" aria-hidden="true" />
 
       <div className="hh-top">
-        <div className="hh-intro">
-          <p className="hh-mn hh-rise">
-            [ Product designer + engineer ]
-            <br />
-            <span className="hh-dim">Kaduna, Nigeria</span>
-          </p>
-          <h1 className="hh-title hh-rise d2">
-            A decade in design and product. <em>Now I ship the whole stack.</em>
-          </h1>
-          <p className="hh-sub hh-rise d3">
-            From UX and systems to production code, I turn complex problems into products that
-            actually ship.
-          </p>
+        <div className="hh-list hh-exp hh-rise">
+          <p className="hh-mn hh-dim">[ Experience ]</p>
+          <ul>
+            {EXPERIENCE.map((e) => {
+              const inner = (
+                <>
+                  <span className="k">{e.year}</span>
+                  <b>{e.org}</b>
+                  <em>{e.role}</em>
+                </>
+              );
+              return (
+                <li key={e.org}>
+                  {e.href ? (
+                    <a className="hh-row" href={e.href} target="_blank" rel="noopener noreferrer">
+                      {inner}
+                    </a>
+                  ) : (
+                    <span className="hh-row">{inner}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
-
         {/* The case under the cursor in the index; on touch screens it cycles
             and opens on tap. Decorative on desktop: the index carries it. */}
         <div
@@ -232,67 +242,54 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
           </div>
         </div>
 
-        <div className="hh-right hh-rise d2">
-          <nav className="hh-list hh-projects" aria-label="Case studies">
-            <p className="hh-mn hh-dim">[ Selected work ]</p>
-            <ul>
-              {projects.map((x, i) => {
-                const ext = x.linkType === "external";
-                const inner = (
-                  <>
-                    <span className="k">[{pad(i + 1)}]</span>
-                    <b>{x.title}</b>
-                    <em>{x.tag}</em>
-                  </>
-                );
-                return (
-                  <li
-                    key={x.slug}
-                    className={i === cur ? "on" : ""}
-                    onMouseEnter={() => setCur(i)}
-                    onFocus={() => setCur(i)}
-                  >
-                    {ext ? (
-                      <a className="hh-row" href={hrefOf(x)} target="_blank" rel="noopener noreferrer">
-                        {inner}
-                      </a>
-                    ) : (
-                      <Link className="hh-row" href={hrefOf(x)} prefetch={false}>
-                        {inner}
-                      </Link>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+        <nav className="hh-list hh-projects hh-rise d2" aria-label="Case studies">
+          <p className="hh-mn hh-dim">[ Selected work ]</p>
+          <ul>
+            {projects.map((x, i) => {
+              const ext = x.linkType === "external";
+              const inner = (
+                <>
+                  <span className="k">[{pad(i + 1)}]</span>
+                  <b>{x.title}</b>
+                  <em>{x.tag}</em>
+                </>
+              );
+              return (
+                <li
+                  key={x.slug}
+                  className={i === cur ? "on" : ""}
+                  onMouseEnter={() => setCur(i)}
+                  onFocus={() => setCur(i)}
+                >
+                  {ext ? (
+                    <a className="hh-row" href={hrefOf(x)} target="_blank" rel="noopener noreferrer">
+                      {inner}
+                    </a>
+                  ) : (
+                    <Link className="hh-row" href={hrefOf(x)} prefetch={false}>
+                      {inner}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
 
-          <div className="hh-list">
-            <p className="hh-mn hh-dim">[ Experience ]</p>
-            <ul>
-              {EXPERIENCE.map((e) => {
-                const inner = (
-                  <>
-                    <span className="k">{e.year}</span>
-                    <b>{e.org}</b>
-                    <em>{e.role}</em>
-                  </>
-                );
-                return (
-                  <li key={e.org}>
-                    {e.href ? (
-                      <a className="hh-row" href={e.href} target="_blank" rel="noopener noreferrer">
-                        {inner}
-                      </a>
-                    ) : (
-                      <span className="hh-row">{inner}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
+      <div className="hh-intro hh-rise d3">
+        <p className="hh-mn">
+          [ Product designer + engineer ]
+          <br />
+          <span className="hh-dim">Kaduna, Nigeria</span>
+        </p>
+        <h1 className="hh-title">
+          A decade in design and product. <em>Now I ship the whole stack.</em>
+        </h1>
+        <p className="hh-sub">
+          From UX and systems to production code, I turn complex problems into products that
+          actually ship.
+        </p>
       </div>
 
       <p className="hh-hint hh-mn hh-rise">

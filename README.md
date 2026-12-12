@@ -35,7 +35,7 @@ When deploying, set `GEMINI_API_KEY` in the host's environment variables too —
 ```
 app/
   layout.tsx              root shell: fonts, metadata, cursor, chat provider, nav, footer
-  page.tsx                home — hero (intro, experience, work index, hover caption), 6 project cards
+  page.tsx                home — hero (experience, hover caption, work index, intro strip), 6 project cards
   about/page.tsx          bio, career arc, principles, photowall (styles in about/about.css)
   fun/page.tsx            13 side projects in a responsive column layout
   projects/[slug]/page.tsx   all 11 case studies, rendered from data
