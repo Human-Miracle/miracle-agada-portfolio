@@ -22,6 +22,28 @@
       "linkType": "internal"
     },
     {
+      "heading": "A learning platform for creatives, built with AI",
+      "title": "KayKav LMS",
+      "tag": "Shipped 2026",
+      "image": "/projects/kaykav.png",
+      "gif": "/projects/kaykav.gif",
+      "slug": "kaykav",
+      "role": "Product Designer & Build Director",
+      "timeline": "July - October 2026",
+      "team": [
+        "2 Founders & Tutors",
+        "1 AI Coding Agent"
+      ],
+      "skills": [
+        "Product Design",
+        "Design Systems",
+        "AI-Directed Engineering"
+      ],
+      "clickable": true,
+      "cursor": "case-study",
+      "linkType": "internal"
+    },
+    {
       "heading": "The world's first AI poker coach",
       "title": "PokerGPT",
       "tag": "Shipped 2023",

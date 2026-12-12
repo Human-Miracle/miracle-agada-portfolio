@@ -35,10 +35,10 @@ When deploying, set `GEMINI_API_KEY` in the host's environment variables too —
 ```
 app/
   layout.tsx              root shell: fonts, metadata, cursor, chat provider, nav, footer
-  page.tsx                home — intro, experience table, 8 project cards
+  page.tsx                home — intro, experience table, 9 project cards
   about/page.tsx          bio + four labelled photo groups
   fun/page.tsx            13 side projects in a responsive column layout
-  projects/[slug]/page.tsx   all 9 case studies, rendered from data
+  projects/[slug]/page.tsx   all 10 case studies, rendered from data
   api/chat/route.ts       MiracLLM endpoint
   globals.css             design tokens, base typography, keyframes
   fonts.ts                Geist, Geist Mono, Crimson Pro, Tiempos Text
@@ -56,8 +56,8 @@ components/
   ProjectContent.tsx      case-study header and metadata grid
 
 data/
-  projects.json           12 projects: heading, tag, role, timeline, team, skills
-  projectSections.json    355 content blocks across 9 case studies
+  projects.json           13 projects: heading, tag, role, timeline, team, skills
+  projectSections.json    439 content blocks across 10 case studies
   funItems.json           13 side projects
   aboutGroups.json        12 about photos in 4 groups
 

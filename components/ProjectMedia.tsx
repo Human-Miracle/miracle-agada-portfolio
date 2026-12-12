@@ -17,6 +17,7 @@ const PLACEHOLDER_COLORS: Record<string, string> = {
   figma: "#D0A8D850",
   alexa: "#00144550",
   cognition: "#007FFF50",
+  kaykav: "#2B5A9A50",
 };
 
 const VIDEO_SLUGS = new Set([
@@ -35,6 +36,7 @@ const IMAGE_SLUGS = new Set([
   "linkedin",
   "hackwestern",
   "cognition",
+  "kaykav",
 ]);
 
 const videoCache = new Map<string, HTMLVideoElement>();

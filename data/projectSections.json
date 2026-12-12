@@ -510,6 +510,462 @@
       ]
     }
   ],
+  "kaykav": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "To sell courses on their own, KayKav Academy needed a platform that took payment in naira, kept paid video behind a real lock, and gave students a certificate that meant they had done the work."
+        },
+        {
+          "type": "p",
+          "content": "KayKav Academy is a school for creatives. It runs courses like Built, Not Prompted, which teaches non-developers to ship working software with AI tools. Until now those courses ran as live cohorts."
+        },
+        {
+          "type": "h4",
+          "content": "Solution"
+        },
+        {
+          "type": "h2",
+          "content": "KayKav LMS: one app where students buy a course, learn through video, reading and quizzes, and earn a certificate anyone can check."
+        },
+        {
+          "type": "p",
+          "content": "Students pay in naira, learn in a calm reading column with a player rebuilt for weak connections, and finish with a certificate that has a public, checkable serial. The academy runs everything else, from writing courses to matching bank transfers, from the same app. It has been live at learn.kaykav.academy since August 2026."
+        },
+        {
+          "type": "h2",
+          "content": "Here are some of the key flows on KayKav..."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/kaykav/9-lesson-video.mp4",
+          "caption": "The lesson player",
+          "subcaption": "Pressing play lifts the video onto its own stage, with gold 44px controls, quality and speed menus, and resume where you stopped."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/kaykav/11-quiz.mp4",
+          "caption": "Quizzes you can retake",
+          "subcaption": "A fail tells you your score and nothing else. A pass marks the right answers and ticks the lesson off in the outline."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/kaykav/14-admin-orders.mp4",
+          "caption": "Matching bank transfers",
+          "subcaption": "Confirm a payment and access opens straight away. Reject one and a reason is required, because the student is told it."
+        },
+        {
+          "type": "h4",
+          "content": "Outcomes"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Live since August 2026",
+            "at learn.kaykav.academy, taking real payments in naira",
+            "4 courses",
+            "in the catalogue, one of them on pre-order",
+            "24 verified build steps",
+            "each with context, build, verify and handoff",
+            "2 looks",
+            "from one set of components, chosen by each student"
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "the-brief",
+      "title": "The Brief",
+      "content": [
+        {
+          "type": "h2",
+          "content": "A calm reading room that happens to have excellent video."
+        },
+        {
+          "type": "p",
+          "content": "We had been teaching live cohorts. To sell courses on their own we needed a platform that took payment in naira, kept paid video behind a real lock, and gave students a certificate that meant they had done the work."
+        },
+        {
+          "type": "p",
+          "content": "Off-the-shelf course tools fell short twice: most can't take local payments well, and most treat a course as a video playlist. We wanted the reverse. The reference points were Domestika for craft video and the Interaction Design Foundation for structured, text-heavy rigour."
+        },
+        {
+          "type": "image",
+          "content": "/projects/kaykav/2-courses.webp",
+          "caption": "The catalogue, live today. Four courses, one of them on pre-order."
+        },
+        {
+          "type": "2col-demo",
+          "content": [
+            "/projects/kaykav/3-course-druids.webp",
+            "/projects/kaykav/4-course-bnp.webp"
+          ],
+          "caption": [
+            "Druids Alpha Masterclass",
+            "Built, Not Prompted"
+          ],
+          "subcaption": [
+            "Course page",
+            "Course page"
+          ]
+        },
+        {
+          "type": "image",
+          "content": "/projects/kaykav/5-syllabus.webp",
+          "caption": "Every course shows its full syllabus to anyone, with running times, before they pay."
+        }
+      ]
+    },
+    {
+      "id": "buying",
+      "title": "Buying",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Pay in naira, and see the refund terms before you pay."
+        },
+        {
+          "type": "p",
+          "content": "Students pay in naira by card through Paystack, or by bank transfer that the academy confirms. Discount codes come off on the course page, courses can be sold on pre-order before they open, and every purchase is lifetime access."
+        },
+        {
+          "type": "p",
+          "content": "The refund window sits next to the price in plain words: 7 days if you've watched under 20%, or 14 days in the EU and EEA. The person who most needs the refund policy is the one deciding whether to buy, so it isn't hidden behind a link to the terms."
+        },
+        {
+          "type": "image",
+          "content": "/projects/kaykav/6-buy-panel.webp",
+          "caption": "The price, the refund terms and what the certificate asks of you, all before the buy button is pressed."
+        },
+        {
+          "type": "image",
+          "content": "/projects/kaykav/7-phones.webp",
+          "caption": "The same pages at phone width, down to the price panel and the syllabus."
+        },
+        {
+          "type": "image",
+          "content": "/projects/kaykav/8-bank-transfer.webp",
+          "caption": "Bank transfer, for students without a card that works online. The team matches each one by hand."
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "title": "Learning",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Video, reading and working files in one column."
+        },
+        {
+          "type": "p",
+          "content": "A lesson is a reading column exactly 720px wide, with the course outline on the left and ticks for what's done. Video, text and downloads share the column, because students here read for an hour at a time and the video is only part of the lesson."
+        },
+        {
+          "type": "p",
+          "content": "The player was rebuilt for weak connections: 44px gold controls, a quality menu, playback speed, and it resumes where you stopped. Pressing play lifts the video onto its own stage, so the page around it never competes."
+        },
+        {
+          "type": "image",
+          "content": "/projects/kaykav/9-lesson-page.webp",
+          "caption": "The lesson page: a 720px reading column with the course outline on the left and ticks for what's done. Video, text and downloads share the column."
+        },
+        {
+          "type": "image",
+          "content": "/projects/kaykav/10-my-courses.webp",
+          "caption": "My courses: everything a student owns, with their place saved and one button back to it."
+        }
+      ]
+    },
+    {
+      "id": "quizzes",
+      "title": "Quizzes",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Retake it as often as you need. The answers come after the pass."
+        },
+        {
+          "type": "p",
+          "content": "Quizzes can be retaken without limit, and the best score is kept. The correct answers only appear once you pass, so the quiz tests what you understood rather than what you remember from the last attempt."
+        },
+        {
+          "type": "p",
+          "content": "That rule is enforced where students can't reach it. The answer key never travels to the browser before a pass, so there is nothing to find by opening the page source."
+        },
+        {
+          "type": "image",
+          "content": "/projects/kaykav/11-quiz-passed.webp",
+          "caption": "After a pass: the right answers are marked and the lesson is ticked off in the outline. Before a pass, the answer key never reaches the browser."
+        }
+      ]
+    },
+    {
+      "id": "fair-by-design",
+      "title": "Fair by Design",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Promises the product keeps, whatever a browser claims."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/kaykav/12-cheat-the-player.mp4",
+          "caption": "Try to cheat the player",
+          "subcaption": "A simulation at 30× speed. Dragging the playhead to the end moves your place but earns nothing, and claiming you watched it all is refused. Only real playback fills the gold bar, and the lesson completes at 90% of the video."
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Progress is earned by watching.",
+            "A video counts once 90% of it has really played. Skipping to the end moves your place, not your progress. Like a taxi meter: it charges for the minutes the ride took, whatever the passenger says.",
+            "Access opens when the payment is confirmed.",
+            "A “payment successful” page isn't proof. Access waits for the payment provider's own confirmation, and arrives even if the buyer closes the tab. Like waiting for the bank alert before releasing goods, instead of trusting a screenshot of a transfer.",
+            "Anyone can check a certificate.",
+            "Every certificate has a serial and a public page that says whether it is valid. Like a car's registration number: anyone can look it up, and it says exactly one thing."
+          ]
+        },
+        {
+          "type": "p",
+          "content": "In the real product, a flood of fake “I watched it” messages earns only the time that has actually passed."
+        }
+      ]
+    },
+    {
+      "id": "running-it",
+      "title": "Running It",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Running the academy from one sidebar."
+        },
+        {
+          "type": "p",
+          "content": "The admin side is where courses get written, payments get matched and students get looked after: courses, students, projects, certificates, orders, invites and discounts, each built around one job."
+        },
+        {
+          "type": "p",
+          "content": "Bank transfers carry a unique amount down to the kobo, so the admin matches the exact figure against the bank statement and confirms. Access opens for the student straight away. Whole cohorts are invited by pasting a list, and final projects queue up for review before a certificate is issued."
+        },
+        {
+          "type": "image",
+          "content": "/projects/kaykav/13-admin-overview.webp",
+          "caption": "The admin overview, with sample figures. “Locked-out buyers” is the number that must always read zero: someone who paid for a course that has opened, without access to it."
+        }
+      ]
+    },
+    {
+      "id": "two-looks",
+      "title": "Two Looks",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Gold is the action. Delight is the voice. Corners are 2px."
+        },
+        {
+          "type": "p",
+          "content": "Components are named by the job they do, like surface, ink and action, never by a colour. That let the product offer two looks from one set of parts: the marketing site's brand blue everywhere, or blue chrome around white reading surfaces for long sessions. Students choose in the footer."
+        },
+        {
+          "type": "p",
+          "content": "Gold is kept for the one action on each screen, always with a black label, and it is never used as text on white, where it can't be read. Borders do the work of shadows, and body text is 17px with generous line spacing."
+        },
+        {
+          "type": "2col-demo",
+          "content": [
+            "/projects/kaykav/4-course-bnp.webp",
+            "/projects/kaykav/15-brand-shell.webp"
+          ],
+          "caption": [
+            "Full blue",
+            "Brand shell"
+          ],
+          "subcaption": [
+            "The marketing site's brand blue everywhere.",
+            "Blue chrome around white reading surfaces, for long sessions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-it-was-built",
+      "title": "How It Was Built",
+      "content": [
+        {
+          "type": "h2",
+          "content": "One verified step at a time, with a continuity log."
+        },
+        {
+          "type": "p",
+          "content": "We don't write production code by hand. We design, specify and direct, and an AI agent writes the code. The risk is drift: step ten quietly builds on something the agent invented in step three. So the build ran as 24 steps, each with the same four parts: context, build, a verify step that must pass before the next one starts, and a handoff written into the build log."
+        },
+        {
+          "type": "p",
+          "content": "The log works like a script supervisor's continuity notes on a film set. Every take is logged, so whoever shoots tomorrow can match what was shot today, and every incident became a standing rule the agent reads before it starts. The method is now what we teach in Built, Not Prompted."
+        },
+        {
+          "type": "image",
+          "content": "/projects/kaykav/16-commits.webp"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "203 commits",
+            "July to October 2026",
+            "1,443 automated tests",
+            "at the last recorded run",
+            "31 database changes",
+            "each classified before it shipped",
+            "194s → 11s",
+            "test suite, after moving to a local database"
+          ]
+        },
+        {
+          "type": "h4",
+          "content": "Stack"
+        },
+        {
+          "type": "p",
+          "content": "Next.js, Supabase, Cloudflare Stream, Paystack and Tailwind."
+        },
+        {
+          "type": "h4",
+          "content": "The incident log"
+        },
+        {
+          "type": "p",
+          "content": "Ten entries from the build log, rewritten for readers outside the codebase. None cost anyone money or access."
+        },
+        {
+          "type": "h3",
+          "content": "14 Oct 2026 · Layout — A pasted link broke every lesson page, and the author could never see it"
+        },
+        {
+          "type": "p",
+          "content": "The editor wraps a long URL neatly. The student's reading view didn't, so the page overflowed sideways for every student. The admin only ever looks at the editor, the one screen where the bug can't appear. It was found by measuring a real page."
+        },
+        {
+          "type": "p",
+          "content": "Fix: One CSS line on the shared reading style fixed every lesson at once. Every layout change is now checked in a browser at desktop and phone widths."
+        },
+        {
+          "type": "h3",
+          "content": "08 Oct 2026 · Production — Checkout was down for 1 hour 46 minutes, with every check green"
+        },
+        {
+          "type": "p",
+          "content": "A file broke a framework rule that is only enforced when a real visitor first loads it. Type checks, lint, the test suite and the production build all passed, twice. No purchase was attempted in that window."
+        },
+        {
+          "type": "p",
+          "content": "Fix: A test that loads every file of that kind and asks the framework's own question. Its first run found a second broken file nobody had looked at."
+        },
+        {
+          "type": "h3",
+          "content": "07 Oct 2026 · Process — The same navigation bug shipped twice, past a comment warning about it"
+        },
+        {
+          "type": "p",
+          "content": "A new admin page needs three edits: the page, its sidebar entry and its breadcrumb. One page shipped without the breadcrumb, a comment was added to prevent a repeat, and the next page missed both, with that comment sitting in the file."
+        },
+        {
+          "type": "p",
+          "content": "Fix: A test that reads the folder of admin pages and checks each one has a sidebar entry and a correct breadcrumb."
+        },
+        {
+          "type": "h3",
+          "content": "16 Aug 2026 · Production — Invited students were told “Can't claim this invite” while already enrolled"
+        },
+        {
+          "type": "p",
+          "content": "The invite was claimed automatically the moment the student created their account, so the invite page then found it used and showed an error. Every one of them did have access; the page just said otherwise."
+        },
+        {
+          "type": "p",
+          "content": "Fix: The page now decides what to show from whether the visitor has the course, not from whether the invite was used."
+        },
+        {
+          "type": "h3",
+          "content": "15 Aug 2026 · Production — Search results outside the first module led to a missing page"
+        },
+        {
+          "type": "p",
+          "content": "Each result's module number was worked out after filtering down to that one module, so every module ranked first. The test passed because it checked a value the test itself had typed in."
+        },
+        {
+          "type": "p",
+          "content": "Fix: Rank all of a course's modules first, then pick. Both search paths now share one piece of logic, so they can't drift."
+        },
+        {
+          "type": "h3",
+          "content": "08 Aug 2026 · Production — No certificate had ever been issued"
+        },
+        {
+          "type": "p",
+          "content": "The certificate serial relied on a database add-on that sat in a different place on the hosted databases than on the local one, so the first real graduate hit an error right after qualifying. The note said the add-on was installed, which was true. Installed and usable turned out to be different things."
+        },
+        {
+          "type": "p",
+          "content": "Fix: A fix that checks itself: it refuses to finish unless it can produce a well-formed serial."
+        },
+        {
+          "type": "h3",
+          "content": "08 Aug 2026 · Process — The agent deleted 196 lines of notes to undo a formatting change"
+        },
+        {
+          "type": "p",
+          "content": "A code formatter reflowed the build log, and the agent ran a command to put it back. That command also wiped every unsaved change in the file, including that day's write-up. It had to be rebuilt from the session transcript."
+        },
+        {
+          "type": "p",
+          "content": "Fix: A hard rule in the agent's instructions: never run a destructive command on unsaved work. Set it aside instead, which can be undone."
+        },
+        {
+          "type": "h3",
+          "content": "08 Aug 2026 · Production — Quiz lessons crashed for students"
+        },
+        {
+          "type": "p",
+          "content": "A database change that refused “mark as complete” on quiz lessons went live before the app code that understood quizzes. The old app still showed the button, the new rule said no, and students got a crash page. The change was correct. The order was wrong."
+        },
+        {
+          "type": "p",
+          "content": "Fix: A written ship-order rule: any change that adds a refusal ships with the code that expects it, never ahead of it."
+        },
+        {
+          "type": "h3",
+          "content": "07 Aug 2026 · Process — The test suite took 194 seconds and failed at random"
+        },
+        {
+          "type": "p",
+          "content": "Tests ran against a hosted development database, so results depended on someone else's network. Identical runs went green, red, then green."
+        },
+        {
+          "type": "p",
+          "content": "Fix: Tests now run against a local database. About 11 seconds, and the same result every time."
+        },
+        {
+          "type": "h3",
+          "content": "18 Jul 2026 · Process — The first deploy failed before there was anything to deploy"
+        },
+        {
+          "type": "p",
+          "content": "The database client connected the moment its file loaded, so building the site needed a live database that the hosting project had no settings for yet."
+        },
+        {
+          "type": "p",
+          "content": "Fix: The client now connects on first use, so the build doesn't need a database."
+        }
+      ]
+    }
+  ],
   "earth": [
     {
       "id": "overview",
