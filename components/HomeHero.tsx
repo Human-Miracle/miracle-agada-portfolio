@@ -2,11 +2,17 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import type { Project } from "@/lib/projects";
 import "./HomeHero.css";
 
 const mono = JetBrains_Mono({ variable: "--font-hh-mono", subsets: ["latin"], weight: ["400", "500"] });
+const serif = Instrument_Serif({
+  variable: "--font-hh-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+});
 export const EXPERIENCE: { year: string; org: string; href?: string; role: string }[] = [
   { year: "2026", org: "Gen Financial", href: "https://vantar.co", role: "Lead Design Engineer" },
   { year: "2026", org: "Toptal", href: "https://toptal.com", role: "Senior Product Designer" },
@@ -125,6 +131,9 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
   const wordRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [noGl, setNoGl] = useState(false);
+  const [cur, setCur] = useState(0);
+  const [touch, setTouch] = useState(false);
+  const N = projects.length;
 
   // Wordmark fills the frame edge to edge.
   const fitWord = useCallback(() => {
@@ -154,10 +163,31 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
     };
   }, [fitWord]);
 
+  // No hover on phones and tablets: the caption cycles through the work,
+  // and a tap opens the one showing.
+  useEffect(() => {
+    if (window.matchMedia("(hover: hover)").matches) return;
+    setTouch(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => {
+      const r = heroRef.current?.getBoundingClientRect();
+      if (document.hidden || !r || r.bottom < window.innerHeight * 0.4) return;
+      setCur((c) => (c + 1) % N);
+    }, 2800);
+    return () => clearInterval(id);
+  }, [N]);
+
+  const p = projects[cur];
+  const openCur = () => {
+    const href = hrefOf(p);
+    if (p.linkType === "external") window.open(href, "_blank", "noopener,noreferrer");
+    else window.location.assign(href);
+  };
+
   return (
     <section
       ref={heroRef}
-      className={`hh ${mono.variable} ${ready ? "ready" : ""} ${noGl ? "no-gl" : ""}`}
+      className={`hh ${mono.variable} ${serif.variable} ${ready ? "ready" : ""} ${noGl ? "no-gl" : ""}`}
       aria-label="Introduction"
     >
       <div className="hh-fallback" aria-hidden="true" />
@@ -171,12 +201,35 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
             <span className="hh-dim">Kaduna, Nigeria</span>
           </p>
           <h1 className="hh-title hh-rise d2">
-            Product Designer + Engineer. <em>I work from product strategy to production.</em>
+            A decade in design and product. <em>Now I ship the whole stack.</em>
           </h1>
           <p className="hh-sub hh-rise d3">
             From UX and systems to production code, I turn complex problems into products that
             actually ship.
           </p>
+        </div>
+
+        {/* The case under the cursor in the index; on touch screens it cycles
+            and opens on tap. Decorative on desktop: the index carries it. */}
+        <div
+          className={`hh-cap hh-rise d3 ${touch ? "tap" : ""}`}
+          {...(touch
+            ? {
+                role: "link",
+                tabIndex: 0,
+                "aria-label": `Open ${p.title}`,
+                onClick: openCur,
+                onKeyDown: (e: React.KeyboardEvent) => e.key === "Enter" && openCur(),
+              }
+            : { "aria-hidden": true })}
+        >
+          <div className="hh-cap-in" key={p.slug}>
+            <span className="hh-mn">
+              {pad(cur + 1)} / {pad(N)}
+            </span>
+            <b>{p.title}</b>
+            <span className="hh-mn hh-dim">{p.tag}</span>
+          </div>
         </div>
 
         <div className="hh-right hh-rise d2">
@@ -193,7 +246,12 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
                   </>
                 );
                 return (
-                  <li key={x.slug}>
+                  <li
+                    key={x.slug}
+                    className={i === cur ? "on" : ""}
+                    onMouseEnter={() => setCur(i)}
+                    onFocus={() => setCur(i)}
+                  >
                     {ext ? (
                       <a className="hh-row" href={hrefOf(x)} target="_blank" rel="noopener noreferrer">
                         {inner}
