@@ -2,28 +2,23 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { JetBrains_Mono } from "next/font/google";
 import type { Project } from "@/lib/projects";
 import "./HomeHero.css";
 
 const mono = JetBrains_Mono({ variable: "--font-hh-mono", subsets: ["latin"], weight: ["400", "500"] });
-const serif = Instrument_Serif({
-  variable: "--font-hh-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-});
-const sans = localFont({
-  variable: "--font-hh-sans",
-  src: "../public/fonts/Delight.woff2",
-  weight: "100 900",
-});
+export const EXPERIENCE: { year: string; org: string; href?: string; role: string }[] = [
+  { year: "2026", org: "Gen Financial", href: "https://vantar.co", role: "Lead Design Engineer" },
+  { year: "2026", org: "Toptal", href: "https://toptal.com", role: "Senior Product Designer" },
+  { year: "2025", org: "Moniepoint Group", href: "https://moniepoint.com", role: "Senior Product Designer" },
+  { year: "2024", org: "Gova HQ", href: "https://www.linkedin.com/company/gova-hq/", role: "Co-founder (CPO)" },
+  { year: "2023", org: "Medeloop", href: "https://medeloop.ai", role: "Senior Product Designer" },
+];
 
 const WORD = "miracle";
 
-/* Flowing brand gradient: black → red → orange → sand, drifting with fbm
-   noise and sinking as the page scrolls. */
+/* Slow slate-blue gradient: ink → deep slate → steel blue → ice, drifting
+   with fbm noise and sinking as the page scrolls. */
 const VERT = `attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
 const FRAG = `precision highp float; varying vec2 v; uniform float uT, uS, uA, uI;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -32,8 +27,9 @@ float fbm(vec2 p){ float a = .5, s = 0.; for(int i=0;i<5;i++){ s += a*n(p); p = 
 void main(){ vec2 p = v; p.x *= uA; float t = uT*.045;
   vec2 q = vec2(fbm(p*1.6 + t), fbm(p*1.6 - t + 3.7)); float f = fbm(p*1.3 + q*1.7 + vec2(0., uS*.6));
   float m = smoothstep(.44, 0., abs(v.y - .58 - uS*.3 + (f-.5)*.34)) * (.35 + .75*f) * smoothstep(0., .5, 1.-abs(v.x-.5)*1.5);
-  vec3 c = mix(vec3(0.), vec3(.757,.031,.004), smoothstep(.12,.5,m)); c = mix(c, vec3(.945,.376,.004), smoothstep(.45,.78,m)); c = mix(c, vec3(.851,.765,.671), smoothstep(.8,1.05,m));
-  c *= .74 * uI;
+  vec3 ink = vec3(.039,.055,.075);
+  vec3 c = mix(vec3(0.), vec3(.129,.239,.369), smoothstep(.12,.5,m)); c = mix(c, vec3(.329,.522,.722), smoothstep(.45,.8,m)); c = mix(c, vec3(.86,.9,.95), smoothstep(.84,1.08,m));
+  c = ink + c * .8 * uI;
   gl_FragColor = vec4(c, 1.); }`;
 
 /** Starts the gradient on `canvas`; returns a cleanup, or null if WebGL is unavailable. */
@@ -127,11 +123,8 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wordRef = useRef<HTMLDivElement>(null);
-  const [cur, setCur] = useState(0);
   const [ready, setReady] = useState(false);
   const [noGl, setNoGl] = useState(false);
-  const [touch, setTouch] = useState(false);
-  const N = projects.length;
 
   // Wordmark fills the frame edge to edge.
   const fitWord = useCallback(() => {
@@ -161,97 +154,94 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
     };
   }, [fitWord]);
 
-  // No hover on phones and tablets: the caption cycles, and a tap opens it.
-  useEffect(() => {
-    if (window.matchMedia("(hover: hover)").matches) return;
-    setTouch(true);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => {
-      const r = heroRef.current?.getBoundingClientRect();
-      if (document.hidden || !r || r.top < -window.innerHeight * 0.6) return;
-      setCur((c) => (c + 1) % N);
-    }, 2800);
-    return () => clearInterval(id);
-  }, [N]);
-
-  const p = projects[cur];
-  const openCur = () => {
-    const href = hrefOf(p);
-    if (p.linkType === "external") window.open(href, "_blank", "noopener,noreferrer");
-    else window.location.assign(href);
-  };
-
   return (
     <section
       ref={heroRef}
-      className={`hh ${mono.variable} ${serif.variable} ${sans.variable} ${ready ? "ready" : ""} ${noGl ? "no-gl" : ""}`}
+      className={`hh ${mono.variable} ${ready ? "ready" : ""} ${noGl ? "no-gl" : ""}`}
       aria-label="Introduction"
     >
       <div className="hh-fallback" aria-hidden="true" />
       <canvas ref={canvasRef} className="hh-gl" aria-hidden="true" />
 
-      <p className="hh-role hh-mn hh-rise">
-        [ Product designer + engineer ]
-        <br />
-        Kaduna, Nigeria
-        <br />
-        {pad(N)} case studies
-      </p>
+      <div className="hh-top">
+        <div className="hh-intro">
+          <p className="hh-mn hh-rise">
+            [ Product designer + engineer ]
+            <br />
+            <span className="hh-dim">Kaduna, Nigeria</span>
+          </p>
+          <h1 className="hh-title hh-rise d2">
+            Product Designer + Engineer. <em>I work from product strategy to production.</em>
+          </h1>
+          <p className="hh-sub hh-rise d3">
+            From UX and systems to production code, I turn complex problems into products that
+            actually ship.
+          </p>
+        </div>
 
-      <div
-        className={`hh-cap hh-rise ${touch ? "tap" : ""}`}
-        aria-live="polite"
-        {...(touch
-          ? {
-              role: "link",
-              tabIndex: 0,
-              "aria-label": `Open ${p.title}`,
-              onClick: openCur,
-              onKeyDown: (e: React.KeyboardEvent) => e.key === "Enter" && openCur(),
-            }
-          : {})}
-      >
-        <span className="hh-mn">
-          {pad(cur + 1)} / {pad(N)}
-        </span>
-        <b>{p.title}</b>
-        <span className="hh-mn hh-dim">{p.tag}</span>
-      </div>
+        <div className="hh-right hh-rise d2">
+          <nav className="hh-list hh-projects" aria-label="Case studies">
+            <p className="hh-mn hh-dim">[ Selected work ]</p>
+            <ul>
+              {projects.map((x, i) => {
+                const ext = x.linkType === "external";
+                const inner = (
+                  <>
+                    <span className="k">[{pad(i + 1)}]</span>
+                    <b>{x.title}</b>
+                    <em>{x.tag}</em>
+                  </>
+                );
+                return (
+                  <li key={x.slug}>
+                    {ext ? (
+                      <a className="hh-row" href={hrefOf(x)} target="_blank" rel="noopener noreferrer">
+                        {inner}
+                      </a>
+                    ) : (
+                      <Link className="hh-row" href={hrefOf(x)} prefetch={false}>
+                        {inner}
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-      <div className="hh-index hh-rise">
-        <p className="hh-mn hh-dim">[ Index ]</p>
-        <ul>
-          {projects.map((x, i) => {
-            const ext = x.linkType === "external";
-            const inner = (
-              <>
-                <span className="k">[{pad(i + 1)}]</span>
-                <b>{x.title}</b>
-                <em>{x.tag}</em>
-              </>
-            );
-            return (
-              <li key={x.slug} className={i === cur ? "on" : ""} onMouseEnter={() => setCur(i)}>
-                {ext ? (
-                  <a href={hrefOf(x)} target="_blank" rel="noopener noreferrer" onFocus={() => setCur(i)}>
-                    {inner}
-                  </a>
-                ) : (
-                  <Link href={hrefOf(x)} prefetch={false} onFocus={() => setCur(i)}>
-                    {inner}
-                  </Link>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+          <div className="hh-list">
+            <p className="hh-mn hh-dim">[ Experience ]</p>
+            <ul>
+              {EXPERIENCE.map((e) => {
+                const inner = (
+                  <>
+                    <span className="k">{e.year}</span>
+                    <b>{e.org}</b>
+                    <em>{e.role}</em>
+                  </>
+                );
+                return (
+                  <li key={e.org}>
+                    {e.href ? (
+                      <a className="hh-row" href={e.href} target="_blank" rel="noopener noreferrer">
+                        {inner}
+                      </a>
+                    ) : (
+                      <span className="hh-row">{inner}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
       </div>
 
       <p className="hh-hint hh-mn hh-rise">
         <span>Scroll &darr;</span>
       </p>
 
-      {/* Decorative: the page's h1 is the intro line just below the hero. */}
+      {/* Decorative: the h1 above carries the words. */}
       <div ref={wordRef} className="hh-word" aria-hidden="true">
         <span className="hh-wm">
           {WORD.split("").map((ch, i) => (
@@ -259,6 +249,9 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
               {ch}
             </i>
           ))}
+          <i className="dot" style={{ transitionDelay: `${WORD.length * 0.06}s` }}>
+            .
+          </i>
         </span>
       </div>
     </section>

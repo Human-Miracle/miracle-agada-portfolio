@@ -267,7 +267,7 @@ section {
    so it outranks the navbar's own important utilities. */
 @layer utilities {
   .nav-dark {
-    background-color: #000 !important;
+    background-color: #0a0e13 !important;
     border-color: rgb(255 255 255 / 0.1) !important;
   }
   .nav-dark > div:first-child img {
