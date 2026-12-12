@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { EMAIL, KAYKAV_ACADEMY, LOCATION, TOPTAL } from "@/lib/contact";
+import { EMAIL, JOIN_COHORT, LOCATION, PARTNER, TOPTAL } from "@/lib/contact";
 import { instrumentSerif } from "@/lib/serifFont";
 import "./Connect.css";
 
 const TILES: { label: string; href: string; external?: boolean }[] = [
   { label: "Case studies", href: "/#work" },
-  { label: "KayKav Academy", href: KAYKAV_ACADEMY, external: true },
-  { label: "Speaking", href: `mailto:${EMAIL}?subject=Speaking%20invitation`, external: true },
+  { label: "Join Cohort", href: JOIN_COHORT, external: true },
+  { label: "Partner", href: PARTNER, external: true },
 ];
 
 /** "Connect with me": availability, the Toptal badge and three quick links. */

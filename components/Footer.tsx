@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EMAIL, KAYKAV_ACADEMY, LOCATION, TOPTAL } from "@/lib/contact";
+import { EMAIL, JOIN_COHORT, LOCATION, PARTNER, TOPTAL } from "@/lib/contact";
 import "./Footer.css";
 
 type Item = { label: string; href: string };
@@ -17,8 +17,8 @@ const COLUMNS: { title: string; items: Item[] }[] = [
     title: "TEACHING/",
     items: [
       { label: "Method", href: "/about#teaching" },
-      { label: "KayKav Academy", href: KAYKAV_ACADEMY },
-      { label: "Speaking", href: "/#connect" },
+      { label: "Join Cohort", href: JOIN_COHORT },
+      { label: "Partner", href: PARTNER },
     ],
   },
   {
