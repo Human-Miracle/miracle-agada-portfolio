@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { EMAIL, JOIN_COHORT, LOCATION, PARTNER, TOPTAL } from "@/lib/contact";
+import { EMAIL, JOIN_COHORT, PARTNER, TOPTAL } from "@/lib/contact";
+import { instrumentSerif } from "@/lib/serifFont";
+import FooterClock from "./FooterClock";
 import "./Footer.css";
 
 type Item = { label: string; href: string };
@@ -56,11 +58,21 @@ function FooterLink({ label, href }: Item) {
   );
 }
 
+/**
+ * Closing footer: a slow glow in the hero's slate palette, a big sign-off,
+ * the site's link columns and a Kaduna clock.
+ */
 export default function Footer() {
   return (
-    <footer className="ft">
-      <div className="ft-inner">
-        <span className="ft-cross" aria-hidden="true" />
+    <footer className={`ft ${instrumentSerif.variable}`} id="contact">
+      <div className="ft-glow" aria-hidden="true" />
+      <p className="ft-kicker">[ Contact ]</p>
+      <p className="ft-big">
+        Let&apos;s make
+        <br />
+        something <em>good</em>
+      </p>
+      <div className="ft-bottom">
         <div className="ft-cols">
           {COLUMNS.map((col) => (
             <nav key={col.title} aria-label={col.title.replace("/", "")}>
@@ -78,11 +90,14 @@ export default function Footer() {
             </nav>
           ))}
         </div>
-      </div>
-      <div className="ft-bar">
-        <p>
-          © {new Date().getFullYear()} Miracle Agada · {LOCATION}
-        </p>
+        <div className="ft-row">
+          <span>
+            © {new Date().getFullYear()} Miracle Agada · Kaduna, Nigeria · <FooterClock /> WAT
+          </span>
+          <a href={TOPTAL} target="_blank" rel="noopener noreferrer">
+            Toptal ↗
+          </a>
+        </div>
       </div>
     </footer>
   );

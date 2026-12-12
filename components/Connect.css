@@ -47,6 +47,7 @@
   line-height: 1.75;
   color: var(--foreground);
 }
+.cn .cn-text + .cn-text { margin-top: 14px; }
 /* red corner ticks on the availability card, as on the source */
 .cn-mark {
   position: absolute;

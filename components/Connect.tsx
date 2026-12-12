@@ -25,9 +25,17 @@ export default function Connect() {
           <i className="cn-mark r" aria-hidden="true" />
           <p className="cn-label">Availability</p>
           <p className="cn-text">
-            Based in {LOCATION} — full overlap with European hours, four-hour overlap with US
-            East. Available for full-time remote via EOR, contract and fractional engagements,
-            Toptal, or relocation for the right role.
+            Based in {LOCATION}. Working globally, with flexibility across European and US time
+            zones.
+          </p>
+          <p className="cn-text">
+            Open to meaningful opportunities in AI, technology and product — from building and
+            leading ambitious products to strategic advisory, fractional leadership and
+            partnerships.
+          </p>
+          <p className="cn-text">
+            Available for remote engagements, select collaborations and relocation for the right
+            opportunity.
           </p>
           <a className="cn-email" href={`mailto:${EMAIL}`}>
             {EMAIL} <ArrowRight size={16} strokeWidth={1.6} aria-hidden="true" />
