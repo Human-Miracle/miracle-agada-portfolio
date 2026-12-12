@@ -91,10 +91,16 @@ export default function Footer() {
           ))}
         </div>
         <div className="ft-row">
-          <span>
-            © {new Date().getFullYear()} Miracle Agada · Kaduna, Nigeria · <FooterClock /> WAT
+          <span className="ft-meta">
+            <span>© {new Date().getFullYear()} Miracle Agada</span>
+            <span className="ft-sep" aria-hidden="true">
+              {" · "}
+            </span>
+            <span>
+              Kaduna, Nigeria · <FooterClock /> WAT
+            </span>
           </span>
-          <a href={TOPTAL} target="_blank" rel="noopener noreferrer">
+          <a className="ft-toptal" href={TOPTAL} target="_blank" rel="noopener noreferrer">
             Toptal ↗
           </a>
         </div>

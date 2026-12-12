@@ -113,9 +113,35 @@
 .ft .ft-row a { font-size: 12px; color: var(--ft-fg) !important; }
 .ft .ft-row a:hover { color: #fff !important; text-decoration: underline !important; text-underline-offset: 3px; }
 
+.ft-meta { display: inline; }
+.ft-row .ft-meta span { opacity: 1; }
+
+/* Phones: a calmer footer. No tree marks, a tidy 2x2 link grid with even
+   rows, the glow kept low behind the base line, and a one-line base row
+   (Toptal is already under CONNECT/). */
 @media (max-width: 700px) {
-  .ft { min-height: auto; padding-top: 72px; }
-  .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ft { min-height: auto; padding: 64px 20px 22px; }
+  .ft .ft-big { margin: 14px 0 0 !important; font-size: clamp(40px, 13.4vw, 64px) !important; }
+  .ft-glow { bottom: -78%; height: 110%; opacity: 0.75; animation: none; }
+  .ft-bottom { margin-top: 48px; gap: 30px; }
+  .ft-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 20px;
+  }
+  .ft .ft-head {
+    margin-bottom: 10px !important;
+    font-size: 10.5px !important;
+    color: var(--ft-dim) !important;
+  }
+  .ft ul { gap: 8px; }
+  .ft-tree { display: none; }
+  .ft .ft-link { font-size: 15px; opacity: 0.92; }
+  .ft-row { padding-top: 14px; font-size: 10.5px; flex-wrap: nowrap; }
+  .ft-meta { display: flex; width: 100%; justify-content: space-between; gap: 12px; }
+  .ft-sep, .ft .ft-toptal { display: none; }
+}
+@media (max-width: 380px) {
+  .ft-meta { flex-direction: column; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ft-glow { animation: none; }

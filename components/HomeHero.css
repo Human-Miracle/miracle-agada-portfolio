@@ -249,15 +249,16 @@
   /* Phones: no lists, just the cycling case caption at the top. */
   .hh-projects, .hh-exp { display: none; }
   .hh-list { width: 100%; }
-  .hh .hh-cap { padding-top: 4px; }
+  /* Left-aligned like the rest of the hero on phones. */
+  .hh .hh-cap { padding-top: 4px; justify-self: start; text-align: left; }
+  .hh .hh-cap-in { justify-items: start; }
   /* The intro reads left-aligned, with room above the wordmark. */
   .hh .hh-intro {
     justify-items: start;
     text-align: left;
-    /* Split the spare height above and below, so the group sits between
-       the caption and the wordmark rather than on top of the letters. */
-    margin-bottom: auto;
-    padding-bottom: clamp(28px, 5vh, 48px);
+    /* Sits low, near the wordmark, with a clear gap above the letters;
+       the spare height goes above it, under the caption. */
+    margin-bottom: clamp(36px, 7vh, 64px);
     gap: 10px;
   }
   .hh .hh-intro .hh-title,
