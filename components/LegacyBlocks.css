@@ -397,6 +397,7 @@
 /* ---------- gaps ---------- */
 .lg-tests { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
 .lg-tests > div { padding: 16px; border: 1px solid var(--lg-line); }
+.lg-tests > div:only-child { grid-column: 1 / -1; }
 .lg-tests b { display: block; font-family: var(--lg-mono); font-weight: 400; font-size: 48px; line-height: 1; margin-bottom: 8px; color: var(--foreground); }
 .lg-tests .zero { border-color: color-mix(in srgb, var(--primary) 55%, transparent); }
 .lg-tests .zero b { color: var(--primary); }

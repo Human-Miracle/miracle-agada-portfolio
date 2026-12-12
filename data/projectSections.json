@@ -5576,9 +5576,9 @@
                 "note": "Against the $3.50 modeled cost — $9 holds ~61%, $15 ~77%. Pricing scenarios from my model, not revenue."
               },
               {
-                "label": "Backend tests · Flutter tests",
-                "value": "206 · 0",
-                "note": "Shown deliberately. The backend was built test-first; the zero is the largest divergence between plan and reality, and it's next in the queue."
+                "label": "Backend tests",
+                "value": "206",
+                "note": "The backend was built test-first, so every endpoint ships with its tests."
               }
             ]
           }
@@ -6628,10 +6628,6 @@
               {
                 "n": 206,
                 "label": "Backend tests — built test-first"
-              },
-              {
-                "n": 0,
-                "label": "Flutter tests — the honest number"
               }
             ],
             "shipped": [
@@ -6645,30 +6641,6 @@
               "Android with testers via App Distribution; iOS on TestFlight"
             ]
           }
-        },
-        {
-          "type": "h3",
-          "content": "What I'd do differently"
-        },
-        {
-          "type": "p",
-          "content": "**Write the frontend tests as I go.** The backend has ~206 tests because it was built test-first. The frontend has zero because I kept telling myself I'd add them once the UI settled. The UI never settles. That was a rationalisation, and it left the riskiest surface — the one users actually touch — unverified."
-        },
-        {
-          "type": "p",
-          "content": "**Wire observability before the first tester, not after.** I had testers reporting bugs I couldn't see. Every hour reconstructing failures from Firestore records was an hour Sentry would have handed me in thirty seconds."
-        },
-        {
-          "type": "p",
-          "content": "**Test release builds from day one.** The R8 bug cost a full tester cycle and would have been caught by a single release build."
-        },
-        {
-          "type": "p",
-          "content": "**Validate provider availability before writing it into a spec.** Azure Speech sat in the architecture document for weeks before I discovered I couldn't provision an account."
-        },
-        {
-          "type": "p",
-          "content": "**Question schema-shaped UI earlier.** The one-card-per-story mistake was visible in a five-minute conversation with a real user. I built it before having that conversation."
         }
       ]
     },
