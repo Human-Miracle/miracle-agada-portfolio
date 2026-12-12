@@ -35,7 +35,7 @@ When deploying, set `GEMINI_API_KEY` in the host's environment variables too —
 ```
 app/
   layout.tsx              root shell: fonts, metadata, cursor, chat provider, nav, footer
-  page.tsx                home — hero (experience, hover caption, work index, centred intro), 6 project cards
+  page.tsx                home — hero (experience, hover caption, work index, centred intro), 5 project cards
   about/page.tsx          bio, career arc, principles, photowall (styles in about/about.css)
   fun/page.tsx            13 side projects in a responsive column layout
   projects/[slug]/page.tsx   all 11 case studies, rendered from data
@@ -44,7 +44,7 @@ app/
   fonts.ts                Geist, Geist Mono, Pastiche Grotesque (WOFF2), plus unpreloaded Crimson Pro / Tiempos
 
 components/
-  CustomCursor.tsx        reticle cursor: dot + corner brackets that frame links and labels
+  CustomCursor.tsx        the orange pill cursor and its 12 hover states
   Navbar.tsx / NavLink    header, mobile menu, MiracLLM toggle, mobile FAB
   Footer.tsx              heart toggle, copy-to-clipboard email, social links
   ChatProvider.tsx        chat state, page context, mobile scroll lock

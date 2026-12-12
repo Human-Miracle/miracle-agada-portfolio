@@ -2,17 +2,13 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
+import { instrumentSerif } from "@/lib/serifFont";
 import type { Project } from "@/lib/projects";
 import "./HomeHero.css";
 
 const mono = JetBrains_Mono({ variable: "--font-hh-mono", subsets: ["latin"], weight: ["400", "500"] });
-const serif = Instrument_Serif({
-  variable: "--font-hh-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-});
+const serif = instrumentSerif;
 export const EXPERIENCE: { year: string; org: string; href?: string; role: string }[] = [
   { year: "2026", org: "Gen Financial", href: "https://vantar.co", role: "Lead Design Engineer" },
   { year: "2026", org: "Toptal", href: "https://toptal.com", role: "Senior Product Designer" },

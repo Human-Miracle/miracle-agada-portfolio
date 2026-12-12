@@ -184,8 +184,10 @@
 .hh .hh-word {
   position: relative;
   z-index: 1;
-  margin: 0;
-  padding-top: clamp(14px, 2.4vh, 24px);
+  /* The glyph box carries empty space above the letters; pull it up so the
+     intro sits just over the wordmark. */
+  margin: -0.045em 0 0;
+  padding-top: 0;
   /* Pull the glyph box's bottom padding back so the letters sit ~40px off
      the bottom edge. */
   margin-bottom: calc(40px - 0.14em);

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Project } from "@/lib/projects";
+import { instrumentSerif } from "@/lib/serifFont";
 import "./SelectedWorks.css";
 
 type View = "grid" | "list";
@@ -68,7 +69,7 @@ export default function SelectedWorks({ projects, grid }: { projects: Project[];
   }, [view]);
 
   return (
-    <section className="sw" aria-labelledby="sw-title">
+    <section className={`sw ${instrumentSerif.variable}`} aria-labelledby="sw-title">
       <div className="sw-head">
         <h2 id="sw-title" className="sw-title">
           Selected Works<sup>({pad(projects.length)})</sup>
@@ -114,7 +115,7 @@ export default function SelectedWorks({ projects, grid }: { projects: Project[];
                 );
                 const common = {
                   className: `sw-row ${hover === i ? "on" : ""}`,
-                  "data-cursor-text": "Open",
+                  "data-cursor": "case-study",
                   onMouseEnter: () => setHover(i),
                   onFocus: () => setHover(i),
                 };
