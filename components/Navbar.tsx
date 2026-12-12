@@ -142,7 +142,7 @@ export default function Navbar() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
-        className={`@container flex justify-center px-6 md:px-12 py-3 z-50 bg-background border-b border-foreground/10 lg:h-16 items-center relative min-h-[32px]`}
+        className={`@container flex justify-center px-6 max-[359px]:px-4 md:px-12 py-3 z-50 bg-background border-b border-foreground/10 lg:h-16 items-center relative min-h-[32px]`}
       >
         <div className="max-w-[1800px] w-full flex items-center relative">
           {/* Equal-weight spacers either side keep the links centred without
@@ -162,7 +162,7 @@ export default function Navbar() {
                 width={1643}
                 height={278}
                 priority
-                className="logo-mark h-[30px] w-auto @min-[820px]:h-[34px]"
+                className="logo-mark h-[26px] w-auto @min-[300px]:h-[30px] @min-[820px]:h-[34px]"
               />
             </Link>
           </div>
@@ -179,7 +179,7 @@ export default function Navbar() {
             <ThemeToggle />
           </div>
 
-          <div className="@min-[820px]:hidden flex flex-1 justify-end gap-4 items-center">
+          <div className="@min-[820px]:hidden flex flex-1 justify-end gap-3 @min-[300px]:gap-4 items-center pl-3">
             <ThemeToggle />
             <div ref={buttonRef}>
               <MenuIcon isOpen={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />

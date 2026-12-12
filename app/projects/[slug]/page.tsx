@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ProjectSidebar from "@/components/ProjectSidebar";
 import ProjectContent from "@/components/ProjectContent";
+import FloatingCaseNav from "@/components/FloatingCaseNav";
 import { getProject, projects } from "@/lib/projects";
 import { getSections } from "@/lib/projectSections";
 
@@ -41,6 +42,7 @@ export default async function ProjectPage({ params }: Params) {
             once the grid collapses to one column. */}
         <div className="p-6 py-12 pointer-events-none" aria-hidden="true" />
       </main>
+      <FloatingCaseNav />
     </div>
   );
 }
