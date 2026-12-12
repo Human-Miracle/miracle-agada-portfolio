@@ -1,0 +1,146 @@
+/*
+ * Selected Works: heading, Grid / List switch and the index list.
+ * Globals style bare h2 and a (some with !important), so text rules here sit
+ * on classes and override with !important where they must.
+ */
+.sw {
+  --sw-dim: color-mix(in srgb, var(--foreground) 38%, transparent);
+  --sw-line: color-mix(in srgb, var(--foreground) 14%, transparent);
+  padding-top: clamp(40px, 6vw, 96px);
+}
+
+.sw-head {
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.sw .sw-title {
+  margin: 0 !important;
+  font-family: var(--font-pastiche-grotesque), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  font-size: clamp(56px, 11.2vw, 200px) !important;
+  line-height: 0.86 !important;
+  letter-spacing: -0.06em !important;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+.sw-title sup {
+  display: inline-block;
+  margin-left: 0.18em;
+  vertical-align: top;
+  translate: 0 0.12em;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: max(11px, 0.075em);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--foreground);
+}
+
+.sw-controls {
+  display: grid;
+  grid-template-columns: 76px auto;
+  align-items: start;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.sw-label { color: var(--foreground); }
+.sw-opts { list-style: none; margin: 0; padding: 0; }
+.sw-opts button {
+  position: relative;
+  padding: 0 0 0 12px;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--sw-dim);
+  transition: color 0.2s;
+}
+.sw-opts button:hover { color: var(--foreground); }
+.sw-opts button.on { color: var(--foreground); }
+.sw-opts button.on::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sw-body { animation: sw-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes sw-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- list ---- */
+.sw-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sw-line); }
+.sw-list li { border-bottom: 1px solid var(--sw-line); }
+.sw .sw-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) minmax(0, 0.42fr) minmax(0, 0.42fr) 24px;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(14px, 1.6vw, 24px) 0;
+  color: var(--foreground) !important;
+  transition: opacity 0.35s;
+}
+.sw-list.dim .sw-row:not(.on) { opacity: 0.3; }
+.sw-n { font-size: 12px; color: var(--sw-dim); font-variant-numeric: tabular-nums; }
+.sw-name {
+  font-family: var(--font-pastiche-grotesque), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  font-size: clamp(30px, 3.4vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sw-row.on .sw-name { translate: 8px 0; }
+.sw-meta { font-size: 13px; color: var(--sw-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sw-arrow { justify-self: end; font-size: 16px; line-height: 1; }
+
+.sw-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  width: clamp(220px, 19vw, 320px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.85;
+  transition: opacity 0.25s, scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.6);
+}
+.sw-preview.show { opacity: 1; scale: 1; }
+.sw-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.sw-preview img.on { opacity: 1; }
+
+@media (max-width: 760px) {
+  .sw .sw-title { white-space: normal; font-size: 17vw !important; line-height: 0.9 !important; }
+  .sw-title sup { translate: 0 1.9em; }
+  .sw .sw-row { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; }
+  .sw-role { display: none; }
+  .sw-meta { font-size: 12px; }
+  .sw-arrow { display: none; }
+}
+@media (hover: none), (pointer: coarse) {
+  .sw-preview { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-body { animation: none; }
+  .sw-name { transition: none; }
+}

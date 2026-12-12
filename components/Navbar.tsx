@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import * as motion from "motion/react-client";
 import { ArrowUpRight, Plus } from "lucide-react";
 import SparkleIcon from "./SparkleIcon";
+import ThemeToggle from "./ThemeToggle";
 import { useChatContext } from "./ChatProvider";
 
 /**
@@ -131,23 +132,6 @@ export default function Navbar() {
 
   const isActive = (href: string) => href === pathname;
 
-  /** Same chat toggle the old "MiracLLM" control drove, restyled as the pill. */
-  const chatButton = (extra = "") => (
-    <button
-      onClick={() => {
-        setIsChatOpen(!isChatOpen);
-        setMenuOpen(false);
-      }}
-      data-cursor="pointer"
-      className={`inline-flex items-center justify-center px-5 h-[43px] font-sans text-[16px] font-medium uppercase tracking-[0.01em] transition-colors duration-200 ${
-        isChatOpen ? "bg-primary text-white" : "bg-foreground text-background hover:bg-primary hover:text-white"
-      } ${extra}`}
-      aria-label={isChatOpen ? "Close MiracLLM chat" : "Open MiracLLM chat"}
-    >
-      MiracLLM
-    </button>
-  );
-
   return (
     <>
       {/* `@container` scopes the breakpoints below to the content column
@@ -178,7 +162,7 @@ export default function Navbar() {
                 width={1643}
                 height={278}
                 priority
-                className="h-[30px] w-auto @min-[820px]:h-[34px] invert"
+                className="logo-mark h-[30px] w-auto @min-[820px]:h-[34px]"
               />
             </Link>
           </div>
@@ -189,11 +173,14 @@ export default function Navbar() {
             ))}
           </div>
 
+          {/* The light / dark switch took the MiracLLM pill's place; the chat
+              still opens from the floating button. */}
           <div className="hidden @min-[820px]:flex flex-1 justify-end items-center">
-            {chatButton()}
+            <ThemeToggle />
           </div>
 
           <div className="@min-[820px]:hidden flex flex-1 justify-end gap-4 items-center">
+            <ThemeToggle />
             <div ref={buttonRef}>
               <MenuIcon isOpen={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />
             </div>
@@ -221,18 +208,17 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
               />
             ))}
-            {chatButton("mt-2 w-full")}
           </div>
         </div>
       </motion.div>
 
-      {/* Phones keep the floating chat affordance the site already had. It
+      {/* The floating chat button opens MiracLLM on every screen size. It
           lives outside the container above because `container-type` makes an
           element the containing block for its fixed descendants, which would
           pin this to the navbar instead of the viewport. */}
       <button
         onClick={() => setIsChatOpen(!isChatOpen)}
-        className={`md:hidden fixed bottom-6 right-6 z-[60] flex items-center justify-center hover:text-primary active:scale-95 transition-all duration-200 rounded-full shadow-lg ${
+        className={`fixed bottom-6 right-6 z-[60] flex items-center justify-center hover:text-primary active:scale-95 transition-all duration-200 rounded-full shadow-lg ${
           isChatOpen
             ? "bg-primary/8 w-12 h-12 opacity-0 pointer-events-none"
             : "bg-primary w-12 h-12 opacity-100"

@@ -5,12 +5,20 @@ import { useEffect, useState } from "react";
 import * as motion from "motion/react-client";
 import ProjectMedia from "@/components/ProjectMedia";
 import HomeHero from "@/components/HomeHero";
+import SelectedWorks from "@/components/SelectedWorks";
 import { useChatContext } from "@/components/ChatProvider";
 import { bySlugs, getAspectRatio, type Project } from "@/lib/projects";
 
 const LEFT_COLUMN = ["openai", "govapay", "pokergpt"];
 const RIGHT_COLUMN = ["kaykav", "alexa", "cognition"];
-const SINGLE_COLUMN = ["openai", "kaykav", "govapay", "alexa", "pokergpt", "cognition"];
+const SINGLE_COLUMN = [
+  "openai",
+  "kaykav",
+  "govapay",
+  "alexa",
+  "pokergpt",
+  "cognition",
+];
 
 function ProjectCard({
   project,
@@ -60,7 +68,8 @@ function ProjectCard({
     </div>
   );
 
-  const className = "group block transition-all duration-300 ease-in-out !opacity-100";
+  const className =
+    "group block transition-all duration-300 ease-in-out !opacity-100";
 
   if (!project.clickable) {
     return (
@@ -109,67 +118,65 @@ export default function Home() {
 
   return (
     <>
-    <HomeHero projects={bySlugs(SINGLE_COLUMN)} />
-    <div className="flex flex-col p-6 w-full items-center gap-12 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col w-full max-w-[1800px]">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-          className="w-full"
-        >
-          {/* Parked for now — drop the `hidden` to bring it back. The bare
-              `h2` rule in globals.css is unlayered, so it outranks Tailwind's
-              layered utilities; hence the `!` on the size. */}
-          <h2 className="hidden !text-[64px] font-medium pt-12 lg:pt-20 pb-8">
-            Selected Work
-          </h2>
-
-          <div
-            className={`grid grid-cols-1 gap-6 pt-6 lg:pt-10 transition-all duration-300 ease-in-out ${
-              isSingleColumn ? "grid-cols-1" : "lg:grid-cols-2"
-            }`}
+      <HomeHero projects={bySlugs(SINGLE_COLUMN)} />
+      <div className="flex flex-col p-6 w-full items-center gap-12 font-[family-name:var(--font-geist-sans)]">
+        <main className="flex flex-col w-full max-w-[1800px]">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="w-full"
           >
-            {isSingleColumn ? (
-              <div className="flex flex-col gap-6">
-                {bySlugs(SINGLE_COLUMN).map((p) => (
-                  <ProjectCard
-                    key={p.slug}
-                    project={p}
-                    isChatOpen={isChatOpen}
-                    isSingleColumn={isSingleColumn}
-                  />
-                ))}
-              </div>
-            ) : (
-              <>
-                <div className="flex flex-col gap-6">
-                  {bySlugs(LEFT_COLUMN).map((p) => (
-                    <ProjectCard
-                      key={p.slug}
-                      project={p}
-                      isChatOpen={isChatOpen}
-                      isSingleColumn={isSingleColumn}
-                    />
-                  ))}
+            <SelectedWorks
+              projects={bySlugs(SINGLE_COLUMN)}
+              grid={
+                <div
+                  className={`grid grid-cols-1 gap-6 transition-all duration-300 ease-in-out ${
+                    isSingleColumn ? "grid-cols-1" : "lg:grid-cols-2"
+                  }`}
+                >
+                  {isSingleColumn ? (
+                    <div className="flex flex-col gap-6">
+                      {bySlugs(SINGLE_COLUMN).map((p) => (
+                        <ProjectCard
+                          key={p.slug}
+                          project={p}
+                          isChatOpen={isChatOpen}
+                          isSingleColumn={isSingleColumn}
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex flex-col gap-6">
+                        {bySlugs(LEFT_COLUMN).map((p) => (
+                          <ProjectCard
+                            key={p.slug}
+                            project={p}
+                            isChatOpen={isChatOpen}
+                            isSingleColumn={isSingleColumn}
+                          />
+                        ))}
+                      </div>
+                      <div className="flex flex-col gap-6">
+                        {bySlugs(RIGHT_COLUMN).map((p) => (
+                          <ProjectCard
+                            key={p.slug}
+                            project={p}
+                            isChatOpen={isChatOpen}
+                            isSingleColumn={isSingleColumn}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  )}
                 </div>
-                <div className="flex flex-col gap-6">
-                  {bySlugs(RIGHT_COLUMN).map((p) => (
-                    <ProjectCard
-                      key={p.slug}
-                      project={p}
-                      isChatOpen={isChatOpen}
-                      isSingleColumn={isSingleColumn}
-                    />
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-        </motion.div>
-        <div className="p-6 py-6" />
-      </main>
-    </div>
+              }
+            />
+          </motion.div>
+          <div className="p-6 py-6" />
+        </main>
+      </div>
     </>
   );
 }

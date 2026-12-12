@@ -1,348 +1,249 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Eye, ArrowUpRight, Mail, Camera, Search, Loader } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import "./CustomCursor.css";
+
+/*
+ * Reticle cursor: a dot at the pointer inside four corner brackets.
+ * - The brackets trail the pointer with easing.
+ * - Over a small link or button they spring out to frame it.
+ * - Over anything tagged with data-cursor (cards, media, email) or
+ *   data-cursor-text, they frame a short label instead.
+ * Fine pointers only; touch screens keep the system behaviour.
+ */
 
 const ABOUT_LABELS: Record<string, string> = {
-  about1: "THIS IS ME!",
-  about2: "PERFOMATIVE ZINE SEARCHING",
-  about3: "SHARING DESIGNS",
-  about4: "HACKING!",
-  about5: "BUILDING DESIGN COMMUNITIES",
-  about6: "HORSING AROUND",
-  about7: "DANCING <3",
-  about8: "TEACHING DANCE",
-  about9: "DANCE BATTLING",
-  about10: "ADVENTURING",
-  about11: "MATCHA MAXXING",
-  about12: "HIKING :)",
+  about1: "This is me!",
+  about2: "Performative zine searching",
+  about3: "Sharing designs",
+  about4: "Hacking!",
+  about5: "Building design communities",
+  about6: "Horsing around",
+  about7: "Dancing <3",
+  about8: "Teaching dance",
+  about9: "Dance battling",
+  about10: "Adventuring",
+  about11: "Matcha maxxing",
+  about12: "Hiking :)",
 };
 
-const widthCache = new Map<string, number>();
-let measureEl: HTMLSpanElement | null = null;
+const LABELS: Record<string, string> = {
+  "case-study": "View case study ↗",
+  overview: "View overview ↗",
+  video: "View video ↗",
+  devpost: "View on Devpost ↗",
+  blog: "View blog ↗",
+  github: "View on GitHub ↗",
+  twitter: "View post ↗",
+  site: "View website ↗",
+  "coming-soon": "Coming soon",
+  email: "Copy email",
+};
 
-/** Measures a label in the cursor's own font so the pill can size to it. */
-function measureLabel(text: string): number {
-  const cached = widthCache.get(text);
-  if (cached !== undefined) return cached;
+const SNAP =
+  'a, button, [role="button"], [role="radio"], [role="link"], [role="tab"], label, input, select, textarea, summary, [data-cursor="pointer"]';
+const BOX = 28; // idle reticle size
+const PAD = 6; // breathing room when framing an element
 
-  if (typeof document === "undefined") {
-    const approx = Math.ceil(text.length * 7.35);
-    widthCache.set(text, approx);
-    return approx;
+type Mode = "idle" | "snap" | "label";
+
+function labelFor(t: Element): string | null {
+  const textEl = t.closest("[data-cursor-text]");
+  if (textEl) {
+    const txt = textEl.getAttribute("data-cursor-text") || "";
+    return txt === "Open" ? "Open ↗" : txt;
   }
-
-  if (!measureEl) {
-    const el = document.createElement("span");
-    el.setAttribute("aria-hidden", "true");
-    el.className = "font-mono";
-    el.style.cssText =
-      "position:absolute;left:-10000px;top:0;visibility:hidden;white-space:nowrap;font-weight:500;font-size:0.875rem;pointer-events:none;letter-spacing:normal;";
-    document.body.appendChild(el);
-    measureEl = el;
-  }
-
-  measureEl.textContent = text;
-  const w = Math.ceil(measureEl.getBoundingClientRect().width);
-  widthCache.set(text, w);
-  return w;
+  const el = t.closest("[data-cursor]");
+  const key = el?.getAttribute("data-cursor");
+  if (!key || key === "pointer") return null;
+  if (/^about\d+$/.test(key)) return ABOUT_LABELS[key] ?? "Peek closer";
+  return LABELS[key] ?? null;
 }
 
 export default function CustomCursor() {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [isPointer, setIsPointer] = useState(false);
-  const [isClicking, setIsClicking] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const [hasMoved, setHasMoved] = useState(false);
+  const [enabled, setEnabled] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
 
-  const [isCaseStudy, setIsCaseStudy] = useState(false);
-  const [isVideo, setIsVideo] = useState(false);
-  const [isDevpost, setIsDevpost] = useState(false);
-  const [isBlog, setIsBlog] = useState(false);
-  const [isGithub, setIsGithub] = useState(false);
-  const [isEmail, setIsEmail] = useState(false);
-  const [emailCopied, setEmailCopied] = useState(false);
-  const [isSite, setIsSite] = useState(false);
-  const [isOverview, setIsOverview] = useState(false);
-  const [isTwitter, setIsTwitter] = useState(false);
-  const [aboutKey, setAboutKey] = useState<string | null>(null);
-  const [isComingSoon, setIsComingSoon] = useState(false);
-  const [hasCursorText, setHasCursorText] = useState(false);
-  const [cursorText, setCursorText] = useState("");
-
-  const expanded =
-    isCaseStudy ||
-    isVideo ||
-    isDevpost ||
-    isBlog ||
-    isTwitter ||
-    isGithub ||
-    isEmail ||
-    isSite ||
-    isOverview ||
-    hasCursorText ||
-    !!aboutKey ||
-    isComingSoon;
-
-  // Font swap changes text metrics, so drop the memoised label widths.
   useEffect(() => {
-    if (typeof document === "undefined" || !document.fonts?.ready) return;
-    const clear = () => widthCache.clear();
-    document.fonts.ready.then(clear).catch(clear);
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const set = () => setEnabled(mq.matches);
+    set();
+    mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
   }, []);
 
   useEffect(() => {
-    const onResize = () => {
-      setIsMobile(window.matchMedia("(max-width: 768px)").matches);
-    };
-    onResize();
-    window.addEventListener("resize", onResize);
+    if (!enabled) return;
+    const root = rootRef.current!,
+      dot = dotRef.current!,
+      box = boxRef.current!,
+      label = labelRef.current!;
+    document.documentElement.classList.add("has-cc");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const onMove = (e: MouseEvent) => {
-      requestAnimationFrame(() => {
-        setPos({ x: e.clientX, y: e.clientY });
-        if (!hasMoved) {
-          setHasMoved(true);
-          setIsVisible(true);
+    let px = -100,
+      py = -100; // pointer
+    // current and target box (x, y = centre)
+    const cur = { x: -100, y: -100, w: BOX, h: BOX };
+    const tgt = { ...cur };
+    let mode: Mode = "idle";
+    let snapEl: Element | null = null;
+    let labelText = "";
+    let pressed = false;
+    let seen = false;
+    let copiedUntil = 0;
+    let raf = 0;
+
+    const setMode = (m: Mode) => {
+      if (m === mode) return;
+      mode = m;
+      root.dataset.mode = m;
+    };
+
+    const resolve = (t: EventTarget | null) => {
+      const el = t instanceof Element ? t : null;
+      if (!el) {
+        setMode("idle");
+        snapEl = null;
+        return;
+      }
+      const lbl = labelFor(el);
+      if (lbl) {
+        const isEmail = !!el.closest('[data-cursor="email"]');
+        const text = isEmail && Date.now() < copiedUntil ? "Email copied!" : lbl;
+        if (text !== labelText) {
+          labelText = text;
+          label.textContent = text;
         }
-      });
-    };
-
-    const onHover = (e: MouseEvent) => {
-      requestAnimationFrame(() => {
-        const t = e.target as HTMLElement;
-        if (!t?.closest) return;
-
-        const pointerEl = t.closest('[data-cursor="pointer"]');
-        const comingSoon = t.closest('[data-cursor="coming-soon"]') !== null;
-        const interactive =
-          (t.closest('a, button, [role="button"], [type="button"]') !== null ||
-            pointerEl !== null) &&
-          !comingSoon;
-
-        const caseStudy = t.closest('[data-cursor="case-study"]') !== null;
-        const video = t.closest('[data-cursor="video"]') !== null;
-        const devpost = t.closest('[data-cursor="devpost"]') !== null;
-        const blog = t.closest('[data-cursor="blog"]') !== null;
-        const github = t.closest('[data-cursor="github"]') !== null;
-        const email = t.closest('[data-cursor="email"]') !== null;
-        const site = t.closest('[data-cursor="site"]') !== null;
-        const overview = t.closest('[data-cursor="overview"]') !== null;
-        const twitter = t.closest('[data-cursor="twitter"]') !== null;
-
-        const aboutEl = t.closest('[data-cursor^="about"]');
-        const rawAbout = aboutEl?.getAttribute("data-cursor") ?? null;
-        const about = rawAbout && /^about\d+$/.test(rawAbout) ? rawAbout : null;
-
-        const textEl = t.closest("[data-cursor-text]");
-
-        setIsPointer(interactive && aboutEl === null);
-        setIsCaseStudy(caseStudy);
-        setIsVideo(video);
-        setIsDevpost(devpost);
-        setIsBlog(blog);
-        setIsGithub(github);
-        setIsEmail(email);
-        setIsSite(site);
-        setIsOverview(overview);
-        setIsTwitter(twitter);
-        setAboutKey(about);
-        setIsComingSoon(comingSoon);
-        setHasCursorText(!!textEl);
-        setCursorText(textEl?.getAttribute("data-cursor-text") || "");
-        if (!email) setEmailCopied(false);
-      });
-    };
-
-    const onDown = () => setIsClicking(true);
-    const onUp = () => setIsClicking(false);
-    const onLeave = () => setIsVisible(false);
-    const onEnter = () => setIsVisible(true);
-
-    const onClick = async (e: MouseEvent) => {
-      const t = e.target as HTMLElement;
-      if (t?.closest?.('[data-cursor="email"]')) {
-        e.preventDefault();
-        try {
-          await navigator.clipboard.writeText("rachelc0715@gmail.com");
-          setEmailCopied(true);
-          setTimeout(() => setEmailCopied(false), 3000);
-        } catch (err) {
-          console.error("Failed to copy email:", err);
+        snapEl = null;
+        setMode("label");
+        return;
+      }
+      const s = el.closest(SNAP);
+      if (s) {
+        const r = s.getBoundingClientRect();
+        if (r.width <= 560 && r.height <= 150) {
+          snapEl = s;
+          setMode("snap");
+          return;
         }
       }
+      snapEl = null;
+      setMode("idle");
     };
 
-    document.addEventListener("mousemove", onMove);
-    document.addEventListener("mouseover", onHover);
-    document.addEventListener("mouseout", onHover);
+    const onMove = (e: MouseEvent) => {
+      px = e.clientX;
+      py = e.clientY;
+      if (!seen) {
+        seen = true;
+        cur.x = px;
+        cur.y = py;
+        root.dataset.on = "1";
+      }
+      resolve(e.target);
+    };
+    const onOver = (e: MouseEvent) => resolve(e.target);
+    const onDown = () => {
+      pressed = true;
+      root.dataset.down = "1";
+    };
+    const onUp = () => {
+      pressed = false;
+      delete root.dataset.down;
+    };
+    const onLeaveWin = (e: MouseEvent) => {
+      if (!e.relatedTarget) delete root.dataset.on;
+    };
+    const onEnterWin = () => {
+      if (seen) root.dataset.on = "1";
+    };
+    const onClick = (e: MouseEvent) => {
+      const t = e.target as Element | null;
+      if (t?.closest?.('[data-cursor="email"]')) {
+        copiedUntil = Date.now() + 3000;
+        labelText = "Email copied!";
+        label.textContent = labelText;
+      }
+    };
+    const onScroll = () => {
+      // Content moved under a still pointer: re-check what it is over.
+      resolve(document.elementFromPoint(px, py));
+    };
+
+    const tick = () => {
+      if (mode === "snap" && snapEl && snapEl.isConnected) {
+        const r = snapEl.getBoundingClientRect();
+        tgt.x = r.left + r.width / 2;
+        tgt.y = r.top + r.height / 2;
+        tgt.w = r.width + PAD * 2;
+        tgt.h = r.height + PAD * 2;
+      } else if (mode === "label") {
+        tgt.x = px;
+        tgt.y = py;
+        tgt.w = label.offsetWidth + 22;
+        tgt.h = label.offsetHeight + 14;
+      } else {
+        tgt.x = px;
+        tgt.y = py;
+        tgt.w = BOX;
+        tgt.h = BOX;
+      }
+      if (pressed) {
+        tgt.w *= 0.86;
+        tgt.h *= 0.86;
+      }
+      const k = reduce ? 1 : mode === "snap" ? 0.24 : 0.2;
+      cur.x += (tgt.x - cur.x) * k;
+      cur.y += (tgt.y - cur.y) * k;
+      cur.w += (tgt.w - cur.w) * k;
+      cur.h += (tgt.h - cur.h) * k;
+      box.style.transform = `translate3d(${cur.x - cur.w / 2}px, ${cur.y - cur.h / 2}px, 0)`;
+      box.style.width = cur.w + "px";
+      box.style.height = cur.h + "px";
+      dot.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+      raf = requestAnimationFrame(tick);
+    };
+
+    document.addEventListener("mousemove", onMove, { passive: true });
+    document.addEventListener("mouseover", onOver, { passive: true });
     document.addEventListener("mousedown", onDown);
     document.addEventListener("mouseup", onUp);
-    document.addEventListener("mouseleave", onLeave);
-    document.addEventListener("mouseenter", onEnter);
-    document.addEventListener("click", onClick);
+    document.addEventListener("mouseout", onLeaveWin);
+    document.addEventListener("mouseenter", onEnterWin);
+    document.addEventListener("click", onClick, true);
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    raf = requestAnimationFrame(tick);
 
     return () => {
-      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(raf);
+      document.documentElement.classList.remove("has-cc");
       document.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseover", onHover);
-      document.removeEventListener("mouseout", onHover);
+      document.removeEventListener("mouseover", onOver);
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("mouseup", onUp);
-      document.removeEventListener("mouseleave", onLeave);
-      document.removeEventListener("mouseenter", onEnter);
-      document.removeEventListener("click", onClick);
+      document.removeEventListener("mouseout", onLeaveWin);
+      document.removeEventListener("mouseenter", onEnterWin);
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("scroll", onScroll, { capture: true });
     };
-  }, [hasMoved]);
+  }, [enabled]);
 
-  if (isMobile) return null;
-
-  const label = isCaseStudy
-    ? "VIEW CASE STUDY"
-    : isVideo
-      ? "VIEW VIDEO"
-      : isDevpost
-        ? "VIEW ON DEVPOST"
-        : isBlog
-          ? "VIEW BLOG"
-          : isGithub
-            ? "VIEW ON GITHUB"
-            : isTwitter
-              ? "VIEW POST"
-              : isSite
-                ? "VIEW WEBSITE"
-                : isOverview
-                  ? "VIEW OVERVIEW"
-                  : aboutKey
-                    ? (ABOUT_LABELS[aboutKey] ?? "PEEK CLOSER")
-                    : isComingSoon
-                      ? "COMING SOON"
-                      : isEmail
-                        ? emailCopied
-                          ? "EMAIL COPIED!"
-                          : "COPY EMAIL"
-                        : hasCursorText
-                          ? cursorText
-                          : "";
-
-  const measured = aboutKey ? measureLabel(label) : 0;
-  const aboutWidth = aboutKey ? Math.max(120, 40 + measured + 6) : 0;
-  const textWidth = Math.max(120, 24 + label.length * 8 + 20);
-
-  const width =
-    isCaseStudy || isDevpost
-      ? 174
-      : isVideo
-        ? 134
-        : isBlog
-          ? 124
-          : isGithub
-            ? 168
-            : emailCopied
-              ? 154
-              : isEmail
-                ? 130
-                : isSite
-                  ? 148
-                  : isOverview
-                    ? 156
-                    : isTwitter
-                      ? 126
-                      : aboutKey
-                        ? aboutWidth
-                        : isComingSoon
-                          ? 138
-                          : hasCursorText
-                            ? textWidth
-                            : 16;
-
-  const iconStyle = { width: 16, height: 16 };
-  const icon =
-    isCaseStudy || isOverview ? (
-      <Eye style={iconStyle} />
-    ) : isVideo || isDevpost || isBlog || isGithub || isSite || isTwitter ? (
-      <ArrowUpRight style={iconStyle} />
-    ) : isEmail ? (
-      <Mail style={iconStyle} />
-    ) : aboutKey ? (
-      <Camera style={iconStyle} />
-    ) : hasCursorText ? (
-      <Search style={iconStyle} />
-    ) : isComingSoon ? (
-      <Loader style={iconStyle} />
-    ) : (
-      <></>
-    );
+  if (!enabled) return null;
 
   return (
-    <div
-      className="fixed pointer-events-none z-[9999] flex items-center"
-      style={{
-        left: `${pos.x}px`,
-        top: `${pos.y}px`,
-        transform: expanded
-          ? `translate(-${expanded ? 12 : 8}px, -50%)`
-          : "translateY(-50%)",
-        opacity: isVisible && hasMoved ? 1 : 0,
-        transition: "opacity 0.3s ease-out, transform 0.1s ease-out",
-        visibility: hasMoved ? "visible" : "hidden",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          background: "var(--primary)",
-          color: "#fff",
-          borderRadius: expanded ? 32 : 999,
-          width,
-          height: expanded ? 30 : 16,
-          fontWeight: 500,
-          fontSize: "0.875rem",
-          padding: expanded ? "0 10px" : 0,
-          userSelect: "none",
-          pointerEvents: "none",
-          whiteSpace: "nowrap",
-          boxShadow: expanded ? "0 2px 8px rgba(0,0,0,0.08)" : "none",
-          transition:
-            "width 0.2s ease-out, height 0.2s ease-out, border-radius 0.2s ease-out, gap 0.2s ease-out, box-shadow 0.2s ease-out, color 0.2s ease-out, transform 0.1s ease-out, padding 0.2s ease-out, opacity 0.2s ease-out",
-          justifyContent: "flex-start",
-          transform:
-            isClicking && !aboutKey
-              ? "scale(0.75)"
-              : isPointer && !expanded
-                ? "scale(1.5)"
-                : "scale(1)",
-          opacity: isComingSoon ? 0.5 : isPointer && !expanded ? 0.35 : 1,
-        }}
-      >
-        <span
-          style={{
-            opacity: expanded ? 1 : 0,
-            transition: "opacity 0.2s ease-out, margin 0.2s ease-out",
-            display: "flex",
-            alignItems: "center",
-            marginRight: expanded ? 8 : 0,
-            width: 16,
-            overflow: "hidden",
-          }}
-        >
-          {icon}
-        </span>
-        <span
-          style={{
-            opacity: expanded ? 1 : 0,
-            transition: "opacity 0.2s ease-out, width 0.2s ease-out",
-            width: expanded ? "auto" : 0,
-            overflow: "hidden",
-            whiteSpace: "nowrap",
-          }}
-          className="font-mono"
-        >
-          {label}
-        </span>
+    <div ref={rootRef} className="cc" data-mode="idle" aria-hidden="true">
+      <div ref={boxRef} className="cc-box">
+        <i className="tl" />
+        <i className="tr" />
+        <i className="bl" />
+        <i className="br" />
+        <span ref={labelRef} className="cc-label" />
       </div>
+      <div ref={dotRef} className="cc-dot" />
     </div>
   );
 }

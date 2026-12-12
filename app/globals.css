@@ -9,6 +9,19 @@
   color-scheme: dark;
 }
 
+/* Light mode, from the navbar switch (kept in localStorage). */
+html[data-theme="light"] {
+  --background: #fafcfd;
+  --foreground: #32404f;
+  --foreground-light: #32404f95;
+  color-scheme: light;
+}
+
+/* The logo artwork is dark; flip it on the dark theme. */
+html:not([data-theme="light"]) .logo-mark {
+  filter: invert(1);
+}
+
 @theme {
   /* lg is widened from the 64rem default. Because it stays in px while sm/md
      remain in rem, Tailwind emits the lg block before them — so at >=1200px a

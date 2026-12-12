@@ -1,0 +1,75 @@
+/* Reticle cursor. White with a difference blend, so it reads on dark and
+   light surfaces alike. */
+html.has-cc,
+html.has-cc * {
+  cursor: none !important;
+}
+
+.cc {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cc[data-on] { opacity: 1; }
+
+.cc-dot {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  will-change: transform;
+}
+.cc-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  transition: scale 0.2s;
+}
+.cc[data-mode="snap"] .cc-dot,
+.cc[data-mode="label"] .cc-dot { background: transparent; }
+.cc[data-mode="snap"] .cc-dot::after,
+.cc[data-mode="label"] .cc-dot::after { scale: 0; }
+
+.cc-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, width, height;
+}
+.cc-box i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 0 solid currentColor;
+}
+.cc-box .tl { left: 0; top: 0; border-left-width: 1.5px; border-top-width: 1.5px; }
+.cc-box .tr { right: 0; top: 0; border-right-width: 1.5px; border-top-width: 1.5px; }
+.cc-box .bl { left: 0; bottom: 0; border-left-width: 1.5px; border-bottom-width: 1.5px; }
+.cc-box .br { right: 0; bottom: 0; border-right-width: 1.5px; border-bottom-width: 1.5px; }
+
+.cc-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.cc[data-mode="label"] .cc-label { opacity: 1; transition-delay: 0.06s; }

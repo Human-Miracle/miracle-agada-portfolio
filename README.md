@@ -44,7 +44,7 @@ app/
   fonts.ts                Geist, Geist Mono, Pastiche Grotesque (WOFF2), plus unpreloaded Crimson Pro / Tiempos
 
 components/
-  CustomCursor.tsx        the orange pill cursor and its 12 hover states
+  CustomCursor.tsx        reticle cursor: dot + corner brackets that frame links and labels
   Navbar.tsx / NavLink    header, mobile menu, MiracLLM toggle, mobile FAB
   Footer.tsx              heart toggle, copy-to-clipboard email, social links
   ChatProvider.tsx        chat state, page context, mobile scroll lock
@@ -54,6 +54,8 @@ components/
   ProjectMediaBlock.tsx   case-study images and videos; videos load near view and pause off-screen
   AboutReveal.tsx         fade-up-on-scroll wrapper for the about page
   HomeHero.tsx            home hero: WebGL gradient, wordmark, case-study index and caption
+  SelectedWorks.tsx       "Selected Works" heading with the Grid / List view switch
+  ThemeToggle.tsx         light / dark switch in the navbar (dark by default)
   FlowPlayer.tsx          interactive phone-flow player (Gova Pay): autoplay, tabs, notes, screen rail
   ProjectSections.tsx     renders the 13 case-study block types (incl. the Gova Pay flow player)
   ProjectSidebar.tsx      back link + scroll-spy section nav
