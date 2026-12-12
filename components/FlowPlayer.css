@@ -17,8 +17,8 @@
 
 /* ============ flow player: one screen at a time ============ */
 .fw { --fw-acc: #a98bff; --fw-btn: #4d23a9; --fw-lime: #d1ff50; --fw-bg: #0a0a0e; --fw-line: rgba(255,255,255,.1);
-  --fw-vw: clamp(200px, min(19vw, 29vh), 280px); --fw-mono: var(--font-fw-mono), "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --fw-sans: var(--font-fw-sans), "Delight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fw-vw: clamp(200px, min(19vw, 29vh), 280px); --fw-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --fw-sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   font-family: var(--fw-sans); line-height: 1.5; -webkit-font-smoothing: antialiased; text-align: left;
   position: relative; background: var(--fw-bg); border: 1px solid var(--fw-line); border-radius: 6px; overflow: hidden; color: #fff; outline: none; }
 .fw::before { content: ""; position: absolute; left: 22%; top: 46%; width: 760px; height: 760px; transform: translate(-50%, -50%); pointer-events: none;

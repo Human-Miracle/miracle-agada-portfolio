@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { JetBrains_Mono } from "next/font/google";
 import { instrumentSerif } from "@/lib/serifFont";
 import type { Project } from "@/lib/projects";
 import "./HomeHero.css";
 
-const mono = JetBrains_Mono({ variable: "--font-hh-mono", subsets: ["latin"], weight: ["400", "500"] });
 const serif = instrumentSerif;
 export const EXPERIENCE: { year: string; org: string; href?: string; role: string }[] = [
   { year: "2026", org: "Gen Financial", href: "https://vantar.co", role: "Lead Design Engineer" },
@@ -15,6 +13,7 @@ export const EXPERIENCE: { year: string; org: string; href?: string; role: strin
   { year: "2025", org: "Moniepoint Group", href: "https://moniepoint.com", role: "Senior Product Designer" },
   { year: "2024", org: "Gova HQ", href: "https://www.linkedin.com/company/gova-hq/", role: "Co-founder (CPO)" },
   { year: "2023", org: "Medeloop", href: "https://medeloop.ai", role: "Senior Product Designer" },
+  { year: "2021", org: "Prembly", href: "https://prembly.com", role: "Lead, Product Design" },
 ];
 
 const WORD = "miracle";
@@ -193,7 +192,7 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
   return (
     <section
       ref={heroRef}
-      className={`hh ${mono.variable} ${serif.variable} ${ready ? "ready" : ""} ${noGl ? "no-gl" : ""}`}
+      className={`hh ${serif.variable} ${ready ? "ready" : ""} ${noGl ? "no-gl" : ""}`}
       aria-label="Introduction"
     >
       <div className="hh-fallback" aria-hidden="true" />

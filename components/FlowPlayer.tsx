@@ -1,23 +1,7 @@
 "use client";
 
 import { memo, useEffect, useRef } from "react";
-import { JetBrains_Mono } from "next/font/google";
-import localFont from "next/font/local";
 import "./FlowPlayer.css";
-
-const mono = JetBrains_Mono({
-  variable: "--font-fw-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  preload: false,
-});
-
-const sans = localFont({
-  variable: "--font-fw-sans",
-  src: "../public/fonts/Delight.woff2",
-  weight: "100 900",
-  preload: false,
-});
 
 /**
  * One step of a flow. Short keys follow the original data:
@@ -551,7 +535,7 @@ function FlowPlayer({ flows, caption }: { flows: Flow[]; caption?: string }) {
   const first = flows[0].steps[0];
 
   return (
-    <figure className={`fw-wrap my-4 ${mono.variable} ${sans.variable}`}>
+    <figure className="fw-wrap my-4">
       <div className="fw" ref={ref}>
         <div className="fw-bar">
           {flows.length > 1 ? (

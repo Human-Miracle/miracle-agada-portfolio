@@ -27,7 +27,6 @@ const VIDEO_SLUGS = new Set([
   "openai",
   "figma",
   "bloc",
-  "clafiya",
 ]);
 
 const IMAGE_SLUGS = new Set([
@@ -39,6 +38,7 @@ const IMAGE_SLUGS = new Set([
   "cognition",
   "kaykav",
   "govapay",
+  "clafiya",
 ]);
 
 type MediaKind = "loading" | "video" | "image" | "fallback";

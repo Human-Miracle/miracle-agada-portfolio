@@ -36,10 +36,11 @@ const ASPECT_RATIOS: Record<string, string> = {
 
 /**
  * Projects whose home card reuses another project's media. Vantar's card
- * keeps the video that was in the first slot.
+ * keeps the video that was in the first slot; Legacy keeps PokerGPT's.
  */
 const MEDIA_ALIAS: Record<string, string> = {
   vantar: "openai",
+  legacy: "pokergpt",
 };
 
 export const mediaSlug = (slug: string) => MEDIA_ALIAS[slug] ?? slug;

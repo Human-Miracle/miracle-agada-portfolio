@@ -1,21 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Inter, Source_Serif_4, JetBrains_Mono } from "next/font/google";
 import AboutReveal from "@/components/AboutReveal";
+import { instrumentSerif } from "@/lib/serifFont";
 import "./about.css";
-
-// The About page uses its own type system (Inter, Source Serif 4,
-// JetBrains Mono). Loading the fonts here keeps them off every other route.
-const inter = Inter({ subsets: ["latin"], variable: "--font-ab-inter" });
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-ab-serif",
-});
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-ab-mono",
-});
 
 export const metadata: Metadata = {
   title: "About | Miracle Agada",
@@ -64,7 +51,7 @@ const WALL = [
 
 export default function AboutPage() {
   return (
-    <div className={`ab ${inter.variable} ${sourceSerif.variable} ${jetbrainsMono.variable}`}>
+    <div className={`ab ${instrumentSerif.variable}`}>
       <section className="ab-hero">
         <div>
           <p className="ab-label" style={{ marginBottom: "1.5rem" }}>

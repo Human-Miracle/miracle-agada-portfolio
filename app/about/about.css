@@ -21,7 +21,7 @@
 
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-ab-inter), Arial, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-feature-settings: "ss01" on, "cv11" on;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -92,28 +92,28 @@ html[data-theme="light"] .ab .ab-principles .ab-serif-sm {
 
 /* Type */
 .ab .ab-display-xl {
-  font-family: var(--font-ab-inter), Arial, sans-serif;
+  font-family: var(--font-pastiche-grotesque), sans-serif;
   font-weight: 450;
   letter-spacing: -0.02em;
   font-size: clamp(2.75rem, 6.5vw, 6rem);
   line-height: 1.04;
 }
 .ab .ab-display-lg {
-  font-family: var(--font-ab-inter), Arial, sans-serif;
+  font-family: var(--font-pastiche-grotesque), sans-serif;
   font-weight: 450;
   letter-spacing: -0.015em;
   font-size: clamp(2.25rem, 5vw, 4.5rem);
   line-height: 1.06;
 }
 .ab .ab-display-md {
-  font-family: var(--font-ab-inter), Arial, sans-serif;
+  font-family: var(--font-pastiche-grotesque), sans-serif;
   font-weight: 450;
   letter-spacing: -0.01em;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   line-height: 1.12;
 }
 .ab .ab-label {
-  font-family: var(--font-ab-mono), monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--slate);
@@ -124,7 +124,7 @@ html[data-theme="light"] .ab .ab-principles .ab-serif-sm {
   font-size: 0.5625rem;
 }
 .ab .ab-body {
-  font-family: var(--font-ab-serif), Georgia, serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
   color: var(--ink-2);
   font-size: 1.125rem;
   line-height: 1.7;
@@ -136,12 +136,12 @@ html[data-theme="light"] .ab .ab-principles .ab-serif-sm {
   margin-top: 1.5rem;
 }
 .ab .ab-serif-sm {
-  font-family: var(--font-ab-serif), Georgia, serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-size: 0.9375rem;
   line-height: 1.625;
 }
 .ab .ab-num {
-  font-family: var(--font-ab-mono), monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.75rem;
   line-height: 1rem;
   margin-bottom: 1rem;
@@ -237,7 +237,7 @@ html[data-theme="light"] .ab .ab-principles .ab-serif-sm {
   margin-bottom: 1rem;
 }
 .ab .ab-looking em {
-  font-family: var(--font-ab-serif), Georgia, serif;
+  font-family: var(--font-hh-serif), Georgia, serif;
   font-style: italic;
 }
 .ab .ab-looking .ab-body {
@@ -278,7 +278,7 @@ html[data-theme="light"] .ab .ab-principles .ab-serif-sm {
   font-size: clamp(2.5rem, 5.2vw, 4.75rem);
 }
 .ab em {
-  font-family: var(--font-ab-serif), Georgia, serif;
+  font-family: var(--font-hh-serif), Georgia, serif;
   font-style: italic;
 }
 .ab strong {
@@ -316,7 +316,7 @@ html[data-theme="light"] .ab .ab-principles .ab-serif-sm {
 }
 .ab .ab-cta {
   margin-top: 2.5rem;
-  font-family: var(--font-ab-mono), monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;

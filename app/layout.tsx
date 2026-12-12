@@ -3,9 +3,6 @@ import "./globals.css";
 import {
   geistSans,
   geistMono,
-  crimsonPro,
-  crimsonProItalic,
-  tiemposText,
   pasticheGrotesque,
 } from "./fonts";
 import CustomCursor from "@/components/CustomCursor";
@@ -97,7 +94,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${crimsonPro.variable} ${crimsonProItalic.variable} ${tiemposText.variable} ${pasticheGrotesque.variable} antialiased custom-cursor custom-pointer font-[family-name:var(--font-geist-sans)]`}
+        className={`${geistSans.variable} ${geistMono.variable} ${pasticheGrotesque.variable} antialiased custom-cursor custom-pointer font-[family-name:var(--font-geist-sans)]`}
       >
         <CustomCursor />
         <ChatProvider>
