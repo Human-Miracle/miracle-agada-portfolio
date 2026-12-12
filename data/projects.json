@@ -44,6 +44,29 @@
       "linkType": "internal"
     },
     {
+      "heading": "A mobile wallet connecting the banked and the unbanked",
+      "title": "Gova Pay",
+      "tag": "Fintech · Mobile Wallet",
+      "image": "/projects/govapay.png",
+      "gif": "/projects/govapay.gif",
+      "slug": "govapay",
+      "role": "Product Designer",
+      "timeline": "Design to developer handoff",
+      "team": [
+        "1 Product Designer",
+        "Gova Pay engineering team"
+      ],
+      "skills": [
+        "Product Design",
+        "Mobile UX",
+        "Fintech Flows",
+        "Developer Handoff"
+      ],
+      "clickable": true,
+      "cursor": "case-study",
+      "linkType": "internal"
+    },
+    {
       "heading": "The world's first AI poker coach",
       "title": "PokerGPT",
       "tag": "Shipped 2023",

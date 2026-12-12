@@ -10,16 +10,16 @@ import SparkleIcon from "./SparkleIcon";
 import { useChatContext } from "./ChatProvider";
 
 /**
- * Nav destinations. Speaking and Courses have no page of their own yet, so
- * both point at the Connect section that already carries those tiles — swap
- * in the real routes when they exist.
+ * Nav destinations. Speaking has no page of its own yet, so it points at the
+ * Connect section that already carries that tile. Courses leaves the site for
+ * KayKav Academy, where the courses are sold.
  */
 const NAV_ITEMS: { label: string; href: string; external?: boolean }[] = [
   { label: "Work", href: "/" },
   { label: "Fun", href: "/fun" },
   { label: "Speaking", href: "/#connect" },
   { label: "About", href: "/about" },
-  { label: "Courses", href: "/#connect", external: true },
+  { label: "Courses", href: "https://learn.kaykav.academy/", external: true },
 ];
 
 function MenuIcon({ isOpen, onClick }: { isOpen: boolean; onClick: () => void }) {
@@ -74,6 +74,7 @@ function NavItem({
       href={href}
       prefetch={href.startsWith("/#") ? false : undefined}
       onClick={onClick}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       data-cursor="pointer"
       aria-current={active ? "page" : undefined}
       className="group flex items-center gap-1.5 !opacity-100 font-sans text-[17px] !text-[#111315] hover:!text-primary transition-colors duration-200"

@@ -1,0 +1,353 @@
+/*
+ * About page — a faithful port of human-miracle-portfolio.vercel.app/about.
+ *
+ * Everything is scoped under `.ab` so the site-wide element rules in
+ * globals.css (h1–h4, p, a, section) can't leak in. Those globals are
+ * unlayered and some use !important, which is why a few rules below repeat
+ * the property with !important or a doubled selector.
+ */
+
+.ab {
+  --paper: #fff;
+  --paper-2: #f4f5f7;
+  --ink: #0a0b0c;
+  --ink-2: #363a41;
+  --ink-3: #5d626a;
+  --slate: #5a5f67;
+  --line: #0a0b0c2e;
+  --accent-bright: #d61a1a;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ab-inter), Arial, sans-serif;
+  font-feature-settings: "ss01" on, "cv11" on;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.ab ::selection {
+  background: #ffc400;
+  color: #0a0b0c;
+}
+
+/* Undo the site-wide element styles inside the page. */
+.ab section {
+  display: block;
+  padding-top: 0;
+}
+.ab h1,
+.ab h2,
+.ab h3,
+.ab p,
+.ab figcaption,
+.ab li {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: none;
+}
+.ab a {
+  font-size: inherit;
+  color: inherit !important;
+}
+.ab a.ab-u {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+.ab a:hover {
+  color: inherit !important;
+  opacity: 0.7;
+}
+.ab ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ab figure {
+  margin: 0;
+}
+
+/* Type */
+.ab .ab-display-xl {
+  font-family: var(--font-ab-inter), Arial, sans-serif;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.75rem, 6.5vw, 6rem);
+  line-height: 1.04;
+}
+.ab .ab-display-lg {
+  font-family: var(--font-ab-inter), Arial, sans-serif;
+  font-weight: 450;
+  letter-spacing: -0.015em;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 1.06;
+}
+.ab .ab-display-md {
+  font-family: var(--font-ab-inter), Arial, sans-serif;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.12;
+}
+.ab .ab-label {
+  font-family: var(--font-ab-mono), monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+.ab .ab-label-xs {
+  font-size: 0.5625rem;
+}
+.ab .ab-body {
+  font-family: var(--font-ab-serif), Georgia, serif;
+  color: var(--ink-2);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.ab .ab-body > * + * {
+  margin-top: 1.25rem;
+}
+.ab .ab-body.ab-gap-6 > * + * {
+  margin-top: 1.5rem;
+}
+.ab .ab-serif-sm {
+  font-family: var(--font-ab-serif), Georgia, serif;
+  font-size: 0.9375rem;
+  line-height: 1.625;
+}
+.ab .ab-num {
+  font-family: var(--font-ab-mono), monospace;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Hero */
+.ab .ab-hero {
+  padding: 5rem var(--gutter) 4rem;
+  display: grid;
+  gap: 3rem;
+}
+.ab .ab-hero h1 {
+  max-width: 14ch;
+}
+.ab .ab-hero .ab-body {
+  margin-top: 2.5rem;
+  max-width: 56ch;
+}
+.ab .ab-portrait {
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  padding: 0.5rem;
+  max-width: 24rem;
+}
+.ab .ab-portrait img,
+.ab .ab-wall img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ab .ab-portrait figcaption {
+  margin-top: 0.5rem;
+}
+
+/* The arc */
+.ab .ab-arc {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.ab .ab-arc ol {
+  display: grid;
+}
+.ab .ab-arc li {
+  padding: 3rem var(--gutter);
+}
+.ab .ab-arc li + li {
+  border-top: 1px solid var(--line);
+}
+.ab .ab-arc .ab-num {
+  color: var(--slate);
+}
+.ab .ab-arc .ab-display-md {
+  margin-bottom: 0.75rem;
+}
+.ab .ab-arc .ab-serif-sm {
+  color: var(--ink-2);
+}
+.ab .ab-arc-note {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem var(--gutter);
+  font-family: var(--font-ab-serif), Georgia, serif;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.ab .ab-arc-note a {
+  font-style: normal;
+}
+
+/* Two-column prose sections */
+.ab .ab-split {
+  padding: 5rem var(--gutter);
+  display: grid;
+  gap: 3rem;
+}
+.ab .ab-split .ab-label {
+  margin-bottom: 1rem;
+}
+.ab .ab-split .ab-body {
+  max-width: 52ch;
+}
+.ab .ab-split.ab-border-b {
+  border-bottom: 1px solid var(--line);
+}
+
+/* Principles (dark panel) */
+.ab .ab-principles {
+  background: #0a0b0c;
+  color: #f4f6f8;
+  padding: 5rem var(--gutter);
+}
+.ab .ab-principles > .ab-label {
+  color: rgb(244 246 248 / 0.5);
+  margin-bottom: 1rem;
+}
+.ab .ab-principles h2 {
+  margin-bottom: 3.5rem;
+}
+.ab .ab-principles ol {
+  display: grid;
+  gap: 1px;
+  background: rgb(244 246 248 / 0.15);
+}
+.ab .ab-principles li {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 2rem;
+}
+.ab .ab-principles .ab-num {
+  color: var(--accent-bright);
+}
+.ab .ab-principles h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.ab .ab-principles .ab-serif-sm {
+  color: rgb(10 11 12 / 0.85);
+}
+
+/* What I'm looking for */
+.ab .ab-looking {
+  padding: 6rem var(--gutter);
+}
+.ab .ab-looking > div {
+  max-width: 56rem;
+}
+.ab .ab-looking .ab-label {
+  margin-bottom: 1rem;
+}
+.ab .ab-looking em {
+  font-family: var(--font-ab-serif), Georgia, serif;
+  font-style: italic;
+}
+.ab .ab-looking .ab-body {
+  margin-top: 2rem;
+  max-width: 56ch;
+}
+
+/* Photo wall */
+.ab .ab-photos {
+  padding: 6rem var(--gutter);
+}
+.ab .ab-photos .ab-label {
+  margin-bottom: 1rem;
+}
+.ab .ab-photos h2 {
+  margin-bottom: 3rem;
+}
+.ab .ab-wall {
+  columns: 2;
+  column-gap: 0.75rem;
+}
+.ab .ab-wall figure {
+  break-inside: avoid;
+  margin-bottom: 0.75rem;
+}
+.ab .ab-wall figure > div {
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  padding: 0.375rem;
+}
+.ab .ab-wall figcaption {
+  margin-top: 0.375rem;
+}
+
+/* Reveal on scroll (the reference fades sections in as they arrive). */
+.ab .ab-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ab .ab-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab .ab-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .ab .ab-principles ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .ab .ab-arc ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ab .ab-arc li + li {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .ab .ab-wall {
+    columns: 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ab .ab-hero {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .ab .ab-hero > :first-child {
+    grid-column: span 7 / span 7;
+  }
+  .ab .ab-hero > :last-child {
+    grid-column: span 5 / span 5;
+  }
+  .ab .ab-portrait {
+    margin-top: 4rem;
+    margin-left: auto;
+  }
+  .ab .ab-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ab .ab-wall {
+    columns: 4;
+  }
+}

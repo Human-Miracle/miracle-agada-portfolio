@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useInView } from "react-intersection-observer";
 
 /** Inline video with hover controls; shows play/replay/mute once it's long enough to warrant them. */
 function VideoBlock({
@@ -22,23 +23,44 @@ function VideoBlock({
   const [hovered, setHovered] = useState(false);
   const [showControls, setShowControls] = useState(false);
   const [muted, setMuted] = useState(true);
+  // Only fetch a video when it's about to scroll into view, and pause it
+  // once it leaves, so a long case study doesn't download every clip at once.
+  const { ref: viewRef, inView } = useInView({ rootMargin: "400px 0px" });
+  const inViewRef = useRef(false);
+  inViewRef.current = inView;
+  const [armed, setArmed] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (inView) setArmed(true);
+    const v = ref.current;
+    if (!v || !armed) return;
+    if (inView) {
+      if (playing) v.play().catch(() => {});
+    } else if (!v.paused) {
+      v.pause();
+      setPlaying(true); // resume when it comes back
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView, armed]);
 
   return (
     <div
+      ref={viewRef}
       className={`relative w-full ${
         border ? "border-[1px] border-foreground/10" : ""
       } bg-foreground-light/10 animate-pulse overflow-hidden group`}
+      style={ready ? undefined : { aspectRatio: "16 / 9" }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       <video
         ref={ref}
-        src={src}
+        src={armed ? src : undefined}
         autoPlay
         muted={muted}
         loop
         className={`w-full h-auto object-cover opacity-0 transition-opacity duration-500 ease-in-out ${className}`}
-        preload="auto"
+        preload={armed ? "auto" : "none"}
         playsInline
         data-inline-autoplay
         onLoadedData={(e) => {
@@ -52,6 +74,7 @@ function VideoBlock({
           if (v.duration && v.duration > 3 && !showControls) setShowControls(true);
         }}
         onLoadedMetadata={() => {
+          setReady(true);
           const d = ref.current?.duration;
           if (d && d > 3) setShowControls(true);
         }}
@@ -60,7 +83,10 @@ function VideoBlock({
           if (v.duration && v.duration > 3 && !showControls) setShowControls(true);
         }}
         onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
+        onPause={() => {
+          // Pauses caused by scrolling away shouldn't flip the user-facing state.
+          if (inViewRef.current) setPlaying(false);
+        }}
       />
       {showControls && (
         <div
@@ -175,6 +201,7 @@ export function ProjectMediaBlock({
         alt={alt || src}
         width={1920}
         height={1080}
+        sizes="(min-width: 1200px) 60vw, 100vw"
         className={`w-full h-auto object-cover opacity-0 transition-opacity duration-300 ${className}`}
         loading="lazy"
         onLoad={(e) => {

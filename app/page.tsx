@@ -7,11 +7,12 @@ import ProjectMedia from "@/components/ProjectMedia";
 import { useChatContext } from "@/components/ChatProvider";
 import { bySlugs, getAspectRatio, type Project } from "@/lib/projects";
 
-const LEFT_COLUMN = ["openai", "alexa", "figma", "rbc", "earth"];
-const RIGHT_COLUMN = ["kaykav", "pokergpt", "cognition", "1password"];
+const LEFT_COLUMN = ["openai", "govapay", "alexa", "figma", "rbc"];
+const RIGHT_COLUMN = ["kaykav", "pokergpt", "cognition", "1password", "earth"];
 const SINGLE_COLUMN = [
   "openai",
   "kaykav",
+  "govapay",
   "alexa",
   "pokergpt",
   "figma",

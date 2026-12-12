@@ -1,215 +1,270 @@
-"use client";
-
+import type { Metadata } from "next";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import * as motion from "motion/react-client";
-import { Mail } from "lucide-react";
-import aboutGroups from "@/data/aboutGroups.json";
+import Link from "next/link";
+import { Inter, Source_Serif_4, JetBrains_Mono } from "next/font/google";
+import AboutReveal from "@/components/AboutReveal";
+import "./about.css";
 
-type Photo = {
-  id: string;
-  src: string;
-  alt: string;
-  description: string;
-  width: number;
-  height: number;
+// The About page uses its own type system (Inter, Source Serif 4,
+// JetBrains Mono). Loading the fonts here keeps them off every other route.
+const inter = Inter({ subsets: ["latin"], variable: "--font-ab-inter" });
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-ab-serif",
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-ab-mono",
+});
+
+export const metadata: Metadata = {
+  title: "About | Miracle Agada",
+  description:
+    "Miracle Ojoajogwu Agada, most people call me purest. Product engineer, product designer and AI engineer from Kaduna, Nigeria.",
 };
-type Group = { label: string; photos: Photo[] };
 
-const GROUPS = aboutGroups as Group[];
+const EMAIL = "agadao.miracle@gmail.com";
+const KAYKAV = "https://learn.kaykav.academy/";
 
-/** Inline mail link that copies instead of navigating, with a mobile toast. */
-function CopyEmail({
-  email,
-  children,
-}: {
-  email: string;
-  children: React.ReactNode;
-}) {
-  const [showToast, setShowToast] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const hideRef = useRef<number | null>(null);
-  const fadeRef = useRef<number | null>(null);
+const ARC = [
+  { n: "01", title: "three years", body: "building on the web, while I was studying computer science." },
+  { n: "02", title: "nine years", body: "in UX, product design and product leadership." },
+  {
+    n: "03",
+    title: "thirteen months",
+    body: "building end-to-end with AI agents — frontend, backend, database, DevOps, deployment.",
+  },
+];
 
-  useEffect(
-    () => () => {
-      if (hideRef.current) window.clearTimeout(hideRef.current);
-      if (fadeRef.current) window.clearTimeout(fadeRef.current);
-    },
-    [],
-  );
+const PRINCIPLES = [
+  {
+    title: "ship to learn",
+    body: "A prototype in someone's hand beats a deck in someone's inbox. I build early — with code, no-code, or an AI pair — because real feedback only arrives after something exists.",
+  },
+  {
+    title: "design is a business function",
+    body: "I care how design moves adoption, trust and revenue. If I can't tell you why a decision matters to the business, I don't ship it.",
+  },
+  {
+    title: "systems over screens",
+    body: "One good screen helps once. A good system — design tokens, components, guidelines someone can apply without me — keeps helping after I've left the room.",
+  },
+  {
+    title: "teach what you know",
+    body: "Half of what I understand about design I learned by having to explain it. Teaching keeps me honest and keeps the ecosystem growing.",
+  },
+];
 
-  return (
-    <span className="relative inline-flex md:static">
-      <a
-        href={`mailto:${email}`}
-        data-cursor="email"
-        onClick={(e) => {
-          e.preventDefault();
-          navigator.clipboard.writeText(email).catch(() => {});
-          setShowToast(true);
-          requestAnimationFrame(() => setVisible(true));
-          if (hideRef.current) window.clearTimeout(hideRef.current);
-          if (fadeRef.current) window.clearTimeout(fadeRef.current);
-          fadeRef.current = window.setTimeout(() => setVisible(false), 1000);
-          hideRef.current = window.setTimeout(() => setShowToast(false), 1200);
-        }}
-      >
-        {children}
-      </a>
-      {showToast && (
-        <div className="absolute -top-9 -left-1 md:hidden z-10" aria-live="polite">
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              background: "var(--primary)",
-              color: "#fff",
-              borderRadius: 32,
-              width: 154,
-              height: 30,
-              fontWeight: 500,
-              fontSize: "0.875rem",
-              padding: "0 10px",
-              userSelect: "none",
-              whiteSpace: "nowrap",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
-              transition:
-                "width 0.2s ease-out, height 0.2s ease-out, border-radius 0.2s ease-out, gap 0.2s ease-out, box-shadow 0.2s ease-out, color 0.2s ease-out, transform 0.1s ease-out, padding 0.2s ease-out, opacity 0.2s ease-out",
-              justifyContent: "flex-start",
-              transform: visible ? "scale(1)" : "scale(0.75)",
-              opacity: visible ? 1 : 0,
-              pointerEvents: "none",
-            }}
-          >
-            <span
-              style={{
-                display: "flex",
-                alignItems: "center",
-                marginRight: 8,
-                width: 16,
-                overflow: "hidden",
-              }}
-            >
-              <Mail style={{ width: 16, height: 16 }} />
-            </span>
-            <span className="font-mono">EMAIL COPIED!</span>
-          </div>
-        </div>
-      )}
-    </span>
-  );
-}
+const WALL = [
+  { src: "photo-10.jpg", w: 832, h: 1248, alt: "Miracle Agada portrait" },
+  { src: "photo-04.jpg", w: 738, h: 556, alt: "Teaching a design session at COLAB Innovation Hub" },
+  { src: "photo-02.jpg", w: 450, h: 662, alt: "Miracle at work" },
+  { src: "photo-06.jpg", w: 508, h: 542, alt: "Workshop moment" },
+  { src: "photo-12.jpg", w: 960, h: 476, alt: "With the design community" },
+  { src: "photo-03.jpg", w: 392, h: 572, alt: "On stage" },
+  { src: "photo-08.jpg", w: 530, h: 424, alt: "Design critique session" },
+  { src: "photo-09.jpg", w: 378, h: 448, alt: "Candid moment" },
+  { src: "photo-05.jpg", w: 704, h: 572, alt: "Community event" },
+  { src: "photo-11.jpg", w: 708, h: 348, alt: "SAVED BRIDGES band performance" },
+];
 
 export default function AboutPage() {
   return (
-    <div className="flex flex-col p-6 w-full items-center gap-12 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col justify-between w-full max-w-[1800px] gap-12 min-h-[calc(100vh-120px)]">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
-          className="flex flex-col gap-8 py-8"
-        >
-          <h1 className="lg:w-1/2 lg:min-w-[640px]">
-            I&apos;m a designer, builder, &amp; dancer—optimizing for fun.
-          </h1>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.2, ease: "easeOut", delay: 0.1 }}
-            className="flex flex-col md:flex-row gap-12 lg:w-2/5 lg:min-w-[640px]"
-          >
-            <div className="flex flex-col gap-3 max-w-[720px]">
-              <p>
-                I think deeply about people, products, and the future of
-                technology. Currently having the most fun in exploring novel AI
-                interactions.
-              </p>
-              <p>
-                Open to contract work starting August 2026. If you&apos;re working
-                on something cool,{" "}
-                <span>
-                  <CopyEmail email="rachelc0715@gmail.com">
-                    let&apos;s chat!
-                  </CopyEmail>
-                </span>{" "}
-              </p>
-              <div>
-                <p>
-                  Outside of design, engineering, and being a computer science
-                  &amp; business student, I&apos;m:
-                </p>
-              </div>
-              <ul className="list-disc list-inside pl-3 text-foreground-light">
-                <li>building tech communities on campus</li>
-                <li>café hopping</li>
-                <li>flashing V4&apos;s</li>
-                <li>dancing, dancing, &amp; dancing</li>
-              </ul>
-              <p>
-                To befriend me or hire me, reach out on{" "}
-                <span>
-                  <a
-                    href="https://www.linkedin.com/in/rachel-jiayi-chen/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    LinkedIn
-                  </a>
-                </span>
-                ,{" "}
-                <span>
-                  <a href="https://x.com/racheljychen">X</a>
-                </span>
-                , or by{" "}
-                <span>
-                  <CopyEmail email="rachelc0715@gmail.com">email</CopyEmail>
-                </span>
-                —can&apos;t wait to meet you!
-              </p>
-            </div>
-          </motion.div>
-        </motion.div>
+    <div className={`ab ${inter.variable} ${sourceSerif.variable} ${jetbrainsMono.variable}`}>
+      <section className="ab-hero">
+        <div>
+          <p className="ab-label" style={{ marginBottom: "1.5rem" }}>
+            Kaduna, Nigeria
+          </p>
+          <h1 className="ab-display-xl">most people call me purest.</h1>
+          <div className="ab-body ab-gap-6">
+            <p>
+              My name is Miracle Ojoajogwu Agada. I&apos;m a product engineer, product designer
+              and AI engineer from Kaduna, Nigeria, and for over a decade my work has lived at
+              one seam: where human behaviour meets financial complexity.
+            </p>
+            <p>
+              That seam has taken me through some of African fintech&apos;s defining products —
+              agency-banking terminals used by over a million businesses, payment gateways,
+              fraud-review infrastructure, and the brand and design systems that hold them
+              together. Twelve years of building for people whose infrastructure the industry
+              assumes away.
+            </p>
+          </div>
+        </div>
+        <AboutReveal>
+          <figure className="ab-portrait">
+            <Image
+              src="/about/v2/portrait.jpg"
+              alt="Portrait of Miracle Agada"
+              width={1600}
+              height={2400}
+              sizes="(min-width: 1024px) 384px, 90vw"
+              priority
+            />
+            <figcaption className="ab-label ab-label-xs">portrait · miracle agada</figcaption>
+          </figure>
+        </AboutReveal>
+      </section>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.2, ease: "easeOut", delay: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 lg:gap-16 w-full"
-        >
-          {GROUPS.map((group) => (
-            <div
-              key={group.label}
-              className="flex flex-col gap-2 md:gap-3 min-w-0 pt-8"
-            >
-              <h4 className="font-mono text-[11px] sm:text-xs uppercase text-foreground/55">
-                {group.label}
-              </h4>
-              <div className="flex flex-row gap-2 sm:gap-3 md:gap-4 items-start">
-                {group.photos.map((photo) => (
-                  <div
-                    key={photo.id}
-                    className="flex-1 min-w-0 border-1 border-foreground/10 overflow-hidden select-none"
-                    data-cursor={photo.id}
-                  >
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      width={photo.width}
-                      height={photo.height}
-                      className="w-full h-auto opacity-0 transition-opacity duration-500 ease-in-out block pointer-events-none select-none"
-                      draggable={false}
-                      sizes="(max-width: 768px) 30vw, 22vw"
-                      onLoad={(e) => e.currentTarget.classList.remove("opacity-0")}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
+      <section aria-labelledby="arc-heading" className="ab-arc">
+        <h2 id="arc-heading" className="sr-only">
+          The arc
+        </h2>
+        <ol>
+          {ARC.map((a) => (
+            <li key={a.n}>
+              <AboutReveal>
+                <p className="ab-num">{a.n}</p>
+                <p className="ab-display-md">{a.title}</p>
+                <p className="ab-serif-sm">{a.body}</p>
+              </AboutReveal>
+            </li>
           ))}
-        </motion.div>
-      </main>
+        </ol>
+        <p className="ab-arc-note">
+          Every project in between solved for infrastructure the industry assumes away.{" "}
+          <Link className="ab-u" href="/">
+            The work →
+          </Link>
+        </p>
+      </section>
+
+      <section aria-labelledby="spine-heading" className="ab-split">
+        <AboutReveal>
+          <p className="ab-label" id="spine-heading">
+            The fintech spine
+          </p>
+          <div className="ab-body">
+            <p>
+              Seven fintechs in twelve years, two of them as co-founder. Fraud and AML
+              infrastructure, a neobank, an investment platform, payments.
+            </p>
+            <p>
+              At Góva HQ I was co-founder and Chief Product Officer for two years — vision,
+              strategy, the team, and in the end the decision to sunset it. At Moniepoint and at
+              Bloc I was in design. On Vantar I lead design and have contributed to the codebase.
+            </p>
+          </div>
+        </AboutReveal>
+        <AboutReveal>
+          <p className="ab-label">Product leadership</p>
+          <div className="ab-body">
+            <p>
+              Twice I have owned a product rather than a design function. Góva HQ was the first.
+              At HeartBeat365 I was Chief Product Officer, and designed and led product direction.
+            </p>
+            <p>
+              I trained as a computer scientist, and that background is compounding now: I work
+              daily with AI tools and write Python, and I&apos;m deliberately building toward
+              AI-assisted design — workflows where research synthesis, prototyping and iteration
+              run at model speed while judgment stays human. The fastest designers of the next
+              decade will be the ones who can direct machines; I intend to be one of them, and to
+              train others. I am currently reading for an MSc in Artificial Intelligence.
+            </p>
+          </div>
+        </AboutReveal>
+      </section>
+
+      <section aria-labelledby="principles-heading" className="ab-principles">
+        <p className="ab-label">How I work</p>
+        <h2 id="principles-heading" className="ab-display-lg">
+          four principles I don&apos;t bend
+        </h2>
+        <ol>
+          {PRINCIPLES.map((p, i) => (
+            <li key={p.title}>
+              <p className="ab-num">0{i + 1}</p>
+              <h3 className="ab-display-md">{p.title}</h3>
+              <p className="ab-serif-sm">{p.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="teaching-heading" className="ab-split ab-border-b">
+        <AboutReveal>
+          <p className="ab-label" id="teaching-heading">
+            KayKav
+          </p>
+          <div className="ab-body">
+            <p>
+              I co-founded KayKav, where I teach a two-evening-a-week cohort on building and
+              shipping with AI agents. It&apos;s how I pressure-test what I build — and it&apos;s
+              where the 76 builders and 12 shipped products came from.
+            </p>
+            <p>
+              The agency side of KayKav is not operational.{" "}
+              <a className="ab-u" href={KAYKAV} target="_blank" rel="noopener noreferrer">
+                What the cohorts shipped →
+              </a>
+            </p>
+          </div>
+        </AboutReveal>
+        <AboutReveal>
+          <p className="ab-label">COLAB · and away from work</p>
+          <div className="ab-body">
+            <p>I train designers and builders at COLAB Innovation Hub in Kaduna.</p>
+            <p>
+              When I&apos;m not pushing pixels or prompts, I lead SAVED BRIDGES, a band where I
+              play acoustic guitar to heal the souls of living creatures. The band is
+              non-negotiable.
+            </p>
+          </div>
+        </AboutReveal>
+      </section>
+
+      <section aria-labelledby="looking-heading" className="ab-looking">
+        <AboutReveal>
+          <p className="ab-label" id="looking-heading">
+            What I&apos;m looking for
+          </p>
+          <p className="ab-display-lg">
+            senior design leadership where <em>AI changes the work</em>, not just the pitch deck.
+          </p>
+          <div className="ab-body">
+            <p>
+              I&apos;m most useful leading design in products with real constraints — fintech,
+              infrastructure, emerging markets — where the team wants to prototype faster than
+              the org chart normally allows. Design management, AI-native product design, or both
+              at once.
+            </p>
+            <p>
+              If that sounds like your team,{" "}
+              <a className="ab-u" href={`mailto:${EMAIL}`}>
+                write to me
+              </a>
+              .
+            </p>
+          </div>
+        </AboutReveal>
+      </section>
+
+      <section aria-labelledby="photowall-heading" className="ab-photos">
+        <AboutReveal>
+          <p className="ab-label">Say cheese</p>
+          <h2 id="photowall-heading" className="ab-display-lg">
+            the photowall
+          </h2>
+        </AboutReveal>
+        <div className="ab-wall">
+          {WALL.map((p) => (
+            <AboutReveal as="figure" key={p.src}>
+              <div>
+                <Image
+                  src={`/about/v2/${p.src}`}
+                  alt={p.alt}
+                  width={p.w}
+                  height={p.h}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                />
+              </div>
+              <figcaption className="ab-label ab-label-xs">{p.alt.toLowerCase()}</figcaption>
+            </AboutReveal>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

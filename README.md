@@ -35,13 +35,13 @@ When deploying, set `GEMINI_API_KEY` in the host's environment variables too —
 ```
 app/
   layout.tsx              root shell: fonts, metadata, cursor, chat provider, nav, footer
-  page.tsx                home — intro, experience table, 9 project cards
-  about/page.tsx          bio + four labelled photo groups
+  page.tsx                home — intro, experience table, 10 project cards
+  about/page.tsx          bio, career arc, principles, photowall (styles in about/about.css)
   fun/page.tsx            13 side projects in a responsive column layout
-  projects/[slug]/page.tsx   all 10 case studies, rendered from data
+  projects/[slug]/page.tsx   all 11 case studies, rendered from data
   api/chat/route.ts       MiracLLM endpoint
   globals.css             design tokens, base typography, keyframes
-  fonts.ts                Geist, Geist Mono, Crimson Pro, Tiempos Text
+  fonts.ts                Geist, Geist Mono, Pastiche Grotesque (WOFF2), plus unpreloaded Crimson Pro / Tiempos
 
 components/
   CustomCursor.tsx        the orange pill cursor and its 12 hover states
@@ -50,16 +50,17 @@ components/
   ChatProvider.tsx        chat state, page context, mobile scroll lock
   ChatPanel.tsx           docked sidebar (desktop) / full-screen sheet (mobile)
   SelectionAsk.tsx        "Ask MiracLLM" chip that follows a text selection
-  ProjectMedia.tsx        project card thumbnails (video / image / colour fallback)
+  ProjectMedia.tsx        project card thumbnails (video / image / colour fallback), loaded when near view
+  ProjectMediaBlock.tsx   case-study images and videos; videos load near view and pause off-screen
+  AboutReveal.tsx         fade-up-on-scroll wrapper for the about page
   ProjectSections.tsx     renders the 12 case-study block types
   ProjectSidebar.tsx      back link + scroll-spy section nav
   ProjectContent.tsx      case-study header and metadata grid
 
 data/
-  projects.json           13 projects: heading, tag, role, timeline, team, skills
-  projectSections.json    439 content blocks across 10 case studies
+  projects.json           14 projects: heading, tag, role, timeline, team, skills
+  projectSections.json    484 content blocks across 11 case studies
   funItems.json           13 side projects
-  aboutGroups.json        12 about photos in 4 groups
 
 public/                   ~140 images, videos and SVGs, plus fonts and the resume PDF
 ```

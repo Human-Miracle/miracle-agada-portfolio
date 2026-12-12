@@ -18,6 +18,7 @@ const PLACEHOLDER_COLORS: Record<string, string> = {
   alexa: "#00144550",
   cognition: "#007FFF50",
   kaykav: "#2B5A9A50",
+  govapay: "#5B3FD950",
 };
 
 const VIDEO_SLUGS = new Set([
@@ -37,9 +38,8 @@ const IMAGE_SLUGS = new Set([
   "hackwestern",
   "cognition",
   "kaykav",
+  "govapay",
 ]);
-
-const videoCache = new Map<string, HTMLVideoElement>();
 
 type MediaKind = "loading" | "video" | "image" | "fallback";
 
@@ -54,7 +54,12 @@ export default function ProjectMedia({
   const [loaded, setLoaded] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [revealed, setRevealed] = useState(false);
-  const { ref, inView } = useInView();
+  // Start fetching a card's media just before it scrolls into view, then keep it.
+  const { ref, inView } = useInView({ rootMargin: "300px 0px" });
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (inView) setArmed(true);
+  }, [inView]);
 
   const color = PLACEHOLDER_COLORS[project.slug];
 
@@ -78,32 +83,13 @@ export default function ProjectMedia({
 
   useEffect(() => setKind(resolved), [resolved]);
 
-  // Warm the video's metadata before it scrolls in so the first frame
-  // doesn't flash the placeholder colour.
+  // Pause off-screen card videos so they stop decoding (and downloading).
   useEffect(() => {
-    if (resolved !== "video" || !inView) return;
-    const src = paths.video;
-    const preload = videoCache.has(src)
-      ? Promise.resolve(videoCache.get(src))
-      : new Promise<HTMLVideoElement>((resolve, reject) => {
-          const v = document.createElement("video");
-          v.src = src;
-          v.muted = true;
-          v.preload = "metadata";
-          v.playsInline = true;
-          v.load();
-          v.onloadedmetadata = () => {
-            videoCache.set(src, v);
-            resolve(v);
-          };
-          v.onerror = () => reject(new Error(`Failed to preload video: ${src}`));
-        });
-
-    preload.catch((e) => {
-      console.warn(`Failed to preload video for ${project.slug}:`, e);
-      setKind(IMAGE_SLUGS.has(project.slug) ? "image" : "fallback");
-    });
-  }, [resolved, paths.video, project.slug, inView]);
+    const v = videoRef.current;
+    if (!v || !armed) return;
+    if (inView) v.play().catch(() => {});
+    else v.pause();
+  }, [inView, armed]);
 
   const play = useCallback(() => {
     videoRef.current
@@ -146,6 +132,7 @@ export default function ProjectMedia({
                 )}
                 <video
                   ref={videoRef}
+                  src={armed ? paths.video : undefined}
                   className={`w-full h-full object-cover scale-102 transition-opacity duration-500 ease-in-out ${
                     loaded ? "opacity-100" : "opacity-0"
                   }`}
@@ -154,15 +141,13 @@ export default function ProjectMedia({
                   autoPlay
                   playsInline
                   data-inline-autoplay
-                  preload="metadata"
+                  preload={armed ? "auto" : "none"}
                   onLoadedData={play}
                   onCanPlay={onCanPlay}
                   onError={onError}
                   aria-label={`Video preview for ${project.title}`}
                   style={{ backgroundColor: color }}
-                >
-                  <source src={paths.video} type="video/mp4" />
-                </video>
+                />
                 <div
                   className="absolute inset-0 transition-opacity duration-500 ease-in-out pointer-events-none"
                   style={{
@@ -191,6 +176,7 @@ export default function ProjectMedia({
                     src={paths.image}
                     alt={`Preview image for ${project.title}`}
                     fill
+                    sizes="(min-width: 1200px) 45vw, 100vw"
                     className={`object-cover scale-102 transition-opacity duration-500 ${
                       loaded ? "opacity-100" : "opacity-0"
                     }`}

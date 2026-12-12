@@ -303,7 +303,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/openai/systems-thinking.svg"
+          "content": "/projects/openai/systems-thinking.webp"
         },
         {
           "type": "h4",
@@ -966,6 +966,306 @@
       ]
     }
   ],
+  "govapay": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Gova Pay is a mobile wallet for Nigerians, built around one line from its own intro screens: connecting the banked and the unbanked."
+        },
+        {
+          "type": "p",
+          "content": "People send and receive money in a few taps, request money from friends and contacts, buy airtime, and hold a virtual dollar card for paying abroad."
+        },
+        {
+          "type": "h4",
+          "content": "Solution"
+        },
+        {
+          "type": "h2",
+          "content": "A dark interface with violet actions and soft 3D illustrations, with every flow mapped screen by screen and annotated for the developers who would build it."
+        },
+        {
+          "type": "p",
+          "content": "We designed the core of the app: onboarding, returning-user login, sending money three ways, airtime and bills, and the virtual dollar card. Each flow below plays through the real screens, in order."
+        },
+        {
+          "type": "h4",
+          "content": "At a glance"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "7 flows",
+            "from first launch to a frozen dollar card",
+            "3 ways to pay",
+            "by GovaPay tag, phone number or bank account",
+            "9 shared parts",
+            "reused across every flow that moves money",
+            "A note on every screen",
+            "written beside the frame for the developers"
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "onboarding",
+      "title": "Onboarding",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Verified before the first naira moves"
+        },
+        {
+          "type": "p",
+          "content": "The app opens on an animated splash, then four intro cards whose image, text and counter move together. Registration starts with the customer's Bank Verification Number (BVN), which is checked before anything else. A face scan follows, doing two jobs at once: matching the face to the BVN photo, and a liveness check to make sure a real person is holding the phone."
+        },
+        {
+          "type": "p",
+          "content": "Only then does the customer create the account itself. The password rules tick off live as they type, a mismatch between the phone number's registered name and the BVN is caught on the spot, and a one-time code confirms the phone before the success screen and the new home dashboard."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/govapay/2-onboarding.mp4",
+          "caption": "Onboarding · 13 screens",
+          "subcaption": "Splash, intro cards, BVN, face scan, account details, password rules, one-time code, then the new home dashboard."
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "returning-users",
+      "title": "Returning users",
+      "content": [
+        {
+          "type": "h2",
+          "content": "A PIN instead of a password"
+        },
+        {
+          "type": "p",
+          "content": "Typing a password every time is the slowest part of opening a money app. So the first successful login ends on a modal asking the customer to set a six-digit PIN, which they create and confirm. From then on, the login screen asks only for that PIN. Signing out lives in the More tab."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/govapay/3-returning.mp4",
+          "caption": "Returning users · 8 screens",
+          "subcaption": "From password to PIN, including what happens when the details are wrong."
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "sending-money",
+      "title": "Sending money",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Three ways to pay someone"
+        },
+        {
+          "type": "p",
+          "content": "People think of the person they are paying in different ways, so there are three routes. A GovaPay tag is a username, found by search or picked from contacts. A phone number can be typed or imported straight from the address book. A bank account is checked against the account holder's name before anything is sent."
+        },
+        {
+          "type": "p",
+          "content": "All three end the same way: a confirmation sheet showing exactly who is being paid and how much, an authentication step, then a receipt."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/govapay/4-send-tag.mp4",
+          "caption": "By GovaPay tag · 10 screens",
+          "subcaption": "Sending starts from the Send shortcut on the balance card, or from the Transfer tab. A tag is a username, found by search or picked from contacts."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/govapay/5-send-phone.mp4",
+          "caption": "By phone number · 11 screens",
+          "subcaption": "Typed in, or imported straight from the address book."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/govapay/6-send-bank.mp4",
+          "caption": "By bank account · 7 screens",
+          "subcaption": "The account is checked against the holder's name before anything is sent. All three routes end on the same confirm, authenticate and receipt steps."
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "airtime-bills",
+      "title": "Airtime & bills",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Recharge in four taps"
+        },
+        {
+          "type": "p",
+          "content": "Payments sit in one grid: airtime, internet, electricity, TV, with betting marked as coming soon. Buying airtime means picking the network, entering a number or tapping a recent payment, and choosing an amount, with the account balance shown underneath. The same confirm, authenticate and done pattern closes it out."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/govapay/7-airtime.mp4",
+          "caption": "Buy airtime · 5 screens",
+          "subcaption": "MTN, Airtel, Glo and 9mobile sit in a row at the top. Buying airtime, start to finish."
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "dollar-card",
+      "title": "Dollar card",
+      "content": [
+        {
+          "type": "h2",
+          "content": "A virtual dollar card for paying abroad"
+        },
+        {
+          "type": "p",
+          "content": "The virtual dollar card is the feature that makes the wallet useful beyond Nigeria. A customer can get a card, confirm it, view its details, fund it from the wallet and see its transactions. Freezing and deleting are both on the card's own management screen, each with a confirmation and a clear success state."
+        },
+        {
+          "type": "demo",
+          "content": "/projects/govapay/8-dollar-card.mp4",
+          "caption": "Dollar card · 14 screens",
+          "subcaption": "The empty state does the selling. Then the whole life of a card: created, funded, refused deletion, frozen."
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "title": "Components",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Seven flows, one set of parts"
+        },
+        {
+          "type": "p",
+          "content": "The flows above feel like one product because they are assembled from the same few pieces. A customer who has confirmed one transfer already knows how to confirm an airtime top-up or a card top-up, because it is the same sheet followed by the same prompt."
+        },
+        {
+          "type": "p",
+          "content": "These are the parts that repeat, pulled out of the screens they live in."
+        },
+        {
+          "type": "2col-demo",
+          "content": [
+            "/projects/govapay/c1-46837.webp",
+            "/projects/govapay/c2-46986.webp"
+          ],
+          "caption": [
+            "01 Confirmation sheet",
+            "02 Face ID prompt"
+          ],
+          "subcaption": [
+            "Slides up before every transfer, top-up and airtime purchase. Who or what is being paid, how much, the fee, then one Confirm button. Used in: Tag · Phone · Bank · Airtime",
+            "The last step before money moves, in every flow that spends it. Used in: Transfers · Airtime · Card funding"
+          ]
+        },
+        {
+          "type": "2col-demo",
+          "content": [
+            "/projects/govapay/c3-46840.webp",
+            "/projects/govapay/c4-46838.webp"
+          ],
+          "caption": [
+            "03 Transaction PIN",
+            "04 Receipt"
+          ],
+          "subcaption": [
+            "The fallback for the confirmation sheet: same details, with a PIN keypad underneath. Used in: Transfers",
+            "Reference, receiver, date, fee and amount on a ticket-shaped card, with share, download and a route to help. Used in: Tag · Phone · Bank"
+          ]
+        },
+        {
+          "type": "2col-demo",
+          "content": [
+            "/projects/govapay/c5-46771.webp",
+            "/projects/govapay/c6-47032.webp"
+          ],
+          "caption": [
+            "05 Set up PIN modal",
+            "06 Are you sure? sheet"
+          ],
+          "subcaption": [
+            "Stops a first-time login once, to swap the password for a six-digit PIN. Used in: Returning users",
+            "Creating, deleting and freezing a card each get a sheet with a NOTE block that spells out the consequence. Used in: Dollar card"
+          ]
+        },
+        {
+          "type": "2col-demo",
+          "content": [
+            "/projects/govapay/c7-p-chips.webp",
+            "/projects/govapay/c8-p-toast.webp"
+          ],
+          "caption": [
+            "07 Password rule chips",
+            "08 Success banner"
+          ],
+          "subcaption": [
+            "Six rules that turn green one by one as the password meets them. Used in: Onboarding",
+            "One green line at the top of the screen when something has been done. Used in: PIN · Card freeze"
+          ]
+        },
+        {
+          "type": "demo",
+          "content": "/projects/govapay/c9-p-error.webp",
+          "caption": "09 Error banner",
+          "subcaption": "Red, with a plain sentence saying what went wrong and what to try instead. Used in: Dollar card"
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "Handoff",
+      "content": [
+        {
+          "type": "h2",
+          "content": "A note on every screen"
+        },
+        {
+          "type": "p",
+          "content": "Every screen in these flows carries a developer's note: what it is for, what it checks, and what should happen next. Some notes explain behaviour a static frame cannot show, like the splash animating every time the app opens, or the intro cards' image, text and counter moving as one component."
+        },
+        {
+          "type": "p",
+          "content": "Others raise open questions in the open, where the whole team could answer them: how customers who start on USSD should get into the app, and whether referral codes belonged in this release. Writing them beside the screen, not in a separate document, meant nobody could build one without reading the other."
+        },
+        {
+          "type": "image",
+          "content": "/projects/govapay/10-handoff-board.webp",
+          "caption": "How the onboarding flow was handed over: every screen, its note and the arrows between them, on one board."
+        }
+      ]
+    }
+  ],
   "earth": [
     {
       "id": "overview",
@@ -1071,7 +1371,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/earth/4-moodboard.svg"
+          "content": "/projects/earth/4-moodboard.webp"
         },
         {
           "type": "p",
@@ -1083,7 +1383,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/earth/5-design-system.svg"
+          "content": "/projects/earth/5-design-system.webp"
         }
       ]
     },
@@ -1101,7 +1401,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/earth/6-layout.svg"
+          "content": "/projects/earth/6-layout.webp"
         },
         {
           "type": "h4",
@@ -1113,7 +1413,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/earth/7-scroll-challenge.svg"
+          "content": "/projects/earth/7-scroll-challenge.webp"
         },
         {
           "type": "p",
@@ -1121,7 +1421,7 @@
         },
         {
           "type": "video",
-          "content": "/projects/earth/8-final.mov"
+          "content": "/projects/earth/8-final.mp4"
         }
       ]
     },
@@ -1139,7 +1439,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/earth/9-beta-launch.svg"
+          "content": "/projects/earth/9-beta-launch.webp"
         }
       ]
     },
@@ -1281,7 +1581,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/pokergpt/2-outcomes.svg"
+          "content": "/projects/pokergpt/2-outcomes.webp"
         },
         {
           "type": "divider",
@@ -1398,7 +1698,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/pokergpt/6-competitors.svg"
+          "content": "/projects/pokergpt/6-competitors.webp"
         },
         {
           "type": "p",
@@ -1444,7 +1744,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/pokergpt/9-feature-exploration.svg"
+          "content": "/projects/pokergpt/9-feature-exploration.webp"
         },
         {
           "type": "h3",
@@ -1456,7 +1756,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/pokergpt/game-mode.svg"
+          "content": "/projects/pokergpt/game-mode.webp"
         },
         {
           "type": "p",
@@ -1478,7 +1778,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/pokergpt/10-mockups.svg"
+          "content": "/projects/pokergpt/10-mockups.webp"
         }
       ]
     },
@@ -1909,7 +2209,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/linkedin/2-demo-day.svg"
+          "content": "/projects/linkedin/2-demo-day.webp"
         },
         {
           "type": "divider",
@@ -1957,7 +2257,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/linkedin/5-jtbd.svg"
+          "content": "/projects/linkedin/5-jtbd.webp"
         },
         {
           "type": "p",
@@ -2064,7 +2364,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/linkedin/1-linkedin-overview.svg"
+          "content": "/projects/linkedin/1-linkedin-overview.webp"
         }
       ]
     },
@@ -2164,7 +2464,7 @@
         },
         {
           "type": "image",
-          "content": "/projects/rbc/4-pitch.svg"
+          "content": "/projects/rbc/4-pitch.webp"
         },
         {
           "type": "h4",
