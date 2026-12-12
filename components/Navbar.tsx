@@ -77,7 +77,7 @@ function NavItem({
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       data-cursor="pointer"
       aria-current={active ? "page" : undefined}
-      className="group flex items-center gap-1.5 !opacity-100 font-sans text-[17px] !text-[#111315] hover:!text-primary transition-colors duration-200"
+      className="group flex items-center gap-1.5 !opacity-100 font-sans text-[17px] !text-foreground hover:!text-primary transition-colors duration-200"
     >
       {label}
       {external ? (
@@ -139,8 +139,8 @@ export default function Navbar() {
         setMenuOpen(false);
       }}
       data-cursor="pointer"
-      className={`inline-flex items-center justify-center px-5 h-[43px] font-sans text-[16px] font-medium uppercase tracking-[0.01em] text-background transition-colors duration-200 ${
-        isChatOpen ? "bg-primary" : "bg-[#111315] hover:bg-primary"
+      className={`inline-flex items-center justify-center px-5 h-[43px] font-sans text-[16px] font-medium uppercase tracking-[0.01em] transition-colors duration-200 ${
+        isChatOpen ? "bg-primary text-white" : "bg-foreground text-background hover:bg-primary hover:text-white"
       } ${extra}`}
       aria-label={isChatOpen ? "Close MiracLLM chat" : "Open MiracLLM chat"}
     >
@@ -158,9 +158,7 @@ export default function Navbar() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
-        className={`@container flex justify-center px-6 md:px-12 py-3 z-50 bg-background border-b border-foreground/10 lg:h-16 items-center relative min-h-[32px] ${
-          pathname === "/" ? "nav-dark" : ""
-        }`}
+        className={`@container flex justify-center px-6 md:px-12 py-3 z-50 bg-background border-b border-foreground/10 lg:h-16 items-center relative min-h-[32px]`}
       >
         <div className="max-w-[1800px] w-full flex items-center relative">
           {/* Equal-weight spacers either side keep the links centred without
@@ -180,7 +178,7 @@ export default function Navbar() {
                 width={1643}
                 height={278}
                 priority
-                className="h-[30px] w-auto @min-[820px]:h-[34px]"
+                className="h-[30px] w-auto @min-[820px]:h-[34px] invert"
               />
             </Link>
           </div>

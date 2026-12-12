@@ -136,29 +136,6 @@
       "linkType": "internal"
     },
     {
-      "heading": "Innovation management for Fortune 500s",
-      "title": "Earth",
-      "tag": "Shipped 2023",
-      "image": "/projects/earth.svg",
-      "gif": "/projects/earth.gif",
-      "slug": "earth",
-      "role": "Product Designer & Frontend Engineer",
-      "timeline": "Jan - Dec 2023",
-      "team": [
-        "1 PM",
-        "2 Engineers",
-        "1 Designer (me!)"
-      ],
-      "skills": [
-        "Product Design",
-        "Frontend Engineering",
-        "User Research"
-      ],
-      "clickable": true,
-      "cursor": "case-study",
-      "linkType": "internal"
-    },
-    {
       "heading": "Application tracking on LinkedIn",
       "title": "LinkedIn",
       "tag": "Pitched 2024",

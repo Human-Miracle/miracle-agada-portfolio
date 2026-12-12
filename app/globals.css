@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafcfd;
-  --foreground: #32404f;
-  --foreground-light: #32404f95;
+  /* Dark site, set on the same near-black ink as the home hero. */
+  --background: #0a0e13;
+  --foreground: #e8edf2;
+  --foreground-light: #e8edf299;
   --primary: #cf3a2e;
+  color-scheme: dark;
 }
 
 @theme {
@@ -260,37 +262,5 @@ section {
   .media-wide {
     width: min(calc(100% + (100vw - 100%) / 2 - 88px), calc(100% + (1800px - 100%) / 2 - 88px));
     max-width: 1180px;
-  }
-}
-
-/* Home page: the navbar sits on the dark hero, so it goes dark too. Layered
-   so it outranks the navbar's own important utilities. */
-@layer utilities {
-  .nav-dark {
-    background-color: #0a0e13 !important;
-    border-color: rgb(255 255 255 / 0.1) !important;
-  }
-  .nav-dark > div:first-child img {
-    filter: invert(1);
-  }
-  .nav-dark > div:first-child a.group {
-    color: #fff !important;
-  }
-  .nav-dark > div:first-child a.group:hover {
-    color: var(--primary) !important;
-  }
-  .nav-dark > div:first-child a.group svg {
-    color: rgb(255 255 255 / 0.5);
-  }
-  .nav-dark > div:first-child button[aria-label="Open MiracLLM chat"] {
-    background-color: #fff;
-    color: #000;
-  }
-  .nav-dark > div:first-child button[aria-label="Open MiracLLM chat"]:hover {
-    background-color: var(--primary);
-    color: #fff;
-  }
-  .nav-dark > div:first-child svg[width="26"] {
-    color: #fff;
   }
 }

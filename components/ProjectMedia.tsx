@@ -6,7 +6,6 @@ import { useInView } from "react-intersection-observer";
 import type { Project } from "@/lib/projects";
 
 const PLACEHOLDER_COLORS: Record<string, string> = {
-  earth: "#7AAEE950",
   pokergpt: "#DDD0FC50",
   "1password": "#1A316E50",
   openai: "#E98D3450",
@@ -22,7 +21,6 @@ const PLACEHOLDER_COLORS: Record<string, string> = {
 };
 
 const VIDEO_SLUGS = new Set([
-  "earth",
   "pokergpt",
   "1password",
   "openai",

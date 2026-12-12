@@ -90,13 +90,6 @@ export function getSuggestions({
           "What were Apple's ecosystem constraints?",
           "How did you approach user research?",
         );
-      } else if (projectSlug === "earth") {
-        list.push(
-          "How does Earth support hackathons?",
-          "What was the user research process?",
-          "How did you scale to 8,000+ users?",
-          "What was your design approach?",
-        );
       } else if (projectSlug === "rbc") {
         list.push(
           "What was the generative AI solution?",

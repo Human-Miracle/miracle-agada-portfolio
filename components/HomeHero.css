@@ -14,6 +14,7 @@
   --hh-display: var(--font-pastiche-grotesque), "Helvetica Neue", Arial, sans-serif;
   --hh-serif: var(--font-hh-serif), "Instrument Serif", Georgia, serif;
   position: relative;
+  container: hh / inline-size;
   display: flex;
   flex-direction: column;
   min-height: calc(100svh - 64px);
@@ -67,40 +68,42 @@
 .hh-list { width: min(480px, 100%); }
 .hh-projects { justify-self: end; }
 
-/* ---- intro strip: sits on the wordmark, in the top band's columns ---- */
+/* ---- intro: one centred group on the wordmark, set like the caption ---- */
 .hh .hh-intro {
   position: relative;
   z-index: 2;
   margin-top: auto;
-  padding-top: clamp(28px, 5vh, 56px);
+  padding-top: clamp(12px, 3vh, 56px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
-  gap: clamp(24px, 3vw, 64px);
-  align-items: end;
+  justify-items: center;
+  gap: clamp(4px, 0.9vh, 8px);
+  text-align: center;
 }
 .hh .hh-title {
-  margin: 0;
-  font-family: var(--hh-display);
-  font-weight: 500;
-  font-size: clamp(22px, 1.75vw, 32px);
-  line-height: 1.1;
-  letter-spacing: -0.018em;
+  margin: 4px 0 0;
+  max-width: 24ch;
+  font-family: var(--hh-serif);
+  font-style: italic;
+  font-weight: 400;
+  /* Shrinks on short screens so the wordmark stays in view. */
+  font-size: min(clamp(30px, 2.7vw, 52px), 5.6vh);
+  line-height: 1;
+  letter-spacing: -0.015em;
   color: #fff;
   text-wrap: balance;
 }
 .hh .hh-title em {
-  font-style: normal;
-  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.55);
 }
 .hh .hh-sub {
-  justify-self: end;
-  margin: 0;
-  width: min(480px, 100%);
+  margin: 4px 0 0;
+  max-width: 52ch;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-size: 14.5px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.62);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .hh-list ul { list-style: none; margin: 8px 0 0; padding: 0; }
@@ -131,8 +134,8 @@
 .hh a.hh-row:focus-visible { color: #fff !important; padding-left: 10px; }
 .hh a.hh-row:hover .k,
 .hh a.hh-row:focus-visible .k,
-.hh .hh-projects li.on .k { color: var(--primary); }
-.hh .hh-projects li.on .hh-row { color: #fff !important; }
+.hh .hh-list li.on .k { color: var(--primary); }
+.hh .hh-list li.on .hh-row { color: #fff !important; }
 
 /* ---- hover caption: the middle column of the top band on wide screens,
    a full-width row under it on narrower ones ---- */
@@ -223,22 +226,23 @@
 .hh-rise.d3 { transition-delay: 0.74s; }
 .hh.ready .hh-rise { opacity: 1; translate: 0 0; }
 
-@media (max-width: 1099px) {
-  .hh-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* Container queries: the hero narrows when the chat panel docks. */
+@container hh (max-width: 1099px) {
+  .hh-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 14px; }
   .hh-cap { grid-column: 1 / -1; grid-row: 2; }
-  .hh .hh-cap b { font-size: clamp(40px, 5vw, 56px); }
-  .hh .hh-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 10px; padding-top: 20px; }
-  .hh .hh-intro .hh-mn { grid-column: 1 / -1; }
+  .hh .hh-intro { padding-top: 28px; }
+  .hh .hh-cap b { font-size: clamp(36px, 4.6vw, 52px); }
 }
 
-@media (max-width: 860px) {
+@container hh (max-width: 860px) {
   .hh-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hh .hh-intro { padding-top: 24px; }
   .hh-projects { display: none; }
   .hh-list { width: 100%; }
   .hh-cap { grid-row: auto; }
   .hh .hh-cap b { font-size: clamp(40px, 10vw, 60px); }
-  .hh .hh-intro { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
-  .hh .hh-sub { justify-self: start; font-size: 14px; }
+  .hh .hh-title { font-size: clamp(26px, 7vw, 34px); }
+  .hh .hh-sub { font-size: 14px; }
   .hh .hh-row { font-size: 10.5px; grid-template-columns: 40px minmax(0, 1fr) auto; }
 }
 

@@ -131,7 +131,8 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
   const wordRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [noGl, setNoGl] = useState(false);
-  const [cur, setCur] = useState(0);
+  // What the centre caption shows: a case study (p) or a role (e).
+  const [sel, setSel] = useState<{ kind: "p" | "e"; i: number }>({ kind: "p", i: 0 });
   const [touch, setTouch] = useState(false);
   const N = projects.length;
 
@@ -172,17 +173,26 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
     const id = setInterval(() => {
       const r = heroRef.current?.getBoundingClientRect();
       if (document.hidden || !r || r.bottom < window.innerHeight * 0.4) return;
-      setCur((c) => (c + 1) % N);
+      setSel((s) => ({ kind: "p", i: s.kind === "p" ? (s.i + 1) % N : 0 }));
     }, 2800);
     return () => clearInterval(id);
   }, [N]);
 
-  const p = projects[cur];
+  const exp = sel.kind === "e" ? EXPERIENCE[sel.i] : null;
+  const p = projects[sel.kind === "p" ? sel.i : 0];
+  const cap = exp
+    ? { key: "e" + sel.i, n: exp.year, title: exp.org, tag: exp.role }
+    : { key: p.slug, n: `${pad(sel.i + 1)} / ${pad(N)}`, title: p.title, tag: p.tag };
   const openCur = () => {
+    if (exp) {
+      if (exp.href) window.open(exp.href, "_blank", "noopener,noreferrer");
+      return;
+    }
     const href = hrefOf(p);
     if (p.linkType === "external") window.open(href, "_blank", "noopener,noreferrer");
     else window.location.assign(href);
   };
+  const isOn = (kind: "p" | "e", i: number) => (sel.kind === kind && sel.i === i ? "on" : "");
 
   return (
     <section
@@ -197,7 +207,7 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
         <div className="hh-list hh-exp hh-rise">
           <p className="hh-mn hh-dim">[ Experience ]</p>
           <ul>
-            {EXPERIENCE.map((e) => {
+            {EXPERIENCE.map((e, i) => {
               const inner = (
                 <>
                   <span className="k">{e.year}</span>
@@ -206,7 +216,12 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
                 </>
               );
               return (
-                <li key={e.org}>
+                <li
+                  key={e.org}
+                  className={isOn("e", i)}
+                  onMouseEnter={() => setSel({ kind: "e", i })}
+                  onFocus={() => setSel({ kind: "e", i })}
+                >
                   {e.href ? (
                     <a className="hh-row" href={e.href} target="_blank" rel="noopener noreferrer">
                       {inner}
@@ -219,26 +234,25 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
             })}
           </ul>
         </div>
-        {/* The case under the cursor in the index; on touch screens it cycles
-            and opens on tap. Decorative on desktop: the index carries it. */}
+        {/* The case or role under the cursor in either list; on touch screens
+            it cycles through the work and opens on tap. Decorative on
+            desktop: the lists carry it. */}
         <div
           className={`hh-cap hh-rise d3 ${touch ? "tap" : ""}`}
           {...(touch
             ? {
                 role: "link",
                 tabIndex: 0,
-                "aria-label": `Open ${p.title}`,
+                "aria-label": `Open ${cap.title}`,
                 onClick: openCur,
                 onKeyDown: (e: React.KeyboardEvent) => e.key === "Enter" && openCur(),
               }
             : { "aria-hidden": true })}
         >
-          <div className="hh-cap-in" key={p.slug}>
-            <span className="hh-mn">
-              {pad(cur + 1)} / {pad(N)}
-            </span>
-            <b>{p.title}</b>
-            <span className="hh-mn hh-dim">{p.tag}</span>
+          <div className="hh-cap-in" key={cap.key}>
+            <span className="hh-mn">{cap.n}</span>
+            <b>{cap.title}</b>
+            <span className="hh-mn hh-dim">{cap.tag}</span>
           </div>
         </div>
 
@@ -257,9 +271,9 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
               return (
                 <li
                   key={x.slug}
-                  className={i === cur ? "on" : ""}
-                  onMouseEnter={() => setCur(i)}
-                  onFocus={() => setCur(i)}
+                  className={isOn("p", i)}
+                  onMouseEnter={() => setSel({ kind: "p", i })}
+                  onFocus={() => setSel({ kind: "p", i })}
                 >
                   {ext ? (
                     <a className="hh-row" href={hrefOf(x)} target="_blank" rel="noopener noreferrer">
@@ -278,11 +292,7 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
       </div>
 
       <div className="hh-intro hh-rise d3">
-        <p className="hh-mn">
-          [ Product designer + engineer ]
-          <br />
-          <span className="hh-dim">Kaduna, Nigeria</span>
-        </p>
+        <p className="hh-mn">[ Product designer + engineer ]</p>
         <h1 className="hh-title">
           A decade in design and product. <em>Now I ship the whole stack.</em>
         </h1>
