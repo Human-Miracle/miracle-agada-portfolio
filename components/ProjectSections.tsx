@@ -120,6 +120,25 @@ function renderBlock(block: ContentBlock, key: number) {
         </div>
       );
 
+    // Full-width media with the caption underneath, for recordings that
+    // need the whole column to be readable.
+    case "wide-demo":
+      return (
+        <div key={key} className="w-full flex flex-col my-4">
+          <MediaSlot
+            content={block.content as string}
+            className="overflow-clip"
+            audio={block.audio}
+          />
+          {block.caption && (
+            <h3 className="mt-4 text-sm">{block.caption as string}</h3>
+          )}
+          {block.subcaption && (
+            <p className="mt-1 text-sm max-w-[60ch]">{block.subcaption as string}</p>
+          )}
+        </div>
+      );
+
     case "double-demo": {
       const items = block.content as string[];
       return (

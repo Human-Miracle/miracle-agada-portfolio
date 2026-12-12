@@ -1031,7 +1031,7 @@
           "content": "Only then does the customer create the account itself. The password rules tick off live as they type, a mismatch between the phone number's registered name and the BVN is caught on the spot, and a one-time code confirms the phone before the success screen and the new home dashboard."
         },
         {
-          "type": "demo",
+          "type": "wide-demo",
           "content": "/projects/govapay/2-onboarding.mp4",
           "caption": "Onboarding · 13 screens",
           "subcaption": "Splash, intro cards, BVN, face scan, account details, password rules, one-time code, then the new home dashboard."
@@ -1055,7 +1055,7 @@
           "content": "Typing a password every time is the slowest part of opening a money app. So the first successful login ends on a modal asking the customer to set a six-digit PIN, which they create and confirm. From then on, the login screen asks only for that PIN. Signing out lives in the More tab."
         },
         {
-          "type": "demo",
+          "type": "wide-demo",
           "content": "/projects/govapay/3-returning.mp4",
           "caption": "Returning users · 8 screens",
           "subcaption": "From password to PIN, including what happens when the details are wrong."
@@ -1083,19 +1083,19 @@
           "content": "All three end the same way: a confirmation sheet showing exactly who is being paid and how much, an authentication step, then a receipt."
         },
         {
-          "type": "demo",
+          "type": "wide-demo",
           "content": "/projects/govapay/4-send-tag.mp4",
           "caption": "By GovaPay tag · 10 screens",
           "subcaption": "Sending starts from the Send shortcut on the balance card, or from the Transfer tab. A tag is a username, found by search or picked from contacts."
         },
         {
-          "type": "demo",
+          "type": "wide-demo",
           "content": "/projects/govapay/5-send-phone.mp4",
           "caption": "By phone number · 11 screens",
           "subcaption": "Typed in, or imported straight from the address book."
         },
         {
-          "type": "demo",
+          "type": "wide-demo",
           "content": "/projects/govapay/6-send-bank.mp4",
           "caption": "By bank account · 7 screens",
           "subcaption": "The account is checked against the holder's name before anything is sent. All three routes end on the same confirm, authenticate and receipt steps."
@@ -1119,7 +1119,7 @@
           "content": "Payments sit in one grid: airtime, internet, electricity, TV, with betting marked as coming soon. Buying airtime means picking the network, entering a number or tapping a recent payment, and choosing an amount, with the account balance shown underneath. The same confirm, authenticate and done pattern closes it out."
         },
         {
-          "type": "demo",
+          "type": "wide-demo",
           "content": "/projects/govapay/7-airtime.mp4",
           "caption": "Buy airtime · 5 screens",
           "subcaption": "MTN, Airtel, Glo and 9mobile sit in a row at the top. Buying airtime, start to finish."
@@ -1143,7 +1143,7 @@
           "content": "The virtual dollar card is the feature that makes the wallet useful beyond Nigeria. A customer can get a card, confirm it, view its details, fund it from the wallet and see its transactions. Freezing and deleting are both on the card's own management screen, each with a confirmation and a clear success state."
         },
         {
-          "type": "demo",
+          "type": "wide-demo",
           "content": "/projects/govapay/8-dollar-card.mp4",
           "caption": "Dollar card · 14 screens",
           "subcaption": "The empty state does the selling. Then the whole life of a card: created, funded, refused deletion, frozen."

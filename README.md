@@ -53,7 +53,7 @@ components/
   ProjectMedia.tsx        project card thumbnails (video / image / colour fallback), loaded when near view
   ProjectMediaBlock.tsx   case-study images and videos; videos load near view and pause off-screen
   AboutReveal.tsx         fade-up-on-scroll wrapper for the about page
-  ProjectSections.tsx     renders the 12 case-study block types
+  ProjectSections.tsx     renders the 13 case-study block types
   ProjectSidebar.tsx      back link + scroll-spy section nav
   ProjectContent.tsx      case-study header and metadata grid
 

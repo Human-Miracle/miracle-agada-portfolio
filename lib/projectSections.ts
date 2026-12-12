@@ -11,6 +11,7 @@ export type ContentBlock = {
     | "quote"
     | "divider"
     | "demo"
+    | "wide-demo"
     | "double-demo"
     | "2col-demo"
     | "bullet-list";
