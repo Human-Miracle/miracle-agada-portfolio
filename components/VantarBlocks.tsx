@@ -56,6 +56,7 @@ export function PhoneFlow({
   interval = 2800,
   caption,
   sequence = false,
+  tone,
 }: {
   label: string;
   steps: PhoneStep[];
@@ -63,6 +64,8 @@ export function PhoneFlow({
   caption?: string;
   /** Frame-by-frame mode: quick cuts instead of slow crossfades. */
   sequence?: boolean;
+  /** "warm": a gold glow instead of Vantar blue. */
+  tone?: "warm";
 }) {
   const [ref, onScreen] = useOnScreen<HTMLDivElement>();
   const reduce = useReducedMotion();
@@ -98,7 +101,7 @@ export function PhoneFlow({
   return (
     <div
       ref={ref}
-      className={`vb-pf media-wide ${instrumentSerif.variable} ${sequence ? "seq" : ""}`}
+      className={`vb-pf media-wide ${instrumentSerif.variable} ${sequence ? "seq" : ""} ${tone ?? ""}`}
       style={{ ["--vb-ms" as string]: `${ms}ms` }}
     >
       <div

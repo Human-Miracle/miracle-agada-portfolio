@@ -95,6 +95,33 @@
       "linkType": "internal"
     },
     {
+      "heading": "Memories and stories that outlive the storyteller",
+      "title": "Legacy",
+      "tag": "AI · 2026",
+      "image": "/projects/pokergpt.svg",
+      "gif": "/projects/pokergpt.gif",
+      "slug": "legacy",
+      "role": "Product lead, engineering lead, design direction",
+      "timeline": "2026",
+      "team": [
+        "Solo build",
+        "AI pair-programming",
+        "KayKav Studios"
+      ],
+      "skills": [
+        "Product Strategy",
+        "Product Design",
+        "Conversation Design",
+        "Flutter",
+        "Cloud Functions",
+        "AI Cost Modelling"
+      ],
+      "cover": "/projects/legacy/cover.webp",
+      "clickable": true,
+      "cursor": "case-study",
+      "linkType": "internal"
+    },
+    {
       "heading": "The world's first AI poker coach",
       "title": "PokerGPT",
       "tag": "Shipped 2023",

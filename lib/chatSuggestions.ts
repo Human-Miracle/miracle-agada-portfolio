@@ -76,6 +76,13 @@ export function getSuggestions({
           "How did you design account opening for different countries?",
           "Tell me about the 3D illustrations",
         );
+      } else if (projectSlug === "legacy") {
+        list.push(
+          "What is Legacy?",
+          "Why is Legacy voice-only?",
+          "How does Legacy keep AI costs down?",
+          "How does Legacy make sure no memory is lost?",
+        );
       } else if (projectSlug === "openai") {
         list.push(
           "What is Tomo?",

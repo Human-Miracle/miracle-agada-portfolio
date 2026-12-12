@@ -21,6 +21,7 @@ import {
 } from "./CaseBlocks";
 import UssdPhone from "./UssdPhone";
 import { Allocation, Compare, Converter, Illustrations, PhoneFlow, ProductGrid } from "./VantarBlocks";
+import { LegacyFig, Rich } from "./LegacyBlocks";
 import { getSections, type ContentBlock } from "@/lib/projectSections";
 
 function renderBlock(block: ContentBlock, key: number) {
@@ -44,7 +45,11 @@ function renderBlock(block: ContentBlock, key: number) {
         </h4>
       );
     case "p":
-      return <p key={key}>{block.content as string}</p>;
+      return (
+        <p key={key}>
+          <Rich text={block.content as string} />
+        </p>
+      );
 
     case "bullet-list": {
       const items = block.content as string[];
@@ -291,6 +296,7 @@ function renderBlock(block: ContentBlock, key: number) {
           interval={block.interval}
           sequence={block.sequence}
           caption={block.caption as string}
+          tone={block.variant === "warm" ? "warm" : undefined}
         />
       ) : null;
 
@@ -313,6 +319,9 @@ function renderBlock(block: ContentBlock, key: number) {
 
     case "products":
       return <ProductGrid key={key} items={block.products || []} />;
+
+    case "fig":
+      return block.fig ? <LegacyFig key={key} fig={block.fig} /> : null;
 
     case "illustrations":
       return (

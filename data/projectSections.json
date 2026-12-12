@@ -5545,5 +5545,1176 @@
         }
       ]
     }
+  ],
+  "legacy": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "p",
+          "content": "A voice-first AI biographer for people who don't like apps. Users talk; an AI biographer asks the right follow-up questions; conversations become stories; stories become a living autobiography. Built solo, end to end, Nigeria-first."
+        },
+        {
+          "type": "p",
+          "content": "**Platform:** Flutter, iOS and Android · Cloud Functions Gen2. **Lens:** Build · AI · Design."
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "metrics",
+            "items": [
+              {
+                "label": "Modeled cost per active user / month",
+                "value": "$3.50",
+                "note": "My cost model, at 10 conversations × 15 minutes per month. Conservative ~$2.35, heavy ~$5–7. Estimated from usage events, not yet reconciled against actual spend."
+              },
+              {
+                "label": "Gross margin at $12/month",
+                "value": "~71%",
+                "note": "Against the $3.50 modeled cost — $9 holds ~61%, $15 ~77%. Pricing scenarios from my model, not revenue."
+              },
+              {
+                "label": "Backend tests · Flutter tests",
+                "value": "206 · 0",
+                "note": "Shown deliberately. The backend was built test-first; the zero is the largest divergence between plan and reality, and it's next in the queue."
+              }
+            ]
+          }
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "beats",
+            "beats": [
+              {
+                "k": "Conversation",
+                "title": "No keyboard, just a patient biographer",
+                "body": "Older adults will talk for an hour about their first business but won't write three paragraphs about it. So the interview is voice-only — the organisation problem becomes a machine problem rather than a human one."
+              },
+              {
+                "k": "Story card",
+                "title": "One card per conversation",
+                "body": "Five story cards from a single conversation alarmed older testers — it looked like the app had fragmented their memory. Collapsing to one card fixed comprehension instantly."
+              },
+              {
+                "k": "Routing",
+                "title": "Model routing by cost tier",
+                "body": "The cheapest model that reliably does the job at every stage — Whisper transcribes, GPT-4.1 Mini extracts. GPT-5 is reserved for the one thing users judge the product on: the text they read as \"the book.\" Raw conversations are compressed to extracted stories first, and never sent to the expensive tier."
+              },
+              {
+                "k": "The book",
+                "title": "A chaptered biography that grows itself",
+                "body": "Life periods in plain language, not dates or AI topics. The original recording is immutable — everything else derives from it, and nothing overwrites it."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "The Idea",
+      "content": [
+        {
+          "type": "h2",
+          "content": "A voice that outlives you"
+        },
+        {
+          "type": "quote",
+          "content": "Photographs survive. Documents survive. Voices don't."
+        },
+        {
+          "type": "p",
+          "content": "Within a generation, most people can no longer recall how someone close to them actually sounded — the phrasing, the pauses, the way they told a story they'd told a hundred times. Legacy exists to change that. Not a record of what happened in a life, but a record of the person who lived it, in their own voice, preserved indefinitely, and answerable to the people who come after."
+        },
+        {
+          "type": "p",
+          "content": "We wrote the MVP scope as a short deck at KayKav Studios before a line of code: the idea, the principles, the loop, how it works, and what success looks like."
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "deck",
+            "title": "The MVP scope deck — KayKav Studios",
+            "foot": "Fourteen slides, July 2026. Use the arrows, swipe, or pick a slide.",
+            "slides": [
+              {
+                "src": "/projects/legacy/deck/d01.webp",
+                "title": "Legacy — a voice-first platform for preserving a life"
+              },
+              {
+                "src": "/projects/legacy/deck/d02.webp",
+                "title": "A voice that outlives you"
+              },
+              {
+                "src": "/projects/legacy/deck/d03.webp",
+                "title": "What is Legacy?"
+              },
+              {
+                "src": "/projects/legacy/deck/d04.webp",
+                "title": "Core principles"
+              },
+              {
+                "src": "/projects/legacy/deck/d05.webp",
+                "title": "The customer journey"
+              },
+              {
+                "src": "/projects/legacy/deck/d06.webp",
+                "title": "How it works"
+              },
+              {
+                "src": "/projects/legacy/deck/d07.webp",
+                "title": "The core MVP experience"
+              },
+              {
+                "src": "/projects/legacy/deck/d08.webp",
+                "title": "Trust & safety foundations"
+              },
+              {
+                "src": "/projects/legacy/deck/d09.webp",
+                "title": "Usage & platforms"
+              },
+              {
+                "src": "/projects/legacy/deck/d10.webp",
+                "title": "Looking ahead: we charge for preservation, not for AI"
+              },
+              {
+                "src": "/projects/legacy/deck/d11.webp",
+                "title": "Voice banks: the next interface"
+              },
+              {
+                "src": "/projects/legacy/deck/d12.webp",
+                "title": "Looking ahead: future phases"
+              },
+              {
+                "src": "/projects/legacy/deck/d13.webp",
+                "title": "MVP success"
+              },
+              {
+                "src": "/projects/legacy/deck/d14.webp",
+                "title": "A life doesn't stop being interesting"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "title": "The Problem",
+      "content": [
+        {
+          "type": "p",
+          "content": "Most people carry decades of stories that never get written down. Not because the stories don't matter — because the act of recording them is hostile. Memoir writing is hard, lonely, and demands a skill most people don't have. Voice recorders produce hours of unstructured audio nobody ever listens to. Journaling apps assume typing. By the time families realise what they've lost, the person who held those memories is gone."
+        },
+        {
+          "type": "p",
+          "content": "The insight that made this buildable: **people can't write their life story, but they can absolutely answer a good question about it.** Everyone can talk. Nobody can outline. So the product's job isn't to hand people a blank page — it's to ask better questions than they'd ask themselves, and do the structural work invisibly."
+        },
+        {
+          "type": "p",
+          "content": "I wrote the boundaries down as product law early, because scope creep in this category is fatal:"
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "law",
+            "nots": [
+              "not a journaling app",
+              "not a note-taking app",
+              "not a memoir editor",
+              "not a voice recorder"
+            ],
+            "statement": "A conversational memory preservation platform. Users speak. The AI listens. Stories emerge. A biography grows."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "title": "The Shape of the Product",
+      "content": [
+        {
+          "type": "p",
+          "content": "Everything in Legacy derives from one entity and flows one direction. Four rules hold the whole system together — and the schema, the security rules and the regeneration strategy are all downstream of them."
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "core",
+            "n": "01",
+            "title": "The core model — one entity, one direction",
+            "foot": "Every schema decision, security rule and regeneration strategy downstream is a consequence of these four rules.",
+            "nodes": [
+              {
+                "name": "Conversation",
+                "tag": "Source of truth",
+                "body": "The recording. Immutable, permanently."
+              },
+              {
+                "name": "Stories",
+                "tag": "Derived",
+                "body": "Extracted — one conversation may yield many."
+              },
+              {
+                "name": "Life Periods",
+                "tag": "User-facing",
+                "body": "Three, in plain language. Never AI-owned."
+              },
+              {
+                "name": "Living Biography",
+                "tag": "A projection",
+                "body": "Regenerable without risk. Never authoritative."
+              },
+              {
+                "name": "Exports & legacy sharing",
+                "tag": "Downstream",
+                "body": "PDF, narration, the family copy."
+              }
+            ],
+            "rules": [
+              "The conversation is the source of truth. Everything derived is disposable; the source never is.",
+              "Original recordings are immutable. Every artifact is additive — nothing overwrites the voice.",
+              "The biography is a projection, not a document. It can be rebuilt from stories at any time.",
+              "Incomplete stories stay recoverable — a queued invitation to continue, not a failure state."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "audience",
+      "title": "The Audience",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Designed for people who don't like apps"
+        },
+        {
+          "type": "p",
+          "content": "Primary users are adults 50+ preserving life experience, family stories and personal lessons, with a first market in Nigeria. That audience choice was the single most constraining decision in the product, and I made it deliberately. It cascades into everything:"
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "spec",
+            "n": "02",
+            "title": "The audience is the spec",
+            "foot": "Written as product law, enforced in review: accessibility takes precedence over aesthetics.",
+            "rows": [
+              {
+                "a": "Users are not app-native",
+                "b": "Minimal navigation. One primary action per screen. No hidden gesture is ever the only path to anything."
+              },
+              {
+                "a": "Eyesight and motor precision vary",
+                "b": "Large typography, high contrast, generous tap targets, tablet-friendly layout."
+              },
+              {
+                "a": "Anxiety about “doing it wrong”",
+                "b": "No destructive action without recovery. No state where the user can’t tell what’s happening."
+              },
+              {
+                "a": "Emotional subject matter",
+                "b": "The AI explores sensitive memories gently and never pressures. A biographer, not a therapist."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "title": "Five Decisions",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Five decisions and their tradeoffs"
+        },
+        {
+          "type": "p",
+          "content": "**01 — One card per conversation, not one card per story.** The original home screen showed one card per extracted story — technically correct, since stories are the primary content entity. Then testing: a single 15-minute conversation produced five to nine stories, and older testers opened the app to nine cards. The reaction wasn't delight. It was alarm — *\"did I do something wrong? why are there so many?\"* The home surface now shows one card per conversation, because they remember *\"the time I talked about Lagos\"* — not nine database rows. Tradeoff accepted: slightly more taps to reach an individual story. The interface should mirror how the user thinks, not how the schema is normalised."
+        },
+        {
+          "type": "p",
+          "content": "**02 — \"Story hours,\" never tokens.** Internally the system tracks conversation minutes, tokens, narration seconds and per-operation cost attribution. Externally, users see one number: story minutes remaining. The billing unit is time because users understand time and do not understand tokens — and the cost model is built so the two can diverge without the business breaking."
+        },
+        {
+          "type": "p",
+          "content": "**03 — AI narration is on-demand, not automatic.** Narrating every story at processing time would be the cleaner UX. It would also multiply per-conversation cost across content most users never listen to. Narration generates when asked for, then caches — a cost decision made visible in the UI rather than hidden in the bill."
+        },
+        {
+          "type": "p",
+          "content": "**04 — The original recording is downloadable. The AI narration is not.** The user's own voice is their data, and they can take it with them at any time. The AI-generated narration is a service — listen-only. Not a monetisation lever; a statement about who owns what."
+        },
+        {
+          "type": "p",
+          "content": "**05 — Life periods in plain language, never AI topics.** The AI classifies stories into topics — family, business, faith, marriage. That classification is genuinely useful to the model. It's also probabilistic, invisible, and occasionally wrong. So it never touches what the user sees:"
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "periods",
+            "n": "03",
+            "title": "What the user sees vs what the model thinks",
+            "foot": "Architectural rule 9: no user data is ever organised in a way that depends solely on AI categorisation.",
+            "periods": [
+              "Early Years",
+              "Building My Life",
+              "Life Reflections"
+            ],
+            "topics": [
+              {
+                "t": "family",
+                "c": 0.92
+              },
+              {
+                "t": "business",
+                "c": 0.87
+              },
+              {
+                "t": "faith",
+                "c": 0.81
+              },
+              {
+                "t": "marriage",
+                "c": 0.74
+              },
+              {
+                "t": "military service",
+                "c": 0.63
+              },
+              {
+                "t": "entrepreneurship",
+                "c": 0.58
+              }
+            ],
+            "note": "If the model drifts, retrains or misclassifies, the user’s mental map of their own life does not move. Their book doesn’t reshuffle itself overnight. That stability is the product."
+          }
+        }
+      ]
+    },
+    {
+      "id": "conversation",
+      "title": "Conversation Design",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Conversation design — the actual product surface"
+        },
+        {
+          "type": "p",
+          "content": "The AI's job is not information extraction. It's **memory excavation**. The difference shows up in follow-up quality:"
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "excavate",
+            "n": "04",
+            "title": "Extraction vs excavation",
+            "foot": "Five question types — timeline, people, emotional, reflection, sensory — chosen by where the story is thin.",
+            "said": "“I moved to Lagos when I was twenty-three.”",
+            "weak": "“What happened next?”",
+            "strong": "“What do you remember most about arriving in Lagos for the first time?”"
+          }
+        },
+        {
+          "type": "p",
+          "content": "The detail that most signals who this product is for is how it treats silence:"
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "silence",
+            "n": "05",
+            "title": "Silence is never an error state",
+            "foot": "A conversational agent tuned for efficiency would interrupt at second four. This table is a product feature.",
+            "phases": [
+              {
+                "from": 0,
+                "to": 30,
+                "range": "0–30s",
+                "label": "The AI waits"
+              },
+              {
+                "from": 30,
+                "to": 90,
+                "range": "30–90s",
+                "label": "The AI stays silent"
+              },
+              {
+                "from": 90,
+                "to": 120,
+                "range": "90–120s",
+                "label": "Gentle check-in",
+                "quote": "“Take your time. There’s no rush.”"
+              },
+              {
+                "from": 120,
+                "to": 150,
+                "range": "120s+",
+                "label": "Offers an exit",
+                "quote": "“We can pause here and continue another time.”"
+              }
+            ],
+            "note": "An older person recalling a difficult memory needs room. The person remembering their father is not a latency problem to optimise."
+          }
+        },
+        {
+          "type": "p",
+          "content": "Every extracted story is assessed for completeness. Incomplete ones — abrupt ending, missing outcome, emotional follow-up needed — enter a continuation queue, so the next session can open with *\"Last time we spoke about your first business, but I don't think we finished that story.\"* Three options, always: **continue · mark complete · ignore**. The user is never trapped in a loop the AI decided they should be in."
+        },
+        {
+          "type": "p",
+          "content": "The persona itself is immutable — warm, curious, patient, never clinical or pushy, and it cannot be argued or prompted into being something else. One boundary is written into the conversation design as hard law: **the AI's responsibility is preservation, not therapy.**"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "The Design Story",
+      "content": [
+        {
+          "type": "p",
+          "content": "The first working build was functional and ugly — default Material components, stock icons, flat white surfaces. It proved the pipeline worked. It did not feel like something you'd trust with your grandmother's voice. The redesign re-skinned every screen against a single system: near-black backdrops, cream paper pages, and one unmistakable gold primary action."
+        },
+        {
+          "type": "phone-flow",
+          "content": "",
+          "variant": "warm",
+          "label": "Talk, then keep",
+          "interval": 3600,
+          "caption": "From the Legacy designs in Figma. Plays on its own; click, swipe or use the arrow keys.",
+          "phone": [
+            {
+              "src": "/projects/legacy/s01-user-speaking.webp",
+              "title": "Conversation",
+              "note": "Voice only. A status pill says “Guide is listening”, the words appear as they're spoken, and there are two buttons: Mute and End."
+            },
+            {
+              "src": "/projects/legacy/s02-home-a.webp",
+              "title": "Home",
+              "note": "The unfinished-story carousel up top, latest stories below, and one gold primary action: Share a memory.",
+              "tall": true,
+              "ms": 4600
+            },
+            {
+              "src": "/projects/legacy/s04-vault-a.webp",
+              "title": "Story Vault",
+              "note": "Cream cards over a warm backdrop — an archive, not a file list. Search with any word you remember.",
+              "tall": true,
+              "ms": 5200
+            },
+            {
+              "src": "/projects/legacy/s05-vault-b.webp",
+              "title": "Story Vault",
+              "note": "Grouped by conversation, so the vault matches how people remember: “the time I talked about Lagos”.",
+              "tall": true,
+              "ms": 5200
+            },
+            {
+              "src": "/projects/legacy/s07-story-detail-b.webp",
+              "title": "Story detail",
+              "note": "One conversation: the AI narrative, the original recording, the stories extracted from it, and exports.",
+              "tall": true,
+              "ms": 4800
+            },
+            {
+              "src": "/projects/legacy/s09-sheet-stories.webp",
+              "title": "Original recording",
+              "note": "The transcript slides up over the story, with Listen and Edit always in reach.",
+              "tall": true,
+              "ms": 4400
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "The piece of design work I like most is the audio player: a scrolling waveform \"tape\" synced to playback against a fixed red centre playhead."
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "tape",
+            "n": "06",
+            "title": "The audio player — a tape, not a scrubber",
+            "foot": "The audio moves past a stationary marker rather than a marker crawling across a static waveform. Drag-to-seek gets a physical metaphor older users grasp without instruction.",
+            "label": "The first shop in Kano",
+            "total": 907,
+            "start": 161
+          }
+        },
+        {
+          "type": "p",
+          "content": "The rest is unglamorous accessibility work — a real story-minutes progress bar bound to live quota state, status-bar light/dark adaptation per screen, pull-to-refresh on four screens, drag-to-seek plus skip-15 in both the pull-up drawer and the docked player. None of it is portfolio-flashy. All of it is why the app feels finished."
+        },
+        {
+          "type": "p",
+          "content": "My Book was the most complex rebuild: a three-level navigation model ending in a `TextPainter`-based paginator that produces real page turns, with paragraph highlighting that follows along during audio playback. Pagination in Flutter is genuinely fiddly — but for a product whose entire premise is *\"your life is becoming a book,\"* the difference between a book and a webpage is the product."
+        },
+        {
+          "type": "phone-flow",
+          "content": "",
+          "variant": "warm",
+          "label": "Read, listen, edit",
+          "interval": 3600,
+          "phone": [
+            {
+              "src": "/projects/legacy/s12-read-ai-a.webp",
+              "title": "Read the AI narrative",
+              "note": "A cream paper page with adjustable text size, because eyesight varies.",
+              "tall": true,
+              "ms": 4200
+            },
+            {
+              "src": "/projects/legacy/s13-read-ai-b.webp",
+              "title": "Listen while reading",
+              "note": "The paragraph being narrated is highlighted in gold, and the tape player docks at the bottom.",
+              "tall": true,
+              "ms": 4200
+            },
+            {
+              "src": "/projects/legacy/s15-listen-original.webp",
+              "title": "Listen to the original",
+              "note": "The person's own voice in a pull-up drawer: skip 15 seconds either way, or drag the tape.",
+              "tall": true,
+              "ms": 4200
+            },
+            {
+              "src": "/projects/legacy/s18-extracted-listening.webp",
+              "title": "Extracted stories",
+              "note": "Each extracted story reads and plays the same way as the full narrative.",
+              "tall": true,
+              "ms": 4600
+            },
+            {
+              "src": "/projects/legacy/s16-edit-original.webp",
+              "title": "Edit the transcript",
+              "note": "Marking up a page, not filling in a form. A floating Save Edits pill.",
+              "tall": true,
+              "ms": 4200
+            },
+            {
+              "src": "/projects/legacy/s20-update-modal.webp",
+              "title": "Update your stories?",
+              "note": "Saving an edit asks before regenerating the stories and biography, and says it may take a minute.",
+              "tall": true,
+              "ms": 4000
+            },
+            {
+              "src": "/projects/legacy/s19-saving-edit.webp",
+              "title": "Updating in the background",
+              "note": "The user can keep using the app while the stories are rebuilt.",
+              "tall": true,
+              "ms": 4000
+            },
+            {
+              "src": "/projects/legacy/s21-profile.webp",
+              "title": "Profile",
+              "note": "Story minutes as a plain progress bar, a choice of narrator voice, and recently deleted stories.",
+              "tall": true,
+              "ms": 5200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Architecture, as built"
+        },
+        {
+          "type": "p",
+          "content": "Flutter on iOS and Android. Firebase — Firestore, Storage, Cloud Functions Gen2 — with CI as the only deploy path. Gemini Live native audio carries the conversation itself (speech in, speech out, barge-in support); GPT-5 is reserved for the book text users judge the product on; OpenAI TTS handles narration. Every AI action writes a cost-attributed usage event."
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "arch",
+            "n": "07",
+            "title": "Architecture, as built",
+            "foot": "~17 Cloud Functions · 13 Firestore collections · ~206 backend tests · CI is the only deploy path.",
+            "layers": [
+              {
+                "name": "Flutter — iOS + Android",
+                "tag": "Client",
+                "body": "Riverpod · GoRouter · Dio · Freezed · native AudioTrack (MODE_IN_COMMUNICATION)"
+              },
+              {
+                "name": "Cloud Functions Gen2 — TypeScript",
+                "tag": "Backend",
+                "body": "~17 functions · pinned runtime service account · security middleware on every request"
+              }
+            ],
+            "link": "Bearer idToken",
+            "stores": [
+              {
+                "name": "Firestore",
+                "body": "13 collections"
+              },
+              {
+                "name": "Storage",
+                "body": "WAV · MP3 · PDF exports"
+              },
+              {
+                "name": "Secret Manager",
+                "body": "Keys never in the client"
+              }
+            ]
+          }
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "routing",
+            "n": "08",
+            "title": "Model routing by cost tier",
+            "foot": "The routing rule: raw conversations never reach the premium tier — compress to extracted stories first.",
+            "rows": [
+              {
+                "stage": "Live conversation",
+                "model": "Gemini Live — native audio",
+                "tier": "Live",
+                "body": "Speech-to-speech in one model. No turn-taking seams."
+              },
+              {
+                "stage": "Transcription",
+                "model": "OpenAI Whisper",
+                "tier": "Cheap",
+                "body": "Accuracy on accented English at low cost."
+              },
+              {
+                "stage": "Story extraction",
+                "model": "GPT-4.1 Mini",
+                "tier": "Cheap",
+                "body": "High-frequency operation — optimise aggressively."
+              },
+              {
+                "stage": "Narrative & biography",
+                "model": "GPT-5",
+                "tier": "Premium",
+                "body": "The output users actually judge the product on."
+              },
+              {
+                "stage": "AI narration",
+                "model": "OpenAI TTS — “nova”",
+                "tier": "On-demand",
+                "body": "Generated when asked for, then cached."
+              }
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "content": "Every expensive operation is asynchronous. The user never waits on AI:"
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "pipeline",
+            "n": "09",
+            "title": "Everything expensive is asynchronous",
+            "foot": "The user never waits on AI. The recording is safe the moment it uploads; everything after is derived.",
+            "steps": [
+              "conversation ends",
+              "reflective summary",
+              "audio upload",
+              "transcription",
+              "story extraction",
+              "classification",
+              "completion detection",
+              "narrative generation",
+              "biography update",
+              "notification"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pivots",
+      "title": "Where I Diverged",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Where I diverged from my own spec"
+        },
+        {
+          "type": "p",
+          "content": "Specs are cheap; re-decisions are expensive. Three pivots mattered."
+        },
+        {
+          "type": "p",
+          "content": "**Pivot 1 — Gemini Live replaced the stitched pipeline.** The spec said speech-to-text → GPT-4.1 Mini → Azure Speech. Clean, provider-agnostic — and a walkie-talkie, not a conversation. Every turn stacks three services' latency, and for a product whose experience goal is *\"a natural phone call,\"* the seams are the product failing. I replaced the whole conversational layer with Gemini Live native audio: speech in, speech out, one model, barge-in support. The cost: the keep-everything-swappable principle got weaker at exactly one layer — knowingly, because that's the layer where experience quality is the entire value proposition. The rest of the pipeline stays behind service abstractions."
+        },
+        {
+          "type": "p",
+          "content": "**Pivot 2 — OpenAI TTS replaced Azure Speech.** Azure account provisioning repeatedly failed; the OpenAI key was already in Secret Manager with a working integration path. The lesson worth keeping: **a dependency you can't provision is a dependency you don't have.**"
+        },
+        {
+          "type": "p",
+          "content": "**Pivot 3 — Direct HTTP over the Firebase callable SDK.** The `cloud_functions` Flutter SDK had a serialization bug that broke callable invocation. Rather than block, I wrote a helper that POSTs directly to the function URL with a Bearer ID token and the exact wire format callables expect — same security posture, same server code, no broken SDK in the critical path."
+        }
+      ]
+    },
+    {
+      "id": "no-loss",
+      "title": "The No-Loss Constraint",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Engineering for the no-loss constraint"
+        },
+        {
+          "type": "p",
+          "content": "This is a product where losing a user's data is unrecoverable harm — the recordings may be the last of someone's voice. That framing set the engineering bar."
+        },
+        {
+          "type": "p",
+          "content": "When a user edits a transcript, stories must regenerate. The naive version deletes the old and writes the new — and a crash mid-way silently destroys memories. So:"
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "swap",
+            "n": "10",
+            "title": "Staging-then-swap regeneration",
+            "foot": "A crash at any point leaves recoverable duplicates. It never leaves missing data. Failure mode: messy. Never: destructive.",
+            "steps": [
+              {
+                "name": "New stories write as staged",
+                "tag": "Staged",
+                "body": "Carrying the regenerationId of the run that produced them."
+              },
+              {
+                "name": "Active set never touched",
+                "tag": "Active",
+                "body": "Old stories stay exactly where they are during generation."
+              },
+              {
+                "name": "Validate, then promote",
+                "tag": "Promoted",
+                "body": "The new set is checked before it becomes the active one."
+              },
+              {
+                "name": "Only then delete the old",
+                "tag": "Swept",
+                "body": "After successful promotion — never before."
+              }
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "content": "Firestore rules set `allow create, delete: if false` on conversations, stories and story assets — clients read their own documents and update a narrow allowlist of fields; all creation and deletion routes through Cloud Functions. **There is no client path to destroying a memory.** And when any stage of the pipeline fails, the failure degrades gracefully:"
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "survives",
+            "n": "11",
+            "title": "What survives each failure",
+            "foot": "The invariant: the recording survives every failure in the chain.",
+            "rows": [
+              {
+                "fail": "Transcription fails",
+                "keep": "the conversation and the original recording"
+              },
+              {
+                "fail": "Story extraction fails",
+                "keep": "the transcript"
+              },
+              {
+                "fail": "Narrative generation fails",
+                "keep": "the story and the transcript"
+              },
+              {
+                "fail": "Narration fails",
+                "keep": "everything, readable"
+              },
+              {
+                "fail": "The network fails",
+                "keep": "audio cached locally, retried"
+              }
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "content": "One more rule, learned the expensive way: **CI is the only deploy path.** Early manual CLI deploys produced orphaned Cloud Run services and recurring 409 conflict loops. Now: `git push` → GitHub Actions → deploy. Every orphan and conflict in this project traces back to a manual deploy."
+        }
+      ]
+    },
+    {
+      "id": "bugs",
+      "title": "The Bugs That Taught Me",
+      "content": [
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "postmortems",
+            "n": "12",
+            "title": "Four postmortems",
+            "foot": "Curated for what changed how I work, not just what got fixed.",
+            "items": [
+              {
+                "title": "The R8 bug",
+                "tag": "Release-only",
+                "symptom": "Audio playback perfect in debug. Dead in release. Shipped to testers that way.",
+                "cause": "Zero ProGuard keep rules — R8 stripped ExoPlayer classes resolved by reflection.",
+                "rule": "Always test the actual release build before distributing. Debug-only testing is not testing."
+              },
+              {
+                "title": "The conversation-end hang",
+                "tag": "No timeout",
+                "symptom": "Ending a conversation could hang indefinitely — at the exact moment the user had just said something meaningful.",
+                "cause": "session.close() awaited with no timeout, plus a re-entrant end-state flag.",
+                "rule": "Any await on a network resource without a timeout is a hang waiting to happen."
+              },
+              {
+                "title": "The VAD barge-in loop",
+                "tag": "Feedback",
+                "symptom": "The model's own voice re-triggered voice activity detection and interrupted itself.",
+                "cause": "Interruption handling treated as a state instead of a per-turn event.",
+                "rule": "A one-shot guard per turn — a single turn can be interrupted once, not repeatedly."
+              },
+              {
+                "title": "The type-only package trap",
+                "tag": "Cold start",
+                "symptom": "MODULE_NOT_FOUND at cold start — every function in the project fails at once.",
+                "cause": "One runtime value export from a workspace-symlinked types package Firebase never uploads.",
+                "rule": "A one-character change (import vs import type) could take down the backend — so CI greps the build output and catches it instead of production."
+              }
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "content": "The habit underneath all four: **investigate before building.** When a tester reported being stuck on \"Processing… / 0 stories,\" pulling his actual Firestore records showed 22 conversations — four completed with zero stories, the rest with `durationSeconds: 0` and no end timestamp. Audio never captured; sessions never ended. That pattern isolated it immediately to a stale build predating the fixes, not a live backend fault. No code was changed on a hunch."
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security and AI Safety",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Security and AI safety posture"
+        },
+        {
+          "type": "p",
+          "content": "Security, privacy and cost protection were launch requirements in the spec, not future enhancements."
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "gauntlet",
+            "n": "13",
+            "title": "Every request, the same gauntlet",
+            "foot": "No endpoint bypasses the pipeline. Exports are signed URLs with 15-minute expiry — permanent links are prohibited by design.",
+            "steps": [
+              "authentication",
+              "authorization",
+              "rate limiting",
+              "input validation",
+              "prompt protection",
+              "business logic",
+              "output validation",
+              "observability"
+            ],
+            "limits": [
+              {
+                "n": "5",
+                "label": "Auth attempts / 15 min"
+              },
+              {
+                "n": "1",
+                "label": "Active conversation"
+              },
+              {
+                "n": "20",
+                "label": "Uploads / hour"
+              },
+              {
+                "n": "5",
+                "label": "Story extractions / min"
+              },
+              {
+                "n": "20",
+                "label": "Narratives / day"
+              },
+              {
+                "n": "10",
+                "label": "Biography updates / day"
+              },
+              {
+                "n": "20",
+                "label": "Narrations / day"
+              },
+              {
+                "n": "10",
+                "label": "Exports / day"
+              }
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "content": "User content is wrapped in delimiters and never occupies system-prompt position — it is data, never instructions. A detection layer flags injection patterns, logs the attempt, and continues processing the content as memory rather than executing it. AI output is validated before persistence — length bounds, required structure, non-empty — so invalid output never reaches the user's book. Secrets live in Secret Manager, never in Flutter source or git history. And deletion is complete: removing an account removes Firestore records, storage files, exports and derived AI assets. No orphaned data permitted."
+        }
+      ]
+    },
+    {
+      "id": "economics",
+      "title": "Unit Economics",
+      "content": [
+        {
+          "type": "p",
+          "content": "An AI-native product where every conversation costs money needs a cost model before it needs a pricing page."
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "costs",
+            "n": "14",
+            "title": "The $3.50 user",
+            "foot": "Modeled at 10 conversations × 15 minutes per month. Conservative ~$2.35 · likely ~$3.50 · heavy ~$5–7. Estimated from usage events, not yet reconciled against actual spend.",
+            "total": "~$3.50",
+            "items": [
+              {
+                "label": "Speech-to-text (Whisper)",
+                "lo": 0.9,
+                "hi": 0.9
+              },
+              {
+                "label": "Conversational AI",
+                "lo": 0.2,
+                "hi": 0.5
+              },
+              {
+                "label": "Story extraction",
+                "lo": 0.3,
+                "hi": 0.8
+              },
+              {
+                "label": "Narrative generation",
+                "lo": 0.5,
+                "hi": 1.5
+              },
+              {
+                "label": "Biography updates",
+                "lo": 0.2,
+                "hi": 1.0
+              },
+              {
+                "label": "AI narration (on demand)",
+                "lo": 0.1,
+                "hi": 0.5
+              },
+              {
+                "label": "Firebase infrastructure",
+                "lo": 0.1,
+                "hi": 1.0
+              },
+              {
+                "label": "Observability",
+                "lo": 0.05,
+                "hi": 0.25
+              }
+            ],
+            "prices": [
+              {
+                "price": "$9/mo",
+                "margin": 61,
+                "label": "healthy"
+              },
+              {
+                "price": "$12/mo",
+                "margin": 71,
+                "label": "very healthy"
+              },
+              {
+                "price": "$15/mo",
+                "margin": 77,
+                "label": "excellent"
+              }
+            ],
+            "note": "Users never see any of this. They see one number — story minutes remaining — because people understand time and do not understand tokens."
+          }
+        },
+        {
+          "type": "p",
+          "content": "The controls that make the model hold: every AI action writes a `usage_events` record with provider, tokens, audio seconds and estimated cost. The cheapest capable model runs each task, with GPT-5 reserved strictly for the text users judge the product on. Biography updates are incremental — generate the new section, merge, update — because regenerating a 200-page book after every conversation is how this category goes bankrupt. Daily spend alerts fire at 50/75/90/100% of budget, with automatic throttling of expensive operations."
+        },
+        {
+          "type": "p",
+          "content": "Pricing is regional — ₦7,500–₦12,500/month in Nigeria, $9–15 internationally — because global pricing copied into an emerging market is a growth ceiling, not a strategy. The free tier is 60 story minutes a month: enough to genuinely experience the product, not enough to live in it free. Launch is one free tier and one paid plan; no tier proliferation until real usage data justifies it."
+        }
+      ]
+    },
+    {
+      "id": "nigeria",
+      "title": "The Nigeria Finding",
+      "content": [
+        {
+          "type": "p",
+          "content": "The first market raised an obvious question: can the biographer speak Yoruba, Igbo or Hausa?"
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "languages",
+            "n": "15",
+            "title": "Understands 70. Speaks back 24.",
+            "foot": "A material constraint discovered through testing, not assumed from documentation. English-first launch is a capability boundary, not a preference.",
+            "understands": 70,
+            "speaks": 24,
+            "missing": [
+              "Yorùbá",
+              "Igbo",
+              "Hausa"
+            ],
+            "body": "For a Nigeria-first product with multilingual ambition, that’s half a conversation. Multilingual support isn’t a config flag — it needs a different architecture for those languages, and the roadmap now says so precisely instead of saying “coming soon.”"
+          }
+        },
+        {
+          "type": "p",
+          "content": "The architecture stays multilingual-ready — language is on the user model and on every audio asset — but the conversational layer is the bottleneck, and supporting those languages likely means a composed pipeline with providers chosen for West African coverage. Being precise about why a feature isn't shipping is more useful than a roadmap bullet that says \"multilingual — coming soon.\""
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where It Stands",
+      "content": [
+        {
+          "type": "p",
+          "content": "Android is with testers via Firebase App Distribution; iOS is on TestFlight. I'd rather show the gap analysis than a clean success story:"
+        },
+        {
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "gaps",
+            "n": "16",
+            "title": "The gap analysis, shown rather than hidden",
+            "foot": "Explicitly deferred post-MVP: voice cloning, family plans, shared archives, payments, web app, push notifications.",
+            "tests": [
+              {
+                "n": 206,
+                "label": "Backend tests — built test-first"
+              },
+              {
+                "n": 0,
+                "label": "Flutter tests — the honest number"
+              }
+            ],
+            "shipped": [
+              "Full voice loop with the biographer, including barge-in",
+              "Transcription → extraction → classification → narrative → biography",
+              "Story vault, story detail, transcript editing with regeneration",
+              "On-demand narration with synced playback and scrub",
+              "My Book — three-level navigation, real pagination, playback highlighting",
+              "PDF export — idempotent, Storage-cached, usage-tracked",
+              "Quota system with live progress and daily reset sweep",
+              "Android with testers via App Distribution; iOS on TestFlight"
+            ],
+            "gaps": [
+              {
+                "t": "Zero Flutter test coverage",
+                "b": "The largest divergence between plan and reality — the spec called for 70–80%."
+              },
+              {
+                "t": "No production observability",
+                "b": "Biggest operational risk. Testers are active; error visibility is zero. This is next."
+              },
+              {
+                "t": "iOS build blocked",
+                "b": "Apple account migration — organisational, not technical."
+              },
+              {
+                "t": "SMS auth hardening",
+                "b": "Nigerian carrier reliability + Play Integrity before real launch."
+              },
+              {
+                "t": "Chapter chronology",
+                "b": "Biography chapter order vs actual story timeline — unverified."
+              },
+              {
+                "t": "Continuations query",
+                "b": "Client-side filtered; needs a composite index before scale."
+              }
+            ]
+          }
+        },
+        {
+          "type": "h3",
+          "content": "What I'd do differently"
+        },
+        {
+          "type": "p",
+          "content": "**Write the frontend tests as I go.** The backend has ~206 tests because it was built test-first. The frontend has zero because I kept telling myself I'd add them once the UI settled. The UI never settles. That was a rationalisation, and it left the riskiest surface — the one users actually touch — unverified."
+        },
+        {
+          "type": "p",
+          "content": "**Wire observability before the first tester, not after.** I had testers reporting bugs I couldn't see. Every hour reconstructing failures from Firestore records was an hour Sentry would have handed me in thirty seconds."
+        },
+        {
+          "type": "p",
+          "content": "**Test release builds from day one.** The R8 bug cost a full tester cycle and would have been caught by a single release build."
+        },
+        {
+          "type": "p",
+          "content": "**Validate provider availability before writing it into a spec.** Azure Speech sat in the architecture document for weeks before I discovered I couldn't provision an account."
+        },
+        {
+          "type": "p",
+          "content": "**Question schema-shaped UI earlier.** The one-card-per-story mistake was visible in a five-minute conversation with a real user. I built it before having that conversation."
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "What This Is Really About",
+      "content": [
+        {
+          "type": "p",
+          "content": "The engineering is real — real-time audio, multi-model orchestration, cost attribution, data-integrity design under a no-loss constraint. But the thing I'd want to be evaluated on is the judgment underneath it: three fixed life periods over dynamic AI categories because trust matters more than cleverness. One card per conversation because that's how memory actually works. Silence allowed to run two minutes because a person recalling their father needs room. Staging-then-swap because \"recoverable duplicates\" and \"missing memories\" are not comparable failure modes."
+        },
+        {
+          "type": "p",
+          "content": "The product succeeds when users believe their memories and their voice will outlive them. Every decision above was made in service of that sentence."
+        },
+        {
+          "type": "quote",
+          "content": "A life doesn't stop being interesting. Legacy is built to keep listening, so that when the voice is gone, it isn't."
+        }
+      ]
+    }
   ]
 }

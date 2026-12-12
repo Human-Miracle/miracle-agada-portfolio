@@ -57,7 +57,7 @@ components/
   SelectedWorks.tsx       "Selected Works" heading with the Grid / List view switch
   ThemeToggle.tsx         light / dark switch in the navbar (dark by default)
   FlowPlayer.tsx          interactive phone-flow player (Gova Pay): autoplay, tabs, notes, screen rail
-  ProjectSections.tsx     renders the 31 case-study block types (flow players, USSD phone, galleries…)
+  ProjectSections.tsx     renders the 32 case-study block types (flow players, USSD phone, galleries…)
   ProjectSidebar.tsx      back link + scroll-spy section nav
   ProjectContent.tsx      case-study header and metadata grid
 

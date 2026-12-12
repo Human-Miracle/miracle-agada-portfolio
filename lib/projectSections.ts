@@ -4,6 +4,7 @@ import type { ScreenStep } from "@/components/ScreenFlow";
 import type { CardItem, JourneyRow, Stat, Persona, Shot, ProcessStep } from "@/components/CaseBlocks";
 import type { UssdStep } from "@/components/UssdPhone";
 import type { Illo, Mix, PhoneStep, Product } from "@/components/VantarBlocks";
+import type { FigBlock } from "@/components/LegacyBlocks";
 
 export type ContentBlock = {
   type:
@@ -37,7 +38,8 @@ export type ContentBlock = {
     | "allocation"
     | "compare"
     | "products"
-    | "illustrations";
+    | "illustrations"
+    | "fig";
   content: string | string[];
   caption?: string | string[];
   subcaption?: string | string[];
@@ -76,9 +78,11 @@ export type ContentBlock = {
   after?: string;
   products?: Product[];
   illos?: Illo[];
+  /** For "fig" blocks: a numbered Legacy figure and its own fields. */
+  fig?: FigBlock;
   /** For "cards" blocks. */
   items?: CardItem[] | Stat[];
-  variant?: "pain" | "segment" | "question" | "3d" | "2d";
+  variant?: "pain" | "segment" | "question" | "3d" | "2d" | "warm";
   /** For "journey" blocks. */
   rows?: JourneyRow[];
 };

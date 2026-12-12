@@ -31,6 +31,8 @@
     radial-gradient(70% 80% at 18% 50%, color-mix(in srgb, var(--vb-blue) 30%, transparent), transparent 70%),
     var(--vb-panel);
 }
+.vb-pf.warm { --vb-blue: #b8862f; }
+.vb-pf.warm .vb-pf-screen { background: #0d0b09; }
 .vb-pf-phone {
   width: clamp(220px, 24vw, 290px);
   padding: 9px;
