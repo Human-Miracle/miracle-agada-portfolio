@@ -53,7 +53,8 @@ components/
   ProjectMedia.tsx        project card thumbnails (video / image / colour fallback), loaded when near view
   ProjectMediaBlock.tsx   case-study images and videos; videos load near view and pause off-screen
   AboutReveal.tsx         fade-up-on-scroll wrapper for the about page
-  ProjectSections.tsx     renders the 13 case-study block types
+  FlowPlayer.tsx          interactive phone-flow player (Gova Pay): autoplay, tabs, notes, screen rail
+  ProjectSections.tsx     renders the 13 case-study block types (incl. the Gova Pay flow player)
   ProjectSidebar.tsx      back link + scroll-spy section nav
   ProjectContent.tsx      case-study header and metadata grid
 

@@ -1031,10 +1031,143 @@
           "content": "Only then does the customer create the account itself. The password rules tick off live as they type, a mismatch between the phone number's registered name and the BVN is caught on the spot, and a one-time code confirms the phone before the success screen and the new home dashboard."
         },
         {
-          "type": "wide-demo",
-          "content": "/projects/govapay/2-onboarding.mp4",
-          "caption": "Onboarding · 13 screens",
-          "subcaption": "Splash, intro cards, BVN, face scan, account details, password rules, one-time code, then the new home dashboard."
+          "type": "flow",
+          "content": "",
+          "caption": "Thirteen screens, one at a time. The descriptions follow the developer notes written beside each screen in the file.",
+          "flows": [
+            {
+              "id": "onboard",
+              "label": "Onboarding",
+              "steps": [
+                {
+                  "b": "/projects/govapay/flow/gps-46682.webp",
+                  "t": "Splash",
+                  "s": "Splash",
+                  "d": "The app opens on the GovaPay wordmark. The splash animates for a few seconds and then moves on by itself. It plays every time the app is opened.",
+                  "a": "After a short delay",
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46683.webp",
+                  "t": "Intro: connecting the banked and unbanked",
+                  "s": "Intro 1",
+                  "d": "The first of four intro cards. Illustration, headline and page counter are one component: the image and text slide in from the left together, and the counter moves with them. Log in and Sign Up stay on every card.",
+                  "a": "Swipe",
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46684.webp",
+                  "t": "Intro: send and receive",
+                  "s": "Intro 2",
+                  "d": "Second card: send and receive payments with a few taps.",
+                  "a": "Swipe",
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46685.webp",
+                  "t": "Intro: request money",
+                  "s": "Intro 3",
+                  "d": "Third card: request money from friends and contacts, or share a payment link with people who are not contacts yet.",
+                  "a": "Swipe",
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46686.webp",
+                  "t": "Intro: virtual card",
+                  "s": "Intro 4",
+                  "d": "Fourth card: a virtual card for international payments. From here a customer either logs in or signs up.",
+                  "a": "Tap Log in",
+                  "hs": [
+                    26,
+                    86
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46681.webp",
+                  "t": "Log in",
+                  "s": "Log in",
+                  "d": "Existing customers sign in with their phone number and password, and can choose to stay signed in. New customers tap Register here, or Sign Up on the intro cards.",
+                  "a": "Tap Register",
+                  "hs": [
+                    71,
+                    70.5
+                  ],
+                  "tag": "Branch",
+                  "q": "Open question left on this screen: how do customers who started on USSD get into the app?"
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46687.webp",
+                  "t": "Step 1 of 3: BVN",
+                  "s": "BVN",
+                  "d": "Registration starts with the customer's Bank Verification Number. It is checked to be valid and complete before the next page opens, and a link explains why it is needed.",
+                  "a": "Tap Next, Face Scan",
+                  "hs": [
+                    50,
+                    44
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46688.webp",
+                  "t": "Face verification",
+                  "s": "Face scan",
+                  "d": "The customer places their face in the frame and scanning starts automatically, with progress shown underneath. The scan does two jobs: it matches the face to the photo on the BVN, and it checks that a real person is in front of the camera.",
+                  "a": "Scan completes",
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46690.webp",
+                  "t": "Step 2 of 3: create the account",
+                  "s": "Account",
+                  "d": "Email, phone number and password. Six rule chips sit above the password fields and turn green as each rule is met, so nobody has to guess what a valid password looks like.",
+                  "a": "Tap Create Account",
+                  "hs": [
+                    50,
+                    82
+                  ],
+                  "q": "Open question left on this screen: are referral codes part of this release?"
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46691.webp",
+                  "t": "When the details do not match",
+                  "s": "Errors",
+                  "d": "The same screen with its errors showing. A phone number registered under a different name from the BVN is flagged right under the field, and a password that misses a rule gets a plain sentence saying what it needs.",
+                  "a": "Correct and continue",
+                  "tall": 1,
+                  "tag": "Error state"
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46689.webp",
+                  "t": "Step 3 of 3: verify the phone",
+                  "s": "Verify",
+                  "d": "A one-time code is sent to the phone number just entered. The keyboard offers the code straight from Messages, and a countdown shows when it can be sent again.",
+                  "a": "Tap Verify",
+                  "hs": [
+                    50,
+                    53
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46693.webp",
+                  "t": "Registration successful",
+                  "s": "Success",
+                  "d": "Confetti and one line confirming the account has been created.",
+                  "a": "Tap Done",
+                  "hs": [
+                    50,
+                    86
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46692.webp",
+                  "t": "Home",
+                  "s": "Home",
+                  "d": "The dashboard a new customer lands on: net balance, shortcuts to fund, send and pay, a profile setup card at 25% complete, and four quick actions. Navigation is a five-tab bar.",
+                  "a": "",
+                  "tall": 1
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "divider",
@@ -1055,10 +1188,105 @@
           "content": "Typing a password every time is the slowest part of opening a money app. So the first successful login ends on a modal asking the customer to set a six-digit PIN, which they create and confirm. From then on, the login screen asks only for that PIN. Signing out lives in the More tab."
         },
         {
-          "type": "wide-demo",
-          "content": "/projects/govapay/3-returning.mp4",
-          "caption": "Returning users · 8 screens",
-          "subcaption": "From password to PIN, including what happens when the details are wrong."
+          "type": "flow",
+          "content": "",
+          "caption": "From password to PIN, including what happens when the details are wrong.",
+          "flows": [
+            {
+              "id": "returning",
+              "label": "Returning users",
+              "steps": [
+                {
+                  "b": "/projects/govapay/flow/gps-46775.webp",
+                  "t": "Log in",
+                  "s": "Log in",
+                  "d": "A customer who already has an account signs in with phone number and password.",
+                  "a": "Tap Continue",
+                  "hs": [
+                    50,
+                    62
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46794.webp",
+                  "t": "Incorrect credentials",
+                  "s": "Wrong details",
+                  "d": "If the phone number and password do not match, a modal says so and asks the customer to check and try again.",
+                  "a": "Tap Ok",
+                  "hs": [
+                    70,
+                    52
+                  ],
+                  "tag": "Error state"
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46775.webp",
+                  "t": "Set up a secure PIN",
+                  "s": "PIN prompt",
+                  "d": "After the first successful login, and before the home screen, a modal asks the customer to set up a secure PIN. The point is that next time they will not have to type their password.",
+                  "a": "Tap Setup PIN",
+                  "o": "/projects/govapay/flow/gps-46771.webp",
+                  "k": "modal",
+                  "ow": 93.2,
+                  "hs": [
+                    50,
+                    80
+                  ],
+                  "ho": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46772.webp",
+                  "t": "Create the PIN",
+                  "s": "Create PIN",
+                  "d": "Six digits, entered on the app's own keypad.",
+                  "a": "Tap Create PIN",
+                  "hs": [
+                    50,
+                    41
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46773.webp",
+                  "t": "Confirm the PIN",
+                  "s": "Confirm PIN",
+                  "d": "The same six digits again, to confirm.",
+                  "a": "Tap Confirm PIN",
+                  "hs": [
+                    50,
+                    41
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46791.webp",
+                  "t": "Home, with confirmation",
+                  "s": "Home",
+                  "d": "Back on the home screen, a green banner confirms the PIN was created.",
+                  "a": "Open the More tab",
+                  "tall": 1,
+                  "ns": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46770.webp",
+                  "t": "More",
+                  "s": "More",
+                  "d": "Profile photo, name and GP tag at the top, then account details, KYC, security, support, referrals and legal. Sign Out sits at the bottom of the list.",
+                  "a": "Tap Sign Out",
+                  "tall": 1,
+                  "hs": [
+                    58,
+                    80
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46774.webp",
+                  "t": "Welcome back",
+                  "s": "PIN login",
+                  "d": "What logging in looks like from now on: the customer's name and photo, six PIN dots and the keypad, a Face ID key, and a way to log out if the account belongs to someone else.",
+                  "a": ""
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "divider",
@@ -1083,22 +1311,346 @@
           "content": "All three end the same way: a confirmation sheet showing exactly who is being paid and how much, an authentication step, then a receipt."
         },
         {
-          "type": "wide-demo",
-          "content": "/projects/govapay/4-send-tag.mp4",
-          "caption": "By GovaPay tag · 10 screens",
-          "subcaption": "Sending starts from the Send shortcut on the balance card, or from the Transfer tab. A tag is a username, found by search or picked from contacts."
-        },
-        {
-          "type": "wide-demo",
-          "content": "/projects/govapay/5-send-phone.mp4",
-          "caption": "By phone number · 11 screens",
-          "subcaption": "Typed in, or imported straight from the address book."
-        },
-        {
-          "type": "wide-demo",
-          "content": "/projects/govapay/6-send-bank.mp4",
-          "caption": "By bank account · 7 screens",
-          "subcaption": "The account is checked against the holder's name before anything is sent. All three routes end on the same confirm, authenticate and receipt steps."
+          "type": "flow",
+          "content": "",
+          "caption": "Three routes, switched with the tabs. All three end on the same confirm, authenticate and receipt steps.",
+          "flows": [
+            {
+              "id": "tag",
+              "label": "GovaPay tag",
+              "steps": [
+                {
+                  "b": "/projects/govapay/flow/gps-46776.webp",
+                  "t": "Home",
+                  "s": "Home",
+                  "d": "Sending starts from the Send shortcut on the balance card, or from the Transfer tab.",
+                  "a": "Tap Send",
+                  "tall": 1,
+                  "hs": [
+                    50,
+                    28
+                  ],
+                  "ns": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46832.webp",
+                  "t": "Payment options",
+                  "s": "Options",
+                  "d": "Three ways to pay someone: a GP tag, a phone number or a bank account. Recent transfers will be listed underneath once there are some.",
+                  "a": "Tap Send to GP Tag",
+                  "hs": [
+                    50,
+                    16.5
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46833.webp",
+                  "t": "Find a GovaPay user",
+                  "s": "Find user",
+                  "d": "Search by tag or username, or pick from contacts who are already on Gova.",
+                  "a": "Type a tag",
+                  "hs": [
+                    50,
+                    24
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46834.webp",
+                  "t": "Search results",
+                  "s": "Results",
+                  "d": "The list narrows to matches as the customer types.",
+                  "a": "Pick the person",
+                  "hs": [
+                    50,
+                    36
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46835.webp",
+                  "t": "Enter the amount",
+                  "s": "Amount",
+                  "d": "The recipient's photo, name and tag stay at the top, so it is always clear who is being paid. Under the amount: the fee, the customer's balance, an optional remark, and a switch to save the person as a beneficiary.",
+                  "a": "Add a remark",
+                  "hs": [
+                    50,
+                    50
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46836.webp",
+                  "t": "Ready to send",
+                  "s": "Filled in",
+                  "d": "The same screen with the remark filled in.",
+                  "a": "Tap Send Money",
+                  "hs": [
+                    50,
+                    70
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46836.webp",
+                  "t": "Confirm transaction and recipient",
+                  "s": "Confirm",
+                  "d": "A sheet repeats who is being paid, the amount, the fee, the remark and the destination, with one Confirm button.",
+                  "a": "Tap Confirm",
+                  "o": "/projects/govapay/flow/gps-46837.webp",
+                  "k": "sheet",
+                  "ow": 93.2,
+                  "hs": [
+                    50,
+                    85
+                  ],
+                  "ho": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46836.webp",
+                  "t": "Face ID",
+                  "s": "Face ID",
+                  "d": "The payment is authorised with Face ID before anything leaves the account.",
+                  "a": "After authentication",
+                  "o": "/projects/govapay/flow/gps-46839.webp",
+                  "k": "sys",
+                  "ow": 36.2,
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46836.webp",
+                  "t": "Transaction PIN",
+                  "s": "PIN",
+                  "d": "The fallback version of the confirmation sheet: the same details, with a transaction PIN keypad underneath.",
+                  "a": "Enter the PIN",
+                  "o": "/projects/govapay/flow/gps-46840.webp",
+                  "k": "sheet",
+                  "ow": 93.2,
+                  "tag": "Fallback"
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46838.webp",
+                  "t": "Payment successful",
+                  "s": "Receipt",
+                  "d": "A receipt with the reference number, receiver, remark, date, fee and amount sent. It can be shared or downloaded, and there is a direct route to help if something went wrong.",
+                  "a": "Tap Done",
+                  "hs": [
+                    50,
+                    87
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "phone",
+              "label": "Phone number",
+              "steps": [
+                {
+                  "b": "/projects/govapay/flow/gps-46886.webp",
+                  "t": "Payment options",
+                  "s": "Options",
+                  "d": "The second route: pay anyone using their phone number.",
+                  "a": "Tap Send to Phone Number",
+                  "hs": [
+                    50,
+                    25
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46887.webp",
+                  "t": "Enter a phone number",
+                  "s": "Number",
+                  "d": "The copy makes the promise plain: the person does not need to be on GovaPay. Contacts can be imported instead of typing.",
+                  "a": "Type the number",
+                  "hs": [
+                    50,
+                    29
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46888.webp",
+                  "t": "Looking up the number",
+                  "s": "Lookup",
+                  "d": "Once a full number is in, the field shows a spinner while its owner is looked up.",
+                  "a": "After the number search",
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46889.webp",
+                  "t": "Name found",
+                  "s": "Name found",
+                  "d": "The owner's name appears under the field, so the customer can check it is the right person before going on.",
+                  "a": "Tap Continue",
+                  "hs": [
+                    50,
+                    46
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46890.webp",
+                  "t": "Enter the amount",
+                  "s": "Amount",
+                  "d": "The same layout as a tag transfer, with the phone number under the name and the fee for this route beside the amount.",
+                  "a": "Tap Send Money",
+                  "hs": [
+                    50,
+                    70
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46890.webp",
+                  "t": "Confirm transaction and recipient",
+                  "s": "Confirm",
+                  "d": "The recipient, the amount with the fee included, and the destination, listed here as Phone Number.",
+                  "a": "Tap Confirm",
+                  "o": "/projects/govapay/flow/gps-46892.webp",
+                  "k": "sheet",
+                  "ow": 93.2,
+                  "hs": [
+                    50,
+                    84
+                  ],
+                  "ho": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46890.webp",
+                  "t": "Face ID",
+                  "s": "Face ID",
+                  "d": "The payment is authorised with Face ID before anything leaves the account.",
+                  "a": "After authentication",
+                  "o": "/projects/govapay/flow/gps-46885.webp",
+                  "k": "sys",
+                  "ow": 36.2,
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46891.webp",
+                  "t": "Payment successful",
+                  "s": "Receipt",
+                  "d": "The receipt, with the receiver's name and phone number.",
+                  "a": "Tap Done",
+                  "hs": [
+                    50,
+                    88
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46894.webp",
+                  "t": "Import contacts",
+                  "s": "Import",
+                  "d": "Tapping Import Contact on the phone number screen opens this explainer: sync contacts with GovaPay to send money without typing numbers.",
+                  "a": "Tap Import Contact",
+                  "hs": [
+                    50,
+                    76
+                  ],
+                  "tag": "Branch"
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46894.webp",
+                  "t": "Sync in progress",
+                  "s": "Syncing",
+                  "d": "Importing takes a few minutes, so a sheet says so and promises a notice when it is done.",
+                  "a": "Tap Done",
+                  "o": "/projects/govapay/flow/gps-46895.webp",
+                  "k": "sheet",
+                  "ow": 93.2,
+                  "hs": [
+                    50,
+                    75
+                  ],
+                  "ho": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46893.webp",
+                  "t": "Back to sending",
+                  "s": "Back",
+                  "d": "The customer returns to the phone number screen. A link to beneficiaries and contacts has replaced Import Contact, and a small banner shows the sync still running.",
+                  "a": ""
+                }
+              ]
+            },
+            {
+              "id": "bank",
+              "label": "Bank account",
+              "steps": [
+                {
+                  "b": "/projects/govapay/flow/gps-46942.webp",
+                  "t": "Payment options",
+                  "s": "Options",
+                  "d": "The third route: send to any bank account.",
+                  "a": "Tap Send to Bank Account",
+                  "hs": [
+                    50,
+                    32
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46943.webp",
+                  "t": "Bank and account number",
+                  "s": "Account",
+                  "d": "The customer picks the destination bank and types the account number. Continue stays dimmed while the account is checked.",
+                  "a": "Name is verified",
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46944.webp",
+                  "t": "Name verified",
+                  "s": "Verified",
+                  "d": "The account holder's name appears under the number, and only then does Continue become active.",
+                  "a": "Tap Continue",
+                  "hs": [
+                    50,
+                    63
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46945.webp",
+                  "t": "Enter the amount",
+                  "s": "Amount",
+                  "d": "Bank logo, account name and number at the top, then the amount, fee, balance, remark and the save as beneficiary switch.",
+                  "a": "Tap Send Money",
+                  "hs": [
+                    50,
+                    73
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46945.webp",
+                  "t": "Confirm transaction and recipient",
+                  "s": "Confirm",
+                  "d": "The same confirmation sheet, now naming the beneficiary bank.",
+                  "a": "Tap Confirm",
+                  "o": "/projects/govapay/flow/gps-46966.webp",
+                  "k": "sheet",
+                  "ow": 91.6,
+                  "hs": [
+                    50,
+                    82
+                  ],
+                  "ho": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46945.webp",
+                  "t": "Face ID",
+                  "s": "Face ID",
+                  "d": "The payment is authorised with Face ID before anything leaves the account.",
+                  "a": "After authentication",
+                  "o": "/projects/govapay/flow/gps-46947.webp",
+                  "k": "sys",
+                  "ow": 36.2,
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46946.webp",
+                  "t": "Payment successful",
+                  "s": "Receipt",
+                  "d": "The receipt, with the bank and the account holder under the receiver's details.",
+                  "a": "Tap Done",
+                  "hs": [
+                    50,
+                    88
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "divider",
@@ -1119,10 +1671,76 @@
           "content": "Payments sit in one grid: airtime, internet, electricity, TV, with betting marked as coming soon. Buying airtime means picking the network, entering a number or tapping a recent payment, and choosing an amount, with the account balance shown underneath. The same confirm, authenticate and done pattern closes it out."
         },
         {
-          "type": "wide-demo",
-          "content": "/projects/govapay/7-airtime.mp4",
-          "caption": "Buy airtime · 5 screens",
-          "subcaption": "MTN, Airtel, Glo and 9mobile sit in a row at the top. Buying airtime, start to finish."
+          "type": "flow",
+          "content": "",
+          "caption": "Buying airtime, start to finish.",
+          "flows": [
+            {
+              "id": "airtime",
+              "label": "Buy airtime",
+              "steps": [
+                {
+                  "b": "/projects/govapay/flow/gps-46983.webp",
+                  "t": "Payments",
+                  "s": "Payments",
+                  "d": "Airtime networks sit in a row at the top: MTN, Airtel, Glo and 9mobile. Under them are internet, electricity and TV, with betting marked Coming Soon.",
+                  "a": "Pick a network",
+                  "hs": [
+                    20,
+                    28
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46987.webp",
+                  "t": "Buy airtime",
+                  "s": "Details",
+                  "d": "Network, phone number and amount on one screen, with the account balance under the amount. Recent payments are listed below for topping up the same number again.",
+                  "a": "Tap Buy Airtime",
+                  "hs": [
+                    50,
+                    87
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46987.webp",
+                  "t": "Confirm transaction and recipient",
+                  "s": "Confirm",
+                  "d": "The number, the network, the amount and the fee, shown here as free.",
+                  "a": "Tap Confirm",
+                  "o": "/projects/govapay/flow/gps-46985.webp",
+                  "k": "sheet",
+                  "ow": 93.2,
+                  "hs": [
+                    50,
+                    84
+                  ],
+                  "ho": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46987.webp",
+                  "t": "Face ID",
+                  "s": "Face ID",
+                  "d": "The purchase is authorised with Face ID.",
+                  "a": "After authentication",
+                  "o": "/projects/govapay/flow/gps-46986.webp",
+                  "k": "sys",
+                  "ow": 36.2,
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-46984.webp",
+                  "t": "Recharge successful",
+                  "s": "Success",
+                  "d": "Confetti, one line saying what was bought and for which number, and a receipt to share.",
+                  "a": "Tap Done",
+                  "hs": [
+                    50,
+                    89.5
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "divider",
@@ -1143,10 +1761,177 @@
           "content": "The virtual dollar card is the feature that makes the wallet useful beyond Nigeria. A customer can get a card, confirm it, view its details, fund it from the wallet and see its transactions. Freezing and deleting are both on the card's own management screen, each with a confirmation and a clear success state."
         },
         {
-          "type": "wide-demo",
-          "content": "/projects/govapay/8-dollar-card.mp4",
-          "caption": "Dollar card · 14 screens",
-          "subcaption": "The empty state does the selling. Then the whole life of a card: created, funded, refused deletion, frozen."
+          "type": "flow",
+          "content": "",
+          "caption": "The whole life of a card: created, funded, refused deletion, frozen.",
+          "flows": [
+            {
+              "id": "card",
+              "label": "Dollar card",
+              "steps": [
+                {
+                  "b": "/projects/govapay/flow/gps-47018.webp",
+                  "t": "No card yet",
+                  "s": "Empty",
+                  "d": "The empty state does the selling: a blank card outline, one line on what the card is for, and the logos of services it can pay for.",
+                  "a": "Tap Get Dollar Card",
+                  "hs": [
+                    50,
+                    75
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47018.webp",
+                  "t": "Confirm card creation",
+                  "s": "Confirm",
+                  "d": "Before the card is created, a sheet states the minimum balance needed and the creation fee, in dollars and in naira.",
+                  "a": "Tap Get Virtual Card",
+                  "o": "/projects/govapay/flow/gps-47020.webp",
+                  "k": "sheet",
+                  "ow": 93.2,
+                  "hs": [
+                    50,
+                    83
+                  ],
+                  "ho": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47019.webp",
+                  "t": "Card created",
+                  "s": "Created",
+                  "d": "Confetti over a blurred card, and a note that the card will be available in a few minutes.",
+                  "a": "Card becomes available",
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47021.webp",
+                  "t": "The card",
+                  "s": "Card",
+                  "d": "Card balance in dollars, the card itself with its number masked, three actions (Add Money, Card Details and Manage Card) and the card's transactions.",
+                  "a": "Tap Card Details",
+                  "hs": [
+                    56,
+                    47
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47021.webp",
+                  "t": "Card details",
+                  "s": "Details",
+                  "d": "Cardholder name, card number, expiry, security code and billing address, each with its own Copy button for pasting into a checkout.",
+                  "a": "Close, then tap Add Money",
+                  "o": "/projects/govapay/flow/gps-47026.webp",
+                  "k": "sheet",
+                  "ow": 93.2,
+                  "hs": [
+                    89,
+                    8.5
+                  ],
+                  "ho": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47024.webp",
+                  "t": "Add money",
+                  "s": "Add money",
+                  "d": "The customer types a dollar amount. The exchange rate, the naira equivalent, the fee and the total are worked out underneath before they commit.",
+                  "a": "Tap Fund Card",
+                  "hs": [
+                    50,
+                    76
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47024.webp",
+                  "t": "Face ID",
+                  "s": "Face ID",
+                  "d": "The top-up is authorised with Face ID.",
+                  "a": "After authentication",
+                  "o": "/projects/govapay/flow/gps-47027.webp",
+                  "k": "sys",
+                  "ow": 36.2,
+                  "auto": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47025.webp",
+                  "t": "Card funded",
+                  "s": "Funded",
+                  "d": "Confirmation of how many dollars are now on the card and how much naira left the account, with a receipt to share.",
+                  "a": "Tap Done",
+                  "hs": [
+                    50,
+                    87
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47030.webp",
+                  "t": "Card transactions",
+                  "s": "History",
+                  "d": "Every charge and top-up on the card, grouped by date, with search and a filter.",
+                  "a": "Back, then Manage Card"
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47023.webp",
+                  "t": "Manage card",
+                  "s": "Manage",
+                  "d": "Payment methods, spending limits, delete and freeze. Delete carries a warning that it cannot be undone.",
+                  "a": "Tap Delete Card",
+                  "hs": [
+                    50,
+                    41
+                  ]
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47023.webp",
+                  "t": "Confirm card deletion",
+                  "s": "Delete?",
+                  "d": "The sheet repeats that deletion cannot be reversed, and notes that a card with a balance cannot be deleted.",
+                  "a": "Tap Delete Card",
+                  "o": "/projects/govapay/flow/gps-47031.webp",
+                  "k": "sheet",
+                  "ow": 93.2,
+                  "hs": [
+                    50,
+                    83
+                  ],
+                  "ho": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47029.webp",
+                  "t": "Card could not be deleted",
+                  "s": "Refused",
+                  "d": "Because the card still holds funds, the deletion is refused. The banner says why and suggests freezing the card instead.",
+                  "a": "Tap Freeze Card",
+                  "hs": [
+                    50,
+                    50
+                  ],
+                  "tag": "Error state"
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47029.webp",
+                  "t": "Confirm card freeze",
+                  "s": "Freeze?",
+                  "d": "Freezing can be undone from the same screen. The note warns that payments attached to the card will fail while it is frozen.",
+                  "a": "Tap Freeze Card",
+                  "o": "/projects/govapay/flow/gps-47032.webp",
+                  "k": "sheet",
+                  "ow": 93.2,
+                  "hs": [
+                    50,
+                    83
+                  ],
+                  "ho": 1
+                },
+                {
+                  "b": "/projects/govapay/flow/gps-47028.webp",
+                  "t": "Card frozen",
+                  "s": "Frozen",
+                  "d": "A banner confirms the freeze. The card is blurred and labelled Card Frozen, and Manage Card has become Unfreeze Card.",
+                  "a": ""
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "divider",

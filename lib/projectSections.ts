@@ -1,4 +1,5 @@
 import sections from "@/data/projectSections.json";
+import type { Flow } from "@/components/FlowPlayer";
 
 export type ContentBlock = {
   type:
@@ -11,7 +12,7 @@ export type ContentBlock = {
     | "quote"
     | "divider"
     | "demo"
-    | "wide-demo"
+    | "flow"
     | "double-demo"
     | "2col-demo"
     | "bullet-list";
@@ -20,6 +21,8 @@ export type ContentBlock = {
   subcaption?: string | string[];
   border?: boolean;
   audio?: boolean;
+  /** For "flow" blocks: the routes the player steps through. */
+  flows?: Flow[];
 };
 
 export type ProjectSection = {
