@@ -14,7 +14,7 @@ Experience:
 - 2024 — Royal Bank of Canada, Software Engineering Intern
 - 2023 — Onova, Product Design + Engineering Intern
 
-Side projects (the "Fun" page — "I lose sleep to hackathons, design sprints, & silly little side quests"):
+Side projects:
 - infu — AI device to never forget people. 2nd place @ Hack Western 10.
 - Hack Western 12 — "Making hacking for everyone", a hackathon she helps lead.
 - ASL Translator — sign language translator, personal project.

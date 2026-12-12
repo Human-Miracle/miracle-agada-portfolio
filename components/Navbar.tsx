@@ -17,7 +17,6 @@ import { useChatContext } from "./ChatProvider";
  */
 const NAV_ITEMS: { label: string; href: string; external?: boolean }[] = [
   { label: "Work", href: "/" },
-  { label: "Fun", href: "/fun" },
   { label: "Speaking", href: "/#connect" },
   { label: "About", href: "/about" },
   { label: "Courses", href: "https://learn.kaykav.academy/", external: true },

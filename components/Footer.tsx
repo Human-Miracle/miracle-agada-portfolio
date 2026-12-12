@@ -9,7 +9,6 @@ const COLUMNS: { title: string; items: Item[] }[] = [
     title: "WORK/",
     items: [
       { label: "Case studies", href: "/#work" },
-      { label: "Archive", href: "/fun" },
       { label: "Method", href: "/about#method" },
     ],
   },
