@@ -401,6 +401,7 @@
 .lg-tests .zero { border-color: color-mix(in srgb, var(--primary) 55%, transparent); }
 .lg-tests .zero b { color: var(--primary); }
 .lg-gap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 3vw, 36px); }
+.lg-gap-cols.one { grid-template-columns: 1fr; }
 .lg-gap-cols ul { margin: 12px 0 0; padding: 0; list-style: none; }
 .lg-ship li { display: grid; grid-template-columns: 22px 1fr; padding: 8px 0; border-bottom: 1px solid var(--lg-line); font-size: 14px; line-height: 1.45; opacity: 0; transition: opacity 0.4s; transition-delay: calc(0.2s + var(--k) * 0.12s); }
 .lg-fig.in .lg-ship li { opacity: 1; }

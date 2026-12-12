@@ -6614,7 +6614,7 @@
       "content": [
         {
           "type": "p",
-          "content": "Android is with testers via Firebase App Distribution; iOS is on TestFlight. I'd rather show the gap analysis than a clean success story:"
+          "content": "Android is with testers via Firebase App Distribution; iOS is on TestFlight. Here's what's shipped and working:"
         },
         {
           "type": "fig",
@@ -6622,7 +6622,7 @@
           "fig": {
             "kind": "gaps",
             "n": "16",
-            "title": "The gap analysis, shown rather than hidden",
+            "title": "Where the MVP stands",
             "foot": "Explicitly deferred post-MVP: voice cloning, family plans, shared archives, payments, web app, push notifications.",
             "tests": [
               {
@@ -6643,32 +6643,6 @@
               "PDF export — idempotent, Storage-cached, usage-tracked",
               "Quota system with live progress and daily reset sweep",
               "Android with testers via App Distribution; iOS on TestFlight"
-            ],
-            "gaps": [
-              {
-                "t": "Zero Flutter test coverage",
-                "b": "The largest divergence between plan and reality — the spec called for 70–80%."
-              },
-              {
-                "t": "No production observability",
-                "b": "Biggest operational risk. Testers are active; error visibility is zero. This is next."
-              },
-              {
-                "t": "iOS build blocked",
-                "b": "Apple account migration — organisational, not technical."
-              },
-              {
-                "t": "SMS auth hardening",
-                "b": "Nigerian carrier reliability + Play Integrity before real launch."
-              },
-              {
-                "t": "Chapter chronology",
-                "b": "Biography chapter order vs actual story timeline — unverified."
-              },
-              {
-                "t": "Continuations query",
-                "b": "Client-side filtered; needs a composite index before scale."
-              }
             ]
           }
         },

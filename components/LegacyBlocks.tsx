@@ -911,7 +911,7 @@ export function Gaps({
   foot?: string;
   tests: { n: number; label: string }[];
   shipped: string[];
-  gaps: { t: string; b: string }[];
+  gaps?: { t: string; b: string }[];
 }) {
   const [ref, seen] = useSeen<HTMLDivElement>(0.25);
   return (
@@ -927,7 +927,7 @@ export function Gaps({
             </div>
           ))}
         </div>
-        <div className="lg-gap-cols">
+        <div className={gaps?.length ? "lg-gap-cols" : "lg-gap-cols one"}>
           <div>
             <p className="lg-mono">Shipped and working</p>
             <ul className="lg-ship">
@@ -939,6 +939,7 @@ export function Gaps({
               ))}
             </ul>
           </div>
+          {gaps?.length ? (
           <div>
             <p className="lg-mono">Known gaps — honestly</p>
             <ul className="lg-gap">
@@ -950,6 +951,7 @@ export function Gaps({
               ))}
             </ul>
           </div>
+          ) : null}
         </div>
       </div>
     </Frame>
