@@ -130,6 +130,37 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
+  // Hide on scroll down, reveal on scroll up. Pages scroll inside an inner
+  // div (see ChatProvider), so listen there rather than on window.
+  const barRef = useRef<HTMLDivElement>(null);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let node = barRef.current?.parentElement ?? null;
+    while (node && !/(auto|scroll)/.test(getComputedStyle(node).overflowY)) node = node.parentElement;
+    const target: HTMLElement | Window = node ?? window;
+    const pos = () => (target instanceof Window ? target.scrollY : target.scrollTop);
+    let last = pos();
+    const onScroll = () => {
+      const y = pos();
+      const dy = y - last;
+      const h = barRef.current?.offsetHeight ?? 64;
+      if (y <= h) setHidden(false);
+      else if (dy > 6) setHidden(true);
+      else if (dy < -6) setHidden(false);
+      if (Math.abs(dy) > 6 || y <= h) last = y;
+    };
+    target.addEventListener("scroll", onScroll, { passive: true });
+    return () => target.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+  useEffect(() => setHidden(false), [pathname]);
+  const navHidden = hidden && !menuOpen;
+  // Sticky elements below (the case-study sidebar) sit under the bar while
+  // it shows and slide up to the top when it hides.
+  useEffect(() => {
+    const h = barRef.current?.offsetHeight ?? 0;
+    document.documentElement.style.setProperty("--nav-offset", navHidden ? "0px" : `${h}px`);
+  }, [navHidden]);
+
   const isActive = (href: string) => href === pathname;
 
   return (
@@ -139,10 +170,11 @@ export default function Navbar() {
           384px narrower than the window, and viewport breakpoints kept the
           full nav on well past the point where it still fit. */}
       <motion.div
+        ref={barRef}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
-        className={`@container flex justify-center px-6 max-[359px]:px-4 md:px-12 py-3 z-50 bg-background border-b border-foreground/10 lg:h-16 items-center relative min-h-[32px]`}
+        className={`@container sticky top-0 flex justify-center px-6 max-[359px]:px-4 md:px-12 py-3 z-50 bg-background border-b border-foreground/10 lg:h-16 items-center min-h-[32px] transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${navHidden ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="max-w-[1800px] w-full flex items-center relative">
           {/* Equal-weight spacers either side keep the links centred without
