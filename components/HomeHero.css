@@ -246,8 +246,22 @@
 @container hh (max-width: 860px) {
   .hh-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .hh .hh-intro { padding-top: 24px; }
-  .hh-projects { display: none; }
+  /* Phones: no lists, just the cycling case caption at the top. */
+  .hh-projects, .hh-exp { display: none; }
   .hh-list { width: 100%; }
+  .hh .hh-cap { padding-top: 4px; }
+  /* The intro reads left-aligned, with room above the wordmark. */
+  .hh .hh-intro {
+    justify-items: start;
+    text-align: left;
+    /* Split the spare height above and below, so the group sits between
+       the caption and the wordmark rather than on top of the letters. */
+    margin-bottom: auto;
+    padding-bottom: clamp(28px, 5vh, 48px);
+    gap: 10px;
+  }
+  .hh .hh-intro .hh-title,
+  .hh .hh-intro .hh-sub { text-wrap: pretty; }
   .hh-cap { grid-row: auto; }
   .hh .hh-cap b { font-size: clamp(40px, 10vw, 60px); }
   .hh .hh-title { font-size: clamp(26px, 7vw, 34px); }
