@@ -167,7 +167,7 @@ export default function AboutPage() {
         </AboutReveal>
       </section>
 
-      <section aria-labelledby="principles-heading" className="ab-principles">
+      <section id="method" aria-labelledby="principles-heading" className="ab-principles">
         <p className="ab-label">How I work</p>
         <h2 id="principles-heading" className="ab-display-lg">
           four principles I don&apos;t bend
@@ -183,7 +183,7 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="teaching-heading" className="ab-split ab-border-b">
+      <section id="teaching" aria-labelledby="teaching-heading" className="ab-split ab-border-b">
         <AboutReveal>
           <p className="ab-label" id="teaching-heading">
             KayKav

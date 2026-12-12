@@ -5,7 +5,7 @@ export const MIRACLE_BIO = `About Miracle:
 - She thinks deeply about people, products, and the future of technology, and is currently having the most fun exploring novel AI interactions.
 - She is open to contract work starting August 2026.
 - Outside of design and engineering she is: building tech communities on campus, café hopping, flashing V4's (bouldering), and dancing.
-- Contact: rachelc0715@gmail.com, LinkedIn (rachel-jiayi-chen), X (@racheljychen), GitHub (rachelchxn), Devpost (rachelc0715).
+- Contact: agadao.miracle@gmail.com, Toptal (https://www.toptal.com/designers/resume/miracle-agada). Based in Kaduna, Nigeria (WAT / UTC+1).
 
 Experience:
 - 2026 — Notion, Design Engineering Intern

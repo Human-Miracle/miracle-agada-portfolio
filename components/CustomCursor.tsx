@@ -165,7 +165,7 @@ export default function CustomCursor() {
       if (t?.closest?.('[data-cursor="email"]')) {
         e.preventDefault();
         try {
-          await navigator.clipboard.writeText("rachelc0715@gmail.com");
+          await navigator.clipboard.writeText("agadao.miracle@gmail.com");
           setEmailCopied(true);
           setTimeout(() => setEmailCopied(false), 3000);
         } catch (err) {

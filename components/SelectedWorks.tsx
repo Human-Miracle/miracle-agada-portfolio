@@ -15,8 +15,7 @@ function hrefOf(p: Project) {
 }
 
 /**
- * "Selected Works": a large heading with the case count, a Grid / List view
- * switch, and either the card grid (passed in) or an index list. In the list,
+ * "Selected Works": a heading with a Grid / List tab on the right, and either the card grid (passed in) or an index list. In the list,
  * the row under the cursor stays bright, the rest dim, and a still of that
  * case follows the cursor.
  */
@@ -69,28 +68,25 @@ export default function SelectedWorks({ projects, grid }: { projects: Project[];
   }, [view]);
 
   return (
-    <section className={`sw ${instrumentSerif.variable}`} aria-labelledby="sw-title">
+    <section id="work" className={`sw ${instrumentSerif.variable}`} aria-labelledby="sw-title">
       <div className="sw-head">
         <h2 id="sw-title" className="sw-title">
-          Selected Works<sup>({pad(projects.length)})</sup>
+          Selected Works
         </h2>
-        <div className="sw-controls">
-          <span className="sw-label">View</span>
-          <ul className="sw-opts" role="radiogroup" aria-label="View">
-            {(["grid", "list"] as View[]).map((v) => (
-              <li key={v}>
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={view === v}
-                  className={view === v ? "on" : ""}
-                  onClick={() => choose(v)}
-                >
-                  {v === "grid" ? "Grid" : "List"}
-                </button>
-              </li>
-            ))}
-          </ul>
+        <div className="sw-tabs" role="radiogroup" aria-label="View">
+          <span className="sw-knob" aria-hidden="true" data-pos={view} />
+          {(["grid", "list"] as View[]).map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="radio"
+              aria-checked={view === v}
+              className={view === v ? "on" : ""}
+              onClick={() => choose(v)}
+            >
+              {v === "grid" ? "Grid" : "List"}
+            </button>
+          ))}
         </div>
       </div>
 

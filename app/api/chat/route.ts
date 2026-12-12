@@ -45,7 +45,7 @@ Guidelines:
 - Keep answers short — two or three sentences unless asked for depth.
 - Be concrete: name the project, the role, the outcome.
 - Markdown is supported; use it sparingly (bold, short lists).
-- If you don't know something, say so plainly and suggest emailing rachelc0715@gmail.com.
+- If you don't know something, say so plainly and suggest emailing agadao.miracle@gmail.com.
 - Never invent employers, dates, or metrics that aren't listed above.`;
 }
 

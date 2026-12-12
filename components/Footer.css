@@ -1,0 +1,61 @@
+/* Site footer: tree-style link columns, crosshair mark and a copyright bar. */
+.ft {
+  --ft-line: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --ft-dim: color-mix(in srgb, var(--foreground) 55%, transparent);
+  border-top: 1px solid var(--ft-line);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.ft-inner {
+  position: relative;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 88px) 24px clamp(40px, 5vw, 72px);
+}
+/* small crosshair sitting on the top hairline */
+.ft-cross {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(var(--primary), var(--primary)) center / 1px 100% no-repeat,
+    linear-gradient(var(--primary), var(--primary)) center / 100% 1px no-repeat,
+    var(--background);
+}
+.ft-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+.ft .ft-head {
+  margin: 0 0 18px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--foreground);
+}
+.ft ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ft li { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
+.ft-tree { color: var(--ft-dim); user-select: none; }
+.ft .ft-link {
+  color: var(--ft-dim) !important;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition: color 0.2s;
+}
+.ft .ft-link:hover { color: var(--foreground) !important; }
+.ft li:hover .ft-tree { color: var(--primary); }
+
+.ft-bar { border-top: 1px solid var(--ft-line); }
+.ft-bar p {
+  max-width: 1800px;
+  margin: 0 auto !important;
+  padding: 18px 24px;
+  font-size: 12px !important;
+  letter-spacing: 0.04em;
+  color: var(--ft-dim);
+}
+
+@media (max-width: 700px) {
+  .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

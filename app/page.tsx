@@ -6,6 +6,7 @@ import * as motion from "motion/react-client";
 import ProjectMedia from "@/components/ProjectMedia";
 import HomeHero from "@/components/HomeHero";
 import SelectedWorks from "@/components/SelectedWorks";
+import Connect from "@/components/Connect";
 import { useChatContext } from "@/components/ChatProvider";
 import { bySlugs, getAspectRatio, type Project } from "@/lib/projects";
 
@@ -173,7 +174,7 @@ export default function Home() {
               }
             />
           </motion.div>
-          <div className="p-6 py-6" />
+          <Connect />
         </main>
       </div>
     </>
