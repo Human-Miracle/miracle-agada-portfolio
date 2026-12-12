@@ -4,6 +4,8 @@ import { useMemo } from "react";
 import { ProjectMediaBlock, MediaSlot } from "./ProjectMediaBlock";
 import FlowPlayer from "./FlowPlayer";
 import WideImage from "./WideImage";
+import ScreenFlow from "./ScreenFlow";
+import { Journey, NoteCards, Stats, TextLink, type CardItem, type Stat } from "./CaseBlocks";
 import { getSections, type ContentBlock } from "@/lib/projectSections";
 
 function renderBlock(block: ContentBlock, key: number) {
@@ -190,6 +192,38 @@ function renderBlock(block: ContentBlock, key: number) {
         </div>
       );
     }
+
+    // Desktop flow, screen by screen in a browser frame.
+    case "screen-flow":
+      return block.steps?.length ? (
+        <ScreenFlow
+          key={key}
+          label={block.label || ""}
+          steps={block.steps}
+          caption={block.caption as string}
+        />
+      ) : null;
+
+    case "cards":
+      return (
+        <NoteCards
+          key={key}
+          items={(block.items as CardItem[]) || []}
+          variant={block.variant}
+          heading={(block.content as string) || undefined}
+        />
+      );
+
+    case "journey":
+      return <Journey key={key} rows={block.rows || []} />;
+
+    case "stats":
+      return <Stats key={key} items={(block.items as Stat[]) || []} />;
+
+    case "link":
+      return (
+        <TextLink key={key} href={block.content as string} label={block.caption as string} />
+      );
 
     default:
       return null;

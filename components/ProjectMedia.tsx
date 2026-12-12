@@ -14,7 +14,7 @@ const PLACEHOLDER_COLORS: Record<string, string> = {
   chattin: "#D9755550",
   biogenesis: "#E8F2FB50",
   figma: "#D0A8D850",
-  alexa: "#00144550",
+  bloc: "#1E3A8A50",
   cognition: "#007FFF50",
   kaykav: "#2B5A9A50",
   govapay: "#5B3FD950",
@@ -25,7 +25,7 @@ const VIDEO_SLUGS = new Set([
   "1password",
   "openai",
   "figma",
-  "alexa",
+  "bloc",
 ]);
 
 const IMAGE_SLUGS = new Set([

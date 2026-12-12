@@ -3138,26 +3138,6 @@
       ]
     }
   ],
-  "alexa": [
-    {
-      "id": "overview",
-      "title": "Overview",
-      "content": [
-        {
-          "type": "h2",
-          "content": "Working with Amazon to imagine the future of consumer AI"
-        },
-        {
-          "type": "p",
-          "content": "As part of a small team, I am actively engaged with Amazon to imagine the future of consumer AI with Alexa+. Our work is exploratory, consisting of research, strategy, design, and engineering."
-        },
-        {
-          "type": "quote",
-          "content": "This project is confidential, reach out to me directly to learn more!"
-        }
-      ]
-    }
-  ],
   "cognition": [
     {
       "id": "overview",
@@ -3170,6 +3150,385 @@
         {
           "type": "p",
           "content": "I helped design Devin Review, Devin Automation, and Devin Desktop."
+        }
+      ]
+    }
+  ],
+  "bloc": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Crafting a friendlier, more personalised onboarding for Bloc, so every new user knows what to do first."
+        },
+        {
+          "type": "h4",
+          "content": "Background"
+        },
+        {
+          "type": "p",
+          "content": "Bloc offers a comprehensive suite of banking and payment infrastructure, including APIs, to businesses of all sizes: startups, SMEs and large organisations. Its products help businesses accept payments, transfer funds, attract new customers and generate revenue."
+        },
+        {
+          "type": "link",
+          "content": "https://www.blochq.io/",
+          "caption": "View the live product"
+        },
+        {
+          "type": "h4",
+          "content": "Outcome"
+        },
+        {
+          "type": "stats",
+          "content": "",
+          "items": [
+            {
+              "value": "30%",
+              "label": "less time for users to set up"
+            },
+            {
+              "value": "60%",
+              "label": "setup completion rate"
+            },
+            {
+              "value": "2",
+              "label": "personalised paths, one for each kind of user"
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "title": "The Problem",
+      "content": [
+        {
+          "type": "h2",
+          "content": "One generic onboarding for very different businesses"
+        },
+        {
+          "type": "p",
+          "content": "Bloc serves businesses across many customer segments, each coming to the product to solve a different problem. The onboarding didn't account for those differences. Everyone got the same generic flow and then landed on a dashboard with nothing telling them where to start."
+        },
+        {
+          "type": "p",
+          "content": "With Orchestrate's product being integrated and Bloc expanding, it was the right moment to rethink onboarding from the ground up."
+        },
+        {
+          "type": "screen-flow",
+          "content": "",
+          "label": "Before the redesign",
+          "steps": [
+            {
+              "src": "/projects/bloc/b1.webp",
+              "title": "Sign in",
+              "note": "Every new account started on the same sign-in screen, whatever the business wanted from Bloc."
+            },
+            {
+              "src": "/projects/bloc/b2.webp",
+              "title": "Tell us about your business",
+              "note": "Company name, email and a short description, asked of everyone up front."
+            },
+            {
+              "src": "/projects/bloc/b3.webp",
+              "title": "Company details",
+              "note": "Registered and operational addresses, business type and registration number, before the user had seen any of the product."
+            },
+            {
+              "src": "/projects/bloc/b4.webp",
+              "title": "Great job!",
+              "note": "A success message with a single way forward: \"Proceed to Dashboard\"."
+            },
+            {
+              "src": "/projects/bloc/b5.webp",
+              "title": "The dashboard",
+              "note": "The same dashboard for every user, with no hint of what to do first. This is where new users stalled."
+            }
+          ],
+          "caption": "The onboarding flow before the redesign. Same questions and same destination for every user."
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Research",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Listening to the people who hear the complaints"
+        },
+        {
+          "type": "p",
+          "content": "To understand what new users were running into, we partnered with the customer-facing teams to collect customer complaints, ran user interviews, and dug through the product analytics."
+        },
+        {
+          "type": "cards",
+          "content": "Key pain points",
+          "variant": "pain",
+          "items": [
+            {
+              "body": "A share of users were unsure what services Bloc offered, and how those services could actually benefit them."
+            },
+            {
+              "body": "When users first signed in, they were greeted by an empty dashboard, with no guidance on what to do next."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "I also studied a range of SaaS products: their flows and features, what their onboarding was trying to achieve, the choices they made, and how they guided users to the “Aha moment”."
+        },
+        {
+          "type": "p",
+          "content": "With these insights, we arrived at a refined problem statement:"
+        },
+        {
+          "type": "quote",
+          "content": "How might we help our users know what they should do on Bloc, and guide them towards realising value in the shortest possible time?"
+        }
+      ]
+    },
+    {
+      "id": "users",
+      "title": "Our Users",
+      "content": [
+        {
+          "type": "h2",
+          "content": "But first, who are our users?"
+        },
+        {
+          "type": "p",
+          "content": "Together with the marketing team, we analysed the customer base and grouped it into segments by need. Two broad segments came out of it."
+        },
+        {
+          "type": "cards",
+          "content": "",
+          "variant": "segment",
+          "items": [
+            {
+              "title": "Technical users",
+              "body": "Individuals or teams with a technical background whose goal is to integrate Bloc's APIs into their own product."
+            },
+            {
+              "title": "Small business owners",
+              "body": "Merchants who want to use Bloc to accept and receive payments from their customers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey",
+      "title": "Onboarding Journey",
+      "content": [
+        {
+          "type": "h2",
+          "content": "An ideal path for each segment"
+        },
+        {
+          "type": "p",
+          "content": "With the segments defined, we mapped the ideal onboarding path for each group. The project touched several teams at Bloc (Product, Marketing and Sales), so we kept each of them involved and in the loop throughout the design process."
+        },
+        {
+          "type": "journey",
+          "content": "",
+          "rows": [
+            {
+              "label": "Technical users",
+              "steps": [
+                "Create an account",
+                "Complete KYB (Know Your Business)",
+                "Understand our APIs and how to integrate",
+                "Get API keys and other credentials",
+                "Integrate and start testing"
+              ]
+            },
+            {
+              "label": "Small business owners",
+              "steps": [
+                "Create an account",
+                "Complete KYB (Know Your Business)",
+                "Add preferred payment provider(s)",
+                "Create a test payment link",
+                "Perform a test payment"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "technical",
+      "title": "Solution: Technical Users",
+      "content": [
+        {
+          "type": "h2",
+          "content": "A personalised onboarding experience"
+        },
+        {
+          "type": "p",
+          "content": "After presentations, iterations and sign-off from stakeholders, I designed each of these flows. It starts with one question on first sign-in, and the answer shapes a setup guide that lives on the Get Started page until every step is done."
+        },
+        {
+          "type": "h3",
+          "content": "Solution one: for technical users"
+        },
+        {
+          "type": "screen-flow",
+          "content": "",
+          "label": "Technical users",
+          "steps": [
+            {
+              "src": "/projects/bloc/t1.webp",
+              "title": "What do you need Bloc for?",
+              "note": "On first sign-in a short question splits the path: API integration or no-code tools. The answer decides which setup guide the user gets."
+            },
+            {
+              "src": "/projects/bloc/t2.webp",
+              "title": "Verify your email",
+              "note": "In place of an empty dashboard, a five-step setup guide sits at the top of Get Started, with the first step open."
+            },
+            {
+              "src": "/projects/bloc/t3.webp",
+              "title": "You're good to go",
+              "note": "Once the email is verified the step ticks off and the guide points straight to the next one."
+            },
+            {
+              "src": "/projects/bloc/t4.webp",
+              "title": "Verify your business details",
+              "note": "KYB comes next, with a \"Why this is important\" link. \"I'll do this later\" keeps it from blocking anyone who just wants to explore."
+            },
+            {
+              "src": "/projects/bloc/t5.webp",
+              "title": "Not familiar with our API suite?",
+              "note": "Developers are sent to the API docs before they need them, with guidance on how to use and integrate the APIs."
+            },
+            {
+              "src": "/projects/bloc/t6.webp",
+              "title": "Ready to start testing?",
+              "note": "Get API keys, test in test mode, and switch to live keys once everything works."
+            },
+            {
+              "src": "/projects/bloc/t7.webp",
+              "title": "Configure your webhook URL",
+              "note": "The webhook step explains what it is for: real-time notifications whenever an event happens in the account."
+            },
+            {
+              "src": "/projects/bloc/t8.webp",
+              "title": "You're all set! Start integrating",
+              "note": "Every step done. The guide closes with a clear go-ahead to start integrating."
+            }
+          ],
+          "caption": "Eight screens from first sign-in to a finished setup. The guide on the left ticks off each step as the user completes it."
+        }
+      ]
+    },
+    {
+      "id": "merchants",
+      "title": "Solution: Merchants",
+      "content": [
+        {
+          "type": "h3",
+          "content": "Solution two: for small business owners and merchants"
+        },
+        {
+          "type": "p",
+          "content": "Merchants get the same structure with steps that fit what they came for: getting a payment provider in place, creating a payment link, and seeing a payment go through before going live."
+        },
+        {
+          "type": "screen-flow",
+          "content": "",
+          "label": "Small business owners",
+          "steps": [
+            {
+              "src": "/projects/bloc/m1.webp",
+              "title": "What do you need Bloc for?",
+              "note": "Merchants pick \"No-code tools\": collect payments and manage the business online or offline, without writing code."
+            },
+            {
+              "src": "/projects/bloc/m2.webp",
+              "title": "Verify your email",
+              "note": "The same guide, with merchant steps: verify email, complete KYB, add a payment provider, create a payment link, perform a test payment."
+            },
+            {
+              "src": "/projects/bloc/m3.webp",
+              "title": "You're good to go",
+              "note": "Email verified, the first step ticks off and the guide moves on."
+            },
+            {
+              "src": "/projects/bloc/m4.webp",
+              "title": "Verify your business details",
+              "note": "KYB again comes second, and can be left for later while the merchant tries things out."
+            },
+            {
+              "src": "/projects/bloc/m5.webp",
+              "title": "Set up your payment stack",
+              "note": "Enable providers across different payment methods and currencies, with a \"Learn more\" link for anyone new to it."
+            },
+            {
+              "src": "/projects/bloc/m6.webp",
+              "title": "Start accepting payment",
+              "note": "Create a payment link to receive payments from customers."
+            },
+            {
+              "src": "/projects/bloc/m7.webp",
+              "title": "Try how payment works",
+              "note": "Open \"preview payment link\" on a test link and complete the transaction as a customer would."
+            },
+            {
+              "src": "/projects/bloc/m8.webp",
+              "title": "You're all set! Switch to live mode",
+              "note": "Switch to live, add a provider and a payment link, and start receiving real payments."
+            }
+          ],
+          "caption": "The merchant path, from choosing no-code tools to switching on live payments."
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "title": "Results",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Did the solution work? Yes, it did."
+        },
+        {
+          "type": "p",
+          "content": "The new onboarding made a clear difference to the user experience. Even as the product grew more complex, users found it easy to see how to begin for their specific goal. Setup time dropped by 30%, onboarding-related support tickets fell considerably, setup completion reached 60%, and more accounts moved from test to live transactions."
+        }
+      ]
+    },
+    {
+      "id": "learnings",
+      "title": "Learnings",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Learnings and reflections"
+        },
+        {
+          "type": "bullet-list",
+          "content": [
+            "Onboarding is never finished",
+            "The more features a product has, the harder it is for users to explore and understand each one. Onboarding should be ongoing, giving continuous guidance rather than a one-off tour.",
+            "Design for the “Aha moment”",
+            "The sooner a user reaches the moment the product clicks, the easier it is to turn them into an active user and keep them. Design decisions should deliberately optimise for it."
+          ]
         }
       ]
     }

@@ -11,12 +11,12 @@ import { useChatContext } from "@/components/ChatProvider";
 import { bySlugs, getAspectRatio, type Project } from "@/lib/projects";
 
 const LEFT_COLUMN = ["openai", "govapay", "pokergpt"];
-const RIGHT_COLUMN = ["kaykav", "alexa"];
+const RIGHT_COLUMN = ["kaykav", "bloc"];
 const SINGLE_COLUMN = [
   "openai",
   "kaykav",
   "govapay",
-  "alexa",
+  "bloc",
   "pokergpt",
 ];
 

@@ -29,7 +29,7 @@ const ASPECT_RATIOS: Record<string, string> = {
   biogenesis: "aspect-[8/5]",
   "1password": "aspect-[8/5]",
   figma: "aspect-[8/5]",
-  alexa: "aspect-[8/5]",
+  bloc: "aspect-[8/5]",
 };
 
 export const getAspectRatio = (slug: string) =>

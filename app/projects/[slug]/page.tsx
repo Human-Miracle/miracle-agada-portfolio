@@ -39,7 +39,7 @@ export default async function ProjectPage({ params }: Params) {
         <ProjectContent project={project} />
         {/* Occupies the grid's third column on desktop; becomes bottom spacing
             once the grid collapses to one column. */}
-        <div className="p-6 py-12" />
+        <div className="p-6 py-12 pointer-events-none" aria-hidden="true" />
       </main>
     </div>
   );

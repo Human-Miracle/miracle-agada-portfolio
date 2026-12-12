@@ -269,24 +269,25 @@
       "linkType": "internal"
     },
     {
-      "heading": "Novel consumer AI experiences",
-      "title": "Amazon Alexa+",
-      "tag": "Contract 2025",
-      "image": "/projects/alexa/alexa.svg",
-      "gif": "/projects/alexa/alexa.mp4",
-      "slug": "alexa",
-      "role": "Product Designer & Engineer",
-      "timeline": "Nov 2025 - Jan 2026",
+      "heading": "Personalised user onboarding experience",
+      "title": "Bloc",
+      "tag": "2022/2023",
+      "image": "/projects/bloc/bloc-preview.webp",
+      "gif": "/projects/bloc/bloc.mp4",
+      "slug": "bloc",
+      "role": "Product Designer",
+      "timeline": "Nov 2022 - 2023",
       "team": [
-        "Dean Dijour, Michael Kim"
+        "Product, Marketing and Sales teams at Bloc"
       ],
       "skills": [
-        "Product Strategy",
-        "Product Design",
+        "Research and Workshops",
+        "Experience Mapping",
+        "Visual Design",
         "Prototyping"
       ],
       "clickable": true,
-      "cursor": "overview",
+      "cursor": "case-study",
       "linkType": "internal"
     }
   ]
