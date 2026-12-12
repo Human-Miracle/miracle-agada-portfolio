@@ -20,6 +20,7 @@ import {
   type Stat,
 } from "./CaseBlocks";
 import UssdPhone from "./UssdPhone";
+import { Allocation, Compare, Converter, Illustrations, PhoneFlow, ProductGrid } from "./VantarBlocks";
 import { getSections, type ContentBlock } from "@/lib/projectSections";
 
 function renderBlock(block: ContentBlock, key: number) {
@@ -228,7 +229,7 @@ function renderBlock(block: ContentBlock, key: number) {
         <NoteCards
           key={key}
           items={(block.items as CardItem[]) || []}
-          variant={block.variant}
+          variant={block.variant as "pain" | "segment" | "question" | undefined}
           heading={(block.content as string) || undefined}
         />
       );
@@ -278,6 +279,48 @@ function renderBlock(block: ContentBlock, key: number) {
           key={key}
           items={(block.items as unknown as string[]) || []}
           heading={(block.content as string) || undefined}
+        />
+      );
+
+    case "phone-flow":
+      return block.phone?.length ? (
+        <PhoneFlow
+          key={key}
+          label={block.label || ""}
+          steps={block.phone}
+          interval={block.interval}
+          sequence={block.sequence}
+          caption={block.caption as string}
+        />
+      ) : null;
+
+    case "converter":
+      return <Converter key={key} />;
+
+    case "allocation":
+      return <Allocation key={key} mixes={block.mixes || []} caption={block.caption as string} />;
+
+    case "compare":
+      return block.before && block.after ? (
+        <Compare
+          key={key}
+          before={block.before}
+          after={block.after}
+          caption={block.caption as string}
+          ratio={block.ratio}
+        />
+      ) : null;
+
+    case "products":
+      return <ProductGrid key={key} items={block.products || []} />;
+
+    case "illustrations":
+      return (
+        <Illustrations
+          key={key}
+          items={block.illos || []}
+          variant={block.variant === "2d" ? "2d" : "3d"}
+          caption={block.caption as string}
         />
       );
 

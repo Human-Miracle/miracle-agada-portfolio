@@ -8,6 +8,8 @@ export type Project = {
   gif: string;
   slug: string;
   url?: string;
+  /** Case-study header image, when it should differ from the home card's media. */
+  cover?: string;
   role: string;
   timeline: string;
   team: string[];
@@ -32,8 +34,18 @@ const ASPECT_RATIOS: Record<string, string> = {
   bloc: "aspect-[8/5]",
 };
 
+/**
+ * Projects whose home card reuses another project's media. Vantar's card
+ * keeps the video that was in the first slot.
+ */
+const MEDIA_ALIAS: Record<string, string> = {
+  vantar: "openai",
+};
+
+export const mediaSlug = (slug: string) => MEDIA_ALIAS[slug] ?? slug;
+
 export const getAspectRatio = (slug: string) =>
-  ASPECT_RATIOS[slug] || "aspect-[16/9]";
+  ASPECT_RATIOS[mediaSlug(slug)] || "aspect-[16/9]";
 
 export const bySlugs = (slugs: string[]): Project[] =>
   slugs.map((s) => projects.find((p) => p.slug === s)).filter(Boolean) as Project[];

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import type { Project } from "@/lib/projects";
+import { mediaSlug, type Project } from "@/lib/projects";
 import { instrumentSerif } from "@/lib/serifFont";
 import "./SelectedWorks.css";
 
@@ -135,7 +135,7 @@ export default function SelectedWorks({ projects, grid }: { projects: Project[];
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   key={p.slug}
-                  src={`/projects/${p.slug}/${p.slug}-preview.webp`}
+                  src={`/projects/${mediaSlug(p.slug)}/${mediaSlug(p.slug)}-preview.webp`}
                   alt=""
                   width={720}
                   height={405}

@@ -1,6 +1,34 @@
 {
   "projects": [
     {
+      "heading": "Investing in US markets, from anywhere",
+      "title": "Vantar",
+      "tag": "2026",
+      "image": "/projects/openai/openai-preview.webp",
+      "gif": "/projects/openai.gif",
+      "slug": "vantar",
+      "role": "Lead Design Engineer",
+      "timeline": "2026",
+      "team": [
+        "Gen Financial",
+        "Founder & CEO",
+        "CTO & engineering",
+        "Compliance"
+      ],
+      "skills": [
+        "Product Design",
+        "Design Systems",
+        "Mobile & Web Apps",
+        "3D & 2D Illustration",
+        "Prototyping",
+        "Design Engineering"
+      ],
+      "clickable": true,
+      "cursor": "case-study",
+      "linkType": "internal",
+      "cover": "/projects/vantar/cover.webp"
+    },
+    {
       "heading": "The future of AI & hardware",
       "title": "OpenAI x Hardware",
       "tag": "Concept 2025",

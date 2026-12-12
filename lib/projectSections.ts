@@ -3,6 +3,7 @@ import type { Flow } from "@/components/FlowPlayer";
 import type { ScreenStep } from "@/components/ScreenFlow";
 import type { CardItem, JourneyRow, Stat, Persona, Shot, ProcessStep } from "@/components/CaseBlocks";
 import type { UssdStep } from "@/components/UssdPhone";
+import type { Illo, Mix, PhoneStep, Product } from "@/components/VantarBlocks";
 
 export type ContentBlock = {
   type:
@@ -30,7 +31,13 @@ export type ContentBlock = {
     | "phone-rail"
     | "site-scroll"
     | "process"
-    | "checklist";
+    | "checklist"
+    | "phone-flow"
+    | "converter"
+    | "allocation"
+    | "compare"
+    | "products"
+    | "illustrations";
   content: string | string[];
   caption?: string | string[];
   subcaption?: string | string[];
@@ -59,9 +66,19 @@ export type ContentBlock = {
   personas?: Persona[];
   shots?: Shot[];
   process?: ProcessStep[];
+  /** For "phone-flow" blocks. */
+  phone?: PhoneStep[];
+  interval?: number;
+  sequence?: boolean;
+  /** For "allocation", "compare", "products" and "illustrations" blocks. */
+  mixes?: Mix[];
+  before?: string;
+  after?: string;
+  products?: Product[];
+  illos?: Illo[];
   /** For "cards" blocks. */
   items?: CardItem[] | Stat[];
-  variant?: "pain" | "segment" | "question";
+  variant?: "pain" | "segment" | "question" | "3d" | "2d";
   /** For "journey" blocks. */
   rows?: JourneyRow[];
 };

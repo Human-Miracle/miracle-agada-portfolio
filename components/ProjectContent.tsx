@@ -1,6 +1,7 @@
 "use client";
 
 import * as motion from "motion/react-client";
+import Image from "next/image";
 import ProjectMedia from "./ProjectMedia";
 import ProjectSections from "./ProjectSections";
 import type { Project } from "@/lib/projects";
@@ -32,7 +33,19 @@ export default function ProjectContent({ project }: { project: Project }) {
           transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
           className="w-full aspect-[16/9] border-1 border-foreground/10"
         >
-          <ProjectMedia project={project} />
+          {project.cover ? (
+            <Image
+              src={project.cover}
+              alt={`${project.title} cover`}
+              width={2400}
+              height={1350}
+              sizes="(min-width: 1024px) 896px, 100vw"
+              className="w-full h-full object-cover"
+              priority
+            />
+          ) : (
+            <ProjectMedia project={project} />
+          )}
         </motion.div>
 
         <motion.div

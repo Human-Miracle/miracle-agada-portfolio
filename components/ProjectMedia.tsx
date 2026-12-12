@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useInView } from "react-intersection-observer";
-import type { Project } from "@/lib/projects";
+import { mediaSlug, type Project } from "@/lib/projects";
 
 const PLACEHOLDER_COLORS: Record<string, string> = {
   pokergpt: "#DDD0FC50",
@@ -61,24 +61,25 @@ export default function ProjectMedia({
     if (inView) setArmed(true);
   }, [inView]);
 
-  const color = PLACEHOLDER_COLORS[project.slug];
+  const media = mediaSlug(project.slug);
+  const color = PLACEHOLDER_COLORS[media];
 
   const paths = useMemo(
     () => ({
-      video: `/projects/${project.slug}/${project.slug}.mp4`,
-      image: `/projects/${project.slug}/${project.slug}.png`,
+      video: `/projects/${media}/${media}.mp4`,
+      image: `/projects/${media}/${media}.png`,
     }),
-    [project.slug],
+    [media],
   );
 
   const resolved: MediaKind = useMemo(
     () =>
-      VIDEO_SLUGS.has(project.slug)
+      VIDEO_SLUGS.has(media)
         ? "video"
-        : IMAGE_SLUGS.has(project.slug)
+        : IMAGE_SLUGS.has(media)
           ? "image"
           : "fallback",
-    [project.slug],
+    [media],
   );
 
   useEffect(() => setKind(resolved), [resolved]);

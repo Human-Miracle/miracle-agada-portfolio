@@ -69,7 +69,14 @@ export function getSuggestions({
         `What did you learn from ${name}?`,
         `What was the outcome of ${name}?`,
       ];
-      if (projectSlug === "openai") {
+      if (projectSlug === "vantar") {
+        list.push(
+          "What is Vantar?",
+          "How does funding in your own currency work?",
+          "How did you design account opening for different countries?",
+          "Tell me about the 3D illustrations",
+        );
+      } else if (projectSlug === "openai") {
         list.push(
           "What is Tomo?",
           "How did you approach designing an AI device?",

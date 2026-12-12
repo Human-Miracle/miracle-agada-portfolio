@@ -10,10 +10,10 @@ import Connect from "@/components/Connect";
 import { useChatContext } from "@/components/ChatProvider";
 import { bySlugs, getAspectRatio, type Project } from "@/lib/projects";
 
-const LEFT_COLUMN = ["openai", "govapay", "pokergpt"];
+const LEFT_COLUMN = ["vantar", "govapay", "pokergpt"];
 const RIGHT_COLUMN = ["kaykav", "bloc", "clafiya"];
 const SINGLE_COLUMN = [
-  "openai",
+  "vantar",
   "kaykav",
   "govapay",
   "bloc",

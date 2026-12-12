@@ -4095,5 +4095,1455 @@
         }
       ]
     }
+  ],
+  "vantar": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Vantar lets people invest in US stocks and ETFs wherever they live: funded in their own currency, held with US-regulated partners."
+        },
+        {
+          "type": "h4",
+          "content": "Background"
+        },
+        {
+          "type": "p",
+          "content": "For millions of people across emerging markets and the diaspora, global investing has been slow, expensive or out of reach. Vantar was started to change that. Built by Gen Financial in the United States, it gives individuals and institutions one place to invest in US markets, fund in their own currency and get advice they can trust, on regulated partners and clear pricing."
+        },
+        {
+          "type": "p",
+          "content": "Where you live shouldn’t limit how you invest."
+        },
+        {
+          "type": "h4",
+          "content": "My role"
+        },
+        {
+          "type": "p",
+          "content": "As Lead Design Engineer at Gen Financial, I lead design on Vantar and contribute to the codebase. The Figma file behind this case study holds the whole product: the iOS and Android app, the web app, every edge case and state, and the 3D and 2D illustration set."
+        },
+        {
+          "type": "link",
+          "content": "https://vantar.co/",
+          "caption": "Visit vantar.co"
+        },
+        {
+          "type": "h4",
+          "content": "At a glance"
+        },
+        {
+          "type": "stats",
+          "content": "",
+          "items": [
+            {
+              "value": "820",
+              "label": "screens designed: 513 for mobile, 307 for the web"
+            },
+            {
+              "value": "19",
+              "label": "flows, from first run to account states"
+            },
+            {
+              "value": "12,000+",
+              "label": "US stocks and ETFs, from $1"
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "title": "The Product",
+      "content": [
+        {
+          "type": "h2",
+          "content": "One platform for investing, saving and institutional trading."
+        },
+        {
+          "type": "p",
+          "content": "Trade stocks and ETFs, automate your investing, or let Vantar Wealth manage it for you. Each product has its own 3D mark, so people can tell them apart at a glance across the app, the web and the website."
+        },
+        {
+          "type": "products",
+          "content": "",
+          "products": [
+            {
+              "name": "Trade",
+              "img": "/projects/vantar/r-trade.webp",
+              "body": "Buy and sell 12,000+ US stocks and ETFs with real-time pricing and fractional shares from $1.",
+              "chips": [
+                "12,000+ stocks & ETFs",
+                "From $1",
+                "Real-time pricing"
+              ]
+            },
+            {
+              "name": "Auto-Invest",
+              "img": "/projects/vantar/r-auto-invest.webp",
+              "body": "Builds a diversified portfolio around your goals, then monitors and rebalances it for you.",
+              "chips": [
+                "4 risk levels",
+                "Auto-rebalancing",
+                "Hands-off"
+              ]
+            },
+            {
+              "name": "Cash",
+              "img": "/projects/vantar/r-cash-coins.webp",
+              "body": "Earn up to 3.50% APY on uninvested cash. No lockups. No minimums.",
+              "chips": [
+                "3.50% APY",
+                "Daily interest"
+              ]
+            },
+            {
+              "name": "Wealth",
+              "soon": true,
+              "img": "/projects/vantar/r-wealth-logo-gold.webp",
+              "body": "A plan for every goal, a portfolio managed around it and an adviser when you need one.",
+              "chips": [
+                "Personalised plan",
+                "Adviser access"
+              ]
+            },
+            {
+              "name": "Prime",
+              "img": "/projects/vantar/r-institution.webp",
+              "body": "Multi-market execution, consolidated reporting and API access for institutions.",
+              "chips": [
+                "Multi-market",
+                "API access"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h4",
+          "content": "What we stand for"
+        },
+        {
+          "type": "cards",
+          "content": "",
+          "variant": "segment",
+          "items": [
+            {
+              "title": "Access",
+              "body": "Global markets for everyone, wherever they live and whatever they start with."
+            },
+            {
+              "title": "Protection",
+              "body": "Regulated partners, insured cash and security in every layer."
+            },
+            {
+              "title": "Clarity",
+              "body": "Plain language, published pricing and no surprises."
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "first-run",
+      "title": "First Run",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Trust before the first tap."
+        },
+        {
+          "type": "p",
+          "content": "People are being asked to send money to a company they have just met. So the first run leads with what Vantar is and who protects their money: an SEC-registered adviser, and a brokerage held with Alpaca Securities, member FINRA/SIPC. Then one screen to create an account or sign in, with Apple, Google or email."
+        },
+        {
+          "type": "phone-flow",
+          "content": "",
+          "label": "First run",
+          "interval": 2600,
+          "phone": [
+            {
+              "src": "/projects/vantar/m-fr0-splash.webp",
+              "title": "Splash"
+            },
+            {
+              "src": "/projects/vantar/m-fr1-welcome.webp",
+              "title": "Welcome to Vantar",
+              "note": "Invest and trade, in one place."
+            },
+            {
+              "src": "/projects/vantar/m-fr2-invest.webp",
+              "title": "Invest like you mean it",
+              "note": "Pick stocks yourself or let Vantar invest for you, all in one account."
+            },
+            {
+              "src": "/projects/vantar/m-fr3-one-account.webp",
+              "title": "Everything in one account",
+              "note": "US stocks and ETFs, with the research to help you choose."
+            },
+            {
+              "src": "/projects/vantar/m-fr4-regulated.webp",
+              "title": "Regulated and protected",
+              "note": "Who holds your money, said plainly, before anyone signs up."
+            },
+            {
+              "src": "/projects/vantar/m-fr6-create.webp",
+              "title": "Create account or sign in",
+              "note": "Apple, Google or email, and a link for people who already have an account."
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "account-opening",
+      "title": "Sign Up and Account Opening",
+      "content": [
+        {
+          "type": "h2",
+          "content": "A US brokerage account in about eight minutes, from Lagos, London or Los Angeles."
+        },
+        {
+          "type": "p",
+          "content": "Opening a brokerage account means identity checks, tax forms and regulatory disclosures. I broke it into short, single-question screens grouped into five chapters (about you, trusted contact, investing profile, disclosures and agreements, verification), with Save and exit on every step so nobody loses progress."
+        },
+        {
+          "type": "phone-flow",
+          "content": "",
+          "label": "Sign up and open an account",
+          "interval": 2500,
+          "phone": [
+            {
+              "src": "/projects/vantar/m-su1-email.webp",
+              "title": "Your email",
+              "note": "We send a code to confirm it’s you."
+            },
+            {
+              "src": "/projects/vantar/m-su4-code.webp",
+              "title": "Check your email",
+              "note": "A six-digit code, with paste from Mail."
+            },
+            {
+              "src": "/projects/vantar/m-su10-password.webp",
+              "title": "Create a password",
+              "note": "Rules tick off as you type, and common passwords are refused."
+            },
+            {
+              "src": "/projects/vantar/m-su11-created.webp",
+              "title": "You’re in",
+              "note": "The account is ready. Three short steps remain before you can invest."
+            },
+            {
+              "src": "/projects/vantar/m-ob0-start.webp",
+              "title": "Open your account",
+              "note": "Five chapters, about eight minutes, saved as you go."
+            },
+            {
+              "src": "/projects/vantar/m-ob1-name.webp",
+              "title": "Your legal name",
+              "note": "Exactly as it appears on your ID."
+            },
+            {
+              "src": "/projects/vantar/m-ob3-residence.webp",
+              "title": "Where you live",
+              "note": "Residence, citizenship and country of birth decide which branch you follow."
+            },
+            {
+              "src": "/projects/vantar/m-obn4-bvn.webp",
+              "title": "Your BVN and NIN",
+              "note": "For Nigeria: identity checked with NIBSS and NIMC, with a note on why we ask."
+            },
+            {
+              "src": "/projects/vantar/m-ob13-goal.webp",
+              "title": "Your main goal",
+              "note": "Grow money, earn income, protect what you have or speculate."
+            },
+            {
+              "src": "/projects/vantar/m-ob14-risk.webp",
+              "title": "Time and risk",
+              "note": "How long, how comfortable with risk, and when you need the money."
+            },
+            {
+              "src": "/projects/vantar/m-ob20-sign.webp",
+              "title": "Review and sign",
+              "note": "Every agreement listed and linked, then sign by typing your name."
+            },
+            {
+              "src": "/projects/vantar/m-ob26-review.webp",
+              "title": "In review",
+              "note": "What happened, what is next and roughly how long it takes."
+            },
+            {
+              "src": "/projects/vantar/m-ob27-approved.webp",
+              "title": "Approved",
+              "note": "Straight to adding money, from the approval notification."
+            },
+            {
+              "src": "/projects/vantar/m-ru1-faceid.webp",
+              "title": "Welcome back",
+              "note": "Face ID next time, with a password fallback."
+            }
+          ]
+        },
+        {
+          "type": "h4",
+          "content": "One flow, branching by country"
+        },
+        {
+          "type": "p",
+          "content": "The questions change with where you live and your tax status, so the same flow serves every market without asking anyone a question that doesn’t apply to them."
+        },
+        {
+          "type": "journey",
+          "content": "",
+          "rows": [
+            {
+              "label": "United States citizen",
+              "steps": [
+                "Residence & citizenship",
+                "Home address",
+                "Tax certification (W-9)",
+                "SSN",
+                "Review & submit"
+              ]
+            },
+            {
+              "label": "US visa holder",
+              "steps": [
+                "US residency status",
+                "Visa details",
+                "Tax residency",
+                "W-8BEN",
+                "Review & submit"
+              ]
+            },
+            {
+              "label": "Nigeria",
+              "steps": [
+                "Residence & citizenship",
+                "Phone number",
+                "Home address",
+                "BVN and NIN",
+                "W-8BEN"
+              ]
+            },
+            {
+              "label": "United Kingdom",
+              "steps": [
+                "Residence & citizenship",
+                "Home address",
+                "National Insurance number",
+                "W-8BEN",
+                "Review & submit"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "trading",
+      "title": "Trading",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Built for how you trade."
+        },
+        {
+          "type": "p",
+          "content": "Your first trade takes three steps: search, enter your order, then place it. This is the sequence from the Vantar website, frame by frame: from the home screen to an order filled for $100 of NVIDIA."
+        },
+        {
+          "type": "phone-flow",
+          "content": "",
+          "label": "Your first trade",
+          "sequence": true,
+          "phone": [
+            {
+              "src": "/projects/vantar/seq/trade-00a.webp",
+              "title": "Open the app",
+              "ms": 900,
+              "note": "Vantar opens straight onto your money."
+            },
+            {
+              "src": "/projects/vantar/seq/trade-00b-ready.webp",
+              "title": "Open the app",
+              "ms": 900
+            },
+            {
+              "src": "/projects/vantar/seq/trade-01.webp",
+              "title": "Home",
+              "ms": 1300,
+              "note": "Your total, today’s move and buying power up top, with a nudge to try Auto-Invest."
+            },
+            {
+              "src": "/projects/vantar/seq/trade-02.webp",
+              "title": "Home",
+              "ms": 1300
+            },
+            {
+              "src": "/projects/vantar/seq/trade-03.webp",
+              "title": "Tap + to trade",
+              "ms": 1000,
+              "note": "One button for every money action: deposit, trade or start Auto-Invest."
+            },
+            {
+              "src": "/projects/vantar/seq/trade-04.webp",
+              "title": "Tap + to trade",
+              "ms": 1000
+            },
+            {
+              "src": "/projects/vantar/seq/trade-05.webp",
+              "title": "Choose a stock",
+              "ms": 1100,
+              "note": "Popular stocks and ETFs are a tap away, or search by name or ticker."
+            },
+            {
+              "src": "/projects/vantar/seq/trade-06.webp",
+              "title": "Choose a stock",
+              "ms": 1100
+            },
+            {
+              "src": "/projects/vantar/seq/trade-07.webp",
+              "title": "Search",
+              "ms": 700,
+              "note": "Results narrow as you type, and stocks you own are marked."
+            },
+            {
+              "src": "/projects/vantar/seq/trade-08.webp",
+              "title": "Search",
+              "ms": 700
+            },
+            {
+              "src": "/projects/vantar/seq/trade-09.webp",
+              "title": "Search",
+              "ms": 700
+            },
+            {
+              "src": "/projects/vantar/seq/trade-10.webp",
+              "title": "Stock page",
+              "ms": 1200,
+              "note": "Price, chart and your position, then Buy."
+            },
+            {
+              "src": "/projects/vantar/seq/trade-11.webp",
+              "title": "Stock page",
+              "ms": 1200
+            },
+            {
+              "src": "/projects/vantar/seq/trade-12.webp",
+              "title": "Enter an amount",
+              "ms": 650,
+              "note": "Buy in dollars from $1. Fractional shares mean the price of a share never blocks you."
+            },
+            {
+              "src": "/projects/vantar/seq/trade-13.webp",
+              "title": "Enter an amount",
+              "ms": 650
+            },
+            {
+              "src": "/projects/vantar/seq/trade-14.webp",
+              "title": "Enter an amount",
+              "ms": 650
+            },
+            {
+              "src": "/projects/vantar/seq/trade-15.webp",
+              "title": "Enter an amount",
+              "ms": 650
+            },
+            {
+              "src": "/projects/vantar/seq/trade-16.webp",
+              "title": "Enter an amount",
+              "ms": 650
+            },
+            {
+              "src": "/projects/vantar/seq/trade-17.webp",
+              "title": "Swipe to buy",
+              "ms": 1100,
+              "note": "A review of every number before you commit, then a deliberate swipe instead of a tap."
+            },
+            {
+              "src": "/projects/vantar/seq/trade-18.webp",
+              "title": "Swipe to buy",
+              "ms": 1100
+            },
+            {
+              "src": "/projects/vantar/seq/trade-19.webp",
+              "title": "Order filled",
+              "ms": 1600,
+              "note": "Confirmation with the fill price, shares bought and what is left to invest."
+            },
+            {
+              "src": "/projects/vantar/seq/trade-20.webp",
+              "title": "Order filled",
+              "ms": 1600
+            }
+          ]
+        },
+        {
+          "type": "process",
+          "content": "",
+          "process": [
+            {
+              "title": "Search",
+              "body": "Find any of 12,000+ US stocks and ETFs by name or ticker."
+            },
+            {
+              "title": "Enter order",
+              "body": "Buy in dollars from $1 or in whole shares, then pick your order type."
+            },
+            {
+              "title": "Place order",
+              "body": "Review the details, then swipe to buy."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "content": "Trade with precision"
+        },
+        {
+          "type": "p",
+          "content": "Choose how and when your order runs. Each order type has its own ticket and its own plain-language explanation."
+        },
+        {
+          "type": "cards",
+          "content": "",
+          "variant": "segment",
+          "items": [
+            {
+              "title": "Market order",
+              "body": "Buy or sell right away at the best available price."
+            },
+            {
+              "title": "Limit order",
+              "body": "Set the most you’ll pay or the least you’ll accept."
+            },
+            {
+              "title": "Stop order",
+              "body": "Trigger an order when a stock reaches a price you choose."
+            }
+          ]
+        },
+        {
+          "type": "phone-flow",
+          "content": "",
+          "label": "Order ticket",
+          "interval": 2600,
+          "phone": [
+            {
+              "src": "/projects/vantar/m-t2-search.webp",
+              "title": "Search",
+              "note": "Typing narrows results; owned stocks are tagged."
+            },
+            {
+              "src": "/projects/vantar/m-t3-stock.webp",
+              "title": "Stock page",
+              "note": "Price, chart, your position and the news, on one long page.",
+              "tall": true
+            },
+            {
+              "src": "/projects/vantar/m-t4-ticket.webp",
+              "title": "Market order",
+              "note": "Dollars or shares, order type and how long it is valid."
+            },
+            {
+              "src": "/projects/vantar/m-to4-limit.webp",
+              "title": "Limit order",
+              "note": "Set your price; the button says exactly what will happen."
+            },
+            {
+              "src": "/projects/vantar/m-t5-review.webp",
+              "title": "Review order",
+              "note": "Estimated price, shares, commission and what remains."
+            },
+            {
+              "src": "/projects/vantar/m-t6-filled.webp",
+              "title": "Order filled",
+              "note": "Fill price and time, with a link to the order."
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "content": "Edge cases designed for trading",
+          "items": [
+            "Market closed: the order queues for the open",
+            "Paying from an NGN wallet, with the rate shown",
+            "Not enough buying power",
+            "Whole shares only for some stocks",
+            "Selling more than you own",
+            "Shares already held by an open order",
+            "Account not yet verified",
+            "Search with no results"
+          ]
+        },
+        {
+          "type": "h4",
+          "content": "Simple, transparent pricing"
+        },
+        {
+          "type": "stats",
+          "content": "",
+          "items": [
+            {
+              "value": "$0",
+              "label": "commission for US customers"
+            },
+            {
+              "value": "0.8%",
+              "label": "per trade for international customers, $1 minimum"
+            },
+            {
+              "value": "$1",
+              "label": "minimum to buy a fractional share"
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "funding",
+      "title": "Funding in Your Currency",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Add in your currency. Invest in dollars."
+        },
+        {
+          "type": "p",
+          "content": "Most of our customers earn in naira, pounds or stablecoins, not dollars. So you fund with local currency or USDC, and see the rate before you confirm. The rate is locked for 30 seconds, so the number you agree to is the number you get."
+        },
+        {
+          "type": "converter",
+          "content": ""
+        },
+        {
+          "type": "screen-flow",
+          "content": "",
+          "label": "Money on the web",
+          "url": "app.vantar.co/money",
+          "ratio": "1440 / 1037",
+          "steps": [
+            {
+              "src": "/projects/vantar/w-m1-money.webp",
+              "title": "Money",
+              "note": "Total cash, buying power and wallets in each currency, with deposits, transfers and withdrawals one click away."
+            },
+            {
+              "src": "/projects/vantar/w-mt6-ngn-transfer.webp",
+              "title": "Transfer from your NGN wallet",
+              "note": "Move naira into buying power, with the rate and fee shown before you confirm."
+            },
+            {
+              "src": "/projects/vantar/w-mc2-usdc.webp",
+              "title": "Deposit USDC",
+              "note": "Choose a network, copy the address or scan the code, with a warning about sending on the wrong network."
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "auto-invest",
+      "title": "Auto-Invest",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Investing without the guesswork."
+        },
+        {
+          "type": "p",
+          "content": "Pick your risk level. Auto-Invest builds, watches and rebalances your portfolio for you. The site sequence below runs from the recommendation to a recurring investment."
+        },
+        {
+          "type": "phone-flow",
+          "content": "",
+          "label": "Set up Auto-Invest",
+          "sequence": true,
+          "phone": [
+            {
+              "src": "/projects/vantar/seq/auto-00a.webp",
+              "title": "Open the app",
+              "ms": 900
+            },
+            {
+              "src": "/projects/vantar/seq/auto-00b-ready.webp",
+              "title": "Open the app",
+              "ms": 900
+            },
+            {
+              "src": "/projects/vantar/seq/auto-01.webp",
+              "title": "Building your portfolio",
+              "ms": 1600,
+              "note": "Your answers are matched to one of four portfolios."
+            },
+            {
+              "src": "/projects/vantar/seq/auto-02.webp",
+              "title": "Your recommendation",
+              "ms": 1500,
+              "note": "A Balanced portfolio, 50 / 40 / 10, with why it fits you and a hypothetical return range."
+            },
+            {
+              "src": "/projects/vantar/seq/auto-03.webp",
+              "title": "Your recommendation",
+              "ms": 1500
+            },
+            {
+              "src": "/projects/vantar/seq/auto-04.webp",
+              "title": "How much to start with",
+              "ms": 800,
+              "note": "Start from $100, paid from your USD wallet."
+            },
+            {
+              "src": "/projects/vantar/seq/auto-05.webp",
+              "title": "How much to start with",
+              "ms": 800
+            },
+            {
+              "src": "/projects/vantar/seq/auto-06.webp",
+              "title": "How much to start with",
+              "ms": 800
+            },
+            {
+              "src": "/projects/vantar/seq/auto-07.webp",
+              "title": "How much to start with",
+              "ms": 800
+            },
+            {
+              "src": "/projects/vantar/seq/auto-08.webp",
+              "title": "Invest automatically",
+              "ms": 800,
+              "note": "Turn on a recurring investment: weekly, every two weeks, monthly or quarterly."
+            },
+            {
+              "src": "/projects/vantar/seq/auto-09.webp",
+              "title": "Invest automatically",
+              "ms": 800
+            },
+            {
+              "src": "/projects/vantar/seq/auto-10.webp",
+              "title": "Invest automatically",
+              "ms": 800
+            },
+            {
+              "src": "/projects/vantar/seq/auto-11.webp",
+              "title": "Invest automatically",
+              "ms": 800
+            },
+            {
+              "src": "/projects/vantar/seq/auto-12.webp",
+              "title": "Review and invest",
+              "ms": 1200,
+              "note": "Every term on one screen, including the fees, then swipe to invest."
+            },
+            {
+              "src": "/projects/vantar/seq/auto-13.webp",
+              "title": "Review and invest",
+              "ms": 1200
+            },
+            {
+              "src": "/projects/vantar/seq/auto-14.webp",
+              "title": "You’re all set",
+              "ms": 1700,
+              "note": "Auto-Invest rebalances when needed and tells you each time."
+            },
+            {
+              "src": "/projects/vantar/seq/auto-15.webp",
+              "title": "You’re all set",
+              "ms": 1700
+            }
+          ]
+        },
+        {
+          "type": "process",
+          "content": "",
+          "process": [
+            {
+              "title": "Answer",
+              "body": "A few questions, scored to match you with the right portfolio."
+            },
+            {
+              "title": "Schedule",
+              "body": "Choose an amount and how often: weekly, every two weeks or monthly."
+            },
+            {
+              "title": "Let it run",
+              "body": "Auto-Invest buys on schedule and rebalances to keep you on target."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "content": "A portfolio that fits you"
+        },
+        {
+          "type": "p",
+          "content": "Matched to your answers and built from low-cost ETFs."
+        },
+        {
+          "type": "allocation",
+          "content": "",
+          "caption": "Illustrative mixes from vantar.co. Your allocation depends on your answers.",
+          "mixes": [
+            {
+              "name": "More bonds",
+              "parts": [
+                25,
+                8,
+                57,
+                10
+              ]
+            },
+            {
+              "name": "In between",
+              "parts": [
+                45,
+                15,
+                35,
+                5
+              ]
+            },
+            {
+              "name": "More stocks",
+              "parts": [
+                60,
+                20,
+                17,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "type": "phone-flow",
+          "content": "",
+          "label": "The questionnaire",
+          "interval": 2600,
+          "phone": [
+            {
+              "src": "/projects/vantar/m-ai0-intro.webp",
+              "title": "Auto-Invest",
+              "note": "Matched to your goals in 8 questions, rebalanced for you, from $100."
+            },
+            {
+              "src": "/projects/vantar/m-ai1-goal.webp",
+              "title": "Your main goal",
+              "note": "Large, tappable answers with an escape hatch: something else."
+            },
+            {
+              "src": "/projects/vantar/m-ai4-drop.webp",
+              "title": "If your portfolio dropped 20%",
+              "note": "The question that tells us the most about real risk tolerance."
+            },
+            {
+              "src": "/projects/vantar/m-ai13-compare.webp",
+              "title": "Compare portfolios",
+              "note": "Conservative to aggressive, side by side, with the recommended one marked."
+            },
+            {
+              "src": "/projects/vantar/m-ai14-pricing.webp",
+              "title": "Pricing",
+              "note": "$7.99 a month plus 0.40% a year, worked through on a $5,000 example."
+            },
+            {
+              "src": "/projects/vantar/m-ai24-dashboard.webp",
+              "title": "Your Auto-Invest portfolio",
+              "note": "Value, growth, the mix against its targets and the next recurring investment.",
+              "tall": true
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "content": "Invest by your values",
+          "variant": "segment",
+          "items": [
+            {
+              "title": "Sharia",
+              "body": "Screened to leave out companies and holdings that don’t follow Sharia principles."
+            },
+            {
+              "title": "Ethical",
+              "body": "Screened to leave out industries many people prefer not to fund."
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "cash",
+      "title": "Cash",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Cash that keeps earning."
+        },
+        {
+          "type": "p",
+          "content": "Uninvested cash is swept to program banks through the FDIC sweep program, where it earns interest daily. No lockups, no minimums."
+        },
+        {
+          "type": "stats",
+          "content": "",
+          "items": [
+            {
+              "value": "3.50%",
+              "label": "APY on uninvested cash (variable, as of October 6, 2026)"
+            },
+            {
+              "value": "$1M",
+              "label": "FDIC coverage across program banks, $250,000 at each"
+            },
+            {
+              "value": "0",
+              "label": "lockups: move cash whenever you need it"
+            }
+          ]
+        },
+        {
+          "type": "process",
+          "content": "",
+          "process": [
+            {
+              "title": "Add cash",
+              "body": "Move money in from your linked bank account."
+            },
+            {
+              "title": "We sweep it",
+              "body": "Uninvested cash goes to program banks through the FDIC sweep program."
+            },
+            {
+              "title": "Earn daily",
+              "body": "Interest accrues every day and is paid monthly."
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "everyday",
+      "title": "Home, Discover and Money",
+      "content": [
+        {
+          "type": "h2",
+          "content": "The everyday app."
+        },
+        {
+          "type": "p",
+          "content": "Home shows the whole account at a glance, with a live chart you can scrub. Discover brings the market to you: your watchlist, a daily market pulse, top movers and themes. Money keeps every wallet and bank account in one place, in naira and dollars."
+        },
+        {
+          "type": "phone-flow",
+          "content": "",
+          "label": "Everyday screens",
+          "interval": 3000,
+          "phone": [
+            {
+              "src": "/projects/vantar/m-h1-home.webp",
+              "title": "Home",
+              "note": "Total value, today’s move, buying power, holdings and your watchlist.",
+              "tall": true
+            },
+            {
+              "src": "/projects/vantar/m-d1-discover.webp",
+              "title": "Discover",
+              "note": "Watchlist, market pulse, top movers, themes and popular stocks.",
+              "tall": true
+            },
+            {
+              "src": "/projects/vantar/m-m3-money-ng.webp",
+              "title": "Money (Nigeria)",
+              "note": "Naira and dollar wallets side by side, with linked Nigerian banks.",
+              "tall": true
+            },
+            {
+              "src": "/projects/vantar/m-n4-push.webp",
+              "title": "Notifications",
+              "note": "Order fills, price moves and deposits, written to be read on a lock screen."
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "web-app",
+      "title": "The Web App",
+      "content": [
+        {
+          "type": "h2",
+          "content": "The same account, on a bigger screen."
+        },
+        {
+          "type": "p",
+          "content": "The web app is a full trading platform: a side navigation, a screener with saved screens, themes, watchlists, price alerts and an in-app assistant. Every screen was designed in light and dark."
+        },
+        {
+          "type": "screen-flow",
+          "content": "",
+          "label": "Explore",
+          "url": "app.vantar.co",
+          "ratio": "16 / 10",
+          "pan": true,
+          "steps": [
+            {
+              "src": "/projects/vantar/w-h1-home.webp",
+              "title": "Home",
+              "note": "Account value with a scrubbable chart, holdings, watchlist and tips for you."
+            },
+            {
+              "src": "/projects/vantar/w-d1-discover.webp",
+              "title": "Discover",
+              "note": "Market pulse, most traded, top movers and themes in one view."
+            },
+            {
+              "src": "/projects/vantar/w-th2-theme.webp",
+              "title": "Theme: AI & tech",
+              "note": "A theme’s performance, its top stocks and the stocks you already own in it."
+            },
+            {
+              "src": "/projects/vantar/w-sc1-screener.webp",
+              "title": "Screener",
+              "note": "Filters down the left, results you can sort, and screens you can save."
+            },
+            {
+              "src": "/projects/vantar/w-w1-watchlist.webp",
+              "title": "Watchlist",
+              "note": "Sparklines, today’s move and a market summary alongside."
+            },
+            {
+              "src": "/projects/vantar/w-sd1-stock.webp",
+              "title": "Stock page",
+              "note": "Price, chart, your position, alerts and the order ticket on the same page."
+            },
+            {
+              "src": "/projects/vantar/w-pa2-alert.webp",
+              "title": "Price alert",
+              "note": "Alert on a price above or below, or a percentage move."
+            }
+          ]
+        },
+        {
+          "type": "screen-flow",
+          "content": "",
+          "label": "Trade and manage",
+          "url": "app.vantar.co",
+          "ratio": "16 / 10",
+          "pan": true,
+          "steps": [
+            {
+              "src": "/projects/vantar/w-t4-ticket.webp",
+              "title": "Order ticket",
+              "note": "The ticket sits beside the chart, so you never lose the context."
+            },
+            {
+              "src": "/projects/vantar/w-t5-review.webp",
+              "title": "Review order",
+              "note": "Every number before you commit."
+            },
+            {
+              "src": "/projects/vantar/w-t6-filled.webp",
+              "title": "Order filled",
+              "note": "Confirmation in place, with the next action ready."
+            },
+            {
+              "src": "/projects/vantar/w-ai10-balanced.webp",
+              "title": "Auto-Invest recommendation",
+              "note": "Your Balanced portfolio and why it fits you."
+            },
+            {
+              "src": "/projects/vantar/w-ai24-dashboard.webp",
+              "title": "Auto-Invest dashboard",
+              "note": "Performance, your mix against targets and activity."
+            },
+            {
+              "src": "/projects/vantar/w-a1-account.webp",
+              "title": "Account",
+              "note": "Accounts, security, documents and settings in one overview."
+            },
+            {
+              "src": "/projects/vantar/w-hp5-assistant.webp",
+              "title": "Help assistant",
+              "note": "Answers from Vantar’s help centre, and a person when you need one."
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "content": "",
+          "before": "/projects/vantar/w-h1-home.webp",
+          "after": "/projects/vantar/w-h1-home-dark.webp",
+          "ratio": "1440 / 1100",
+          "caption": "Home in light and dark. Drag to compare."
+        },
+        {
+          "type": "screen-flow",
+          "content": "",
+          "label": "Sign in and open an account",
+          "url": "app.vantar.co/open",
+          "ratio": "1440 / 1024",
+          "steps": [
+            {
+              "src": "/projects/vantar/w-su1-signin.webp",
+              "title": "Sign in or create account",
+              "note": "One email field first; we work out whether you are new or returning."
+            },
+            {
+              "src": "/projects/vantar/w-ob0-open.webp",
+              "title": "Open your account",
+              "note": "The same five chapters as the app, with progress on the left."
+            },
+            {
+              "src": "/projects/vantar/w-obn5-bvn.webp",
+              "title": "Your BVN and NIN",
+              "note": "The Nigerian branch on the web, with the same reassurance copy."
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "states",
+      "title": "States and Edge Cases",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Designing for the moments that go wrong."
+        },
+        {
+          "type": "p",
+          "content": "A money app is judged on its worst moments. Alongside the happy paths, I designed loading states, offline and server errors, maintenance, session timeouts, market hours (pre-market, after hours and closed), restricted and frozen accounts, and empty states for new accounts. The web app was also laid out at 1280 and 1024 pixels wide."
+        },
+        {
+          "type": "screen-flow",
+          "content": "",
+          "label": "States",
+          "url": "app.vantar.co",
+          "ratio": "16 / 10",
+          "pan": true,
+          "steps": [
+            {
+              "src": "/projects/vantar/w-as6-loading.webp",
+              "title": "Loading",
+              "note": "Skeletons that match the real layout, so nothing jumps when data arrives."
+            },
+            {
+              "src": "/projects/vantar/w-as10-closed.webp",
+              "title": "Market closed",
+              "note": "A clear banner and what will happen to orders placed now."
+            },
+            {
+              "src": "/projects/vantar/w-r1024-home.webp",
+              "title": "Home at 1024px",
+              "note": "The layout reflows into one column on smaller screens."
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "illustrations",
+      "title": "3D and 2D Illustrations",
+      "content": [
+        {
+          "type": "h2",
+          "content": "A 3D set for moments, a 2D set for themes."
+        },
+        {
+          "type": "p",
+          "content": "Glossy blue-and-chrome 3D illustrations mark the big moments: creating an account, Face ID, deposits in each currency, success, caution and loading. A flatter 2D set labels investing themes and portfolios, where many sit together on one screen."
+        },
+        {
+          "type": "illustrations",
+          "content": "",
+          "variant": "3d",
+          "illos": [
+            {
+              "src": "/projects/vantar/ill/3d-hero.webp",
+              "label": "Auto-Invest"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-create-account.webp",
+              "label": "Create account"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-face-id.webp",
+              "label": "Face ID"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-account-locked.webp",
+              "label": "Account locked"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-ngn-deposit.webp",
+              "label": "NGN deposit"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-usd-deposit.webp",
+              "label": "USD deposit"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-usdc-deposit.webp",
+              "label": "USDC deposit"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-link-bank.webp",
+              "label": "Link a bank"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-bank-linked.webp",
+              "label": "Bank linked"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-money-received.webp",
+              "label": "Money received"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-success.webp",
+              "label": "Success"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-caution.webp",
+              "label": "Caution"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-loader.webp",
+              "label": "Loading"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-checklist.webp",
+              "label": "Checklist"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-notification.webp",
+              "label": "Notification"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-watchlist.webp",
+              "label": "Watchlist"
+            },
+            {
+              "src": "/projects/vantar/ill/3d-cycle.webp",
+              "label": "Rebalance"
+            }
+          ],
+          "caption": "The 3D set, as used across the app."
+        },
+        {
+          "type": "illustrations",
+          "content": "",
+          "variant": "2d",
+          "illos": [
+            {
+              "src": "/projects/vantar/ill/2d-ai-tech.webp",
+              "label": "AI & tech"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-dividend-payers.webp",
+              "label": "Dividend payers"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-index-etfs.webp",
+              "label": "Index ETFs"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-energy.webp",
+              "label": "Energy"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-healthcare.webp",
+              "label": "Healthcare"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-banks-finance.webp",
+              "label": "Banks & finance"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-real-estate.webp",
+              "label": "Real estate"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-retail.webp",
+              "label": "Retail"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-industrials.webp",
+              "label": "Industrials"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-business-services.webp",
+              "label": "Business services"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-most-popular.webp",
+              "label": "Most popular"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-daily-movers.webp",
+              "label": "Daily movers"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-newly-listed.webp",
+              "label": "Newly listed"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-balance.webp",
+              "label": "Balanced"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-growth.webp",
+              "label": "Growth"
+            },
+            {
+              "src": "/projects/vantar/ill/2d-coin-stack.webp",
+              "label": "Income"
+            }
+          ],
+          "caption": "The 2D set for themes, lists and portfolios."
+        },
+        {
+          "type": "image",
+          "content": "/projects/vantar/ill/promo-investing.webp",
+          "wide": true,
+          "width": 2000,
+          "height": 958,
+          "caption": "Promo cards put the 3D set to work: one card for each thing you can do next."
+        },
+        {
+          "type": "image",
+          "content": "/projects/vantar/ill/promo-money.webp",
+          "wide": true,
+          "width": 2000,
+          "height": 661,
+          "caption": "Promo cards for money."
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "Your Money, Protected",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Regulated, insured and held with trusted partners."
+        },
+        {
+          "type": "cards",
+          "content": "",
+          "variant": "segment",
+          "items": [
+            {
+              "title": "SEC-registered adviser",
+              "body": "Vantar Inc. is an SEC-registered investment adviser."
+            },
+            {
+              "title": "SIPC protection",
+              "body": "Securities protected up to $500,000, including $250,000 for cash, through Alpaca Securities LLC."
+            },
+            {
+              "title": "Regulated brokerage",
+              "body": "Brokerage services by Alpaca Securities LLC, member FINRA/SIPC."
+            },
+            {
+              "title": "FDIC-eligible cash",
+              "body": "Cash swept to program banks is FDIC insured up to $1,000,000 in total, limited to $250,000 at each program bank."
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "website",
+      "title": "The Website",
+      "content": [
+        {
+          "type": "p",
+          "content": "vantar.co introduces each product with its 3D mark, the app sequences above, a live currency converter and the protections behind every account."
+        },
+        {
+          "type": "site-scroll",
+          "content": "/projects/vantar/site.webp",
+          "url": "vantar.co",
+          "width": 1200,
+          "height": 8634,
+          "caption": "The vantar.co home page, scrolling top to bottom. Hover to pause."
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "What’s Next",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Every investor. Every market."
+        },
+        {
+          "type": "p",
+          "content": "Vantar Wealth is coming soon: a plan for every goal, tax-aware investing and advisers when you need them, designed for people who earn in one country, invest in another and plan for family in a third. The United States launches first, with Nigeria, the United Kingdom and Canada planned."
+        },
+        {
+          "type": "p",
+          "content": "Vantar Prime brings the same platform to institutions: execution, clearing and custody for asset managers, pension trustees, family offices and cooperatives across emerging markets."
+        }
+      ]
+    }
   ]
 }
