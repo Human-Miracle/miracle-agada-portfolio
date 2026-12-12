@@ -1,0 +1,190 @@
+/*
+ * Home hero: a full-bleed dark panel with a flowing WebGL gradient, a giant
+ * wordmark that rises in, a role block (left), the case study under the
+ * cursor (centre) and an index of every case study (right).
+ *
+ * Globals (h1, p, a) are unlayered element rules, so text styles here are set
+ * on classes and links override colour with !important.
+ */
+.hh {
+  --hh-or: #e85002;
+  --hh-px: clamp(16px, 2.2vw, 36px);
+  --hh-mono: var(--font-hh-mono), "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --hh-sans: var(--font-hh-sans), "Delight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hh-serif: var(--font-hh-serif), "Instrument Serif", "Playfair Display", Georgia, serif;
+  position: relative;
+  height: calc(100svh - 64px);
+  min-height: 560px;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: var(--hh-sans);
+  -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 1199px) {
+  .hh { height: calc(100svh - 57px); }
+}
+.hh-gl,
+.hh-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hh-fallback {
+  background:
+    radial-gradient(60% 38% at 50% 44%, rgba(241, 96, 1, 0.55), transparent 70%),
+    radial-gradient(80% 50% at 45% 48%, rgba(193, 8, 1, 0.6), transparent 75%),
+    #000;
+  opacity: 0;
+  transition: opacity 1.6s;
+}
+.hh.no-gl .hh-fallback { opacity: 1; }
+
+.hh .hh-mn {
+  font-family: var(--hh-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.7;
+  color: #fff;
+  margin: 0;
+}
+.hh .hh-dim { color: rgba(255, 255, 255, 0.55); }
+
+.hh-role {
+  position: absolute;
+  left: var(--hh-px);
+  top: clamp(28px, 6vh, 64px);
+  z-index: 2;
+}
+
+.hh-index {
+  position: absolute;
+  right: var(--hh-px);
+  top: clamp(28px, 6vh, 64px);
+  width: min(440px, 34vw);
+  z-index: 2;
+}
+.hh-index ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.hh .hh-index a {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 8px;
+  padding: 1px 0;
+  font-family: var(--hh-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.55) !important;
+  transition: color 0.25s, padding 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hh-index b { font-weight: 500; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hh-index em {
+  font-style: normal;
+  text-align: right;
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 17ch;
+}
+.hh .hh-index li.on a,
+.hh .hh-index a:hover { color: #fff !important; padding-left: 10px; }
+.hh-index li.on .k { color: var(--hh-or); }
+
+.hh-cap {
+  position: absolute;
+  left: 50%;
+  top: clamp(40px, 8vh, 96px);
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  pointer-events: none;
+  width: min(560px, 36vw);
+  z-index: 2;
+}
+.hh .hh-cap b {
+  font-family: var(--hh-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(38px, 5vw, 84px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: #fff;
+}
+.hh-cap.tap { pointer-events: auto; cursor: pointer; }
+.hh-cap.tap::after {
+  content: "Tap to open \2197";
+  margin-top: 10px;
+  font-family: var(--hh-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  padding-bottom: 2px;
+}
+
+.hh .hh-hint {
+  position: absolute;
+  left: var(--hh-px);
+  right: var(--hh-px);
+  bottom: 12px;
+  display: flex;
+  justify-content: flex-end;
+  color: rgba(255, 255, 255, 0.6);
+  z-index: 3;
+  mix-blend-mode: difference;
+}
+
+.hh .hh-word {
+  position: absolute;
+  left: var(--hh-px);
+  right: var(--hh-px);
+  /* The em offset cancels the glyph box's bottom padding, so the letters
+     sit about 46px off the bottom edge, as in the original. */
+  bottom: calc(30px - 0.115em);
+  margin: 0;
+  font-family: var(--hh-sans);
+  line-height: 0.74;
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  color: #f9f9f9;
+  pointer-events: none;
+  font-size: 22vw;
+  white-space: nowrap;
+  z-index: 1;
+}
+.hh-wm { display: inline-flex; overflow: hidden; padding: 0.06em 0.04em 0.14em 0; }
+.hh-wm i {
+  font-style: normal;
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hh.ready .hh-wm i { transform: none; }
+
+.hh-rise {
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity 0.9s 0.5s, translate 0.9s 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hh.ready .hh-rise { opacity: 1; translate: 0 0; }
+/* .hh-cap is centred with transform, so it rises with `translate` only. */
+
+@media (max-width: 860px) {
+  .hh-index { display: none; }
+  .hh-cap { top: 21vh; width: calc(100% - 32px); }
+  .hh .hh-role { font-size: 10.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-wm i { transform: none; transition: none; }
+  .hh-rise { opacity: 1; translate: 0 0; transition: none; }
+}

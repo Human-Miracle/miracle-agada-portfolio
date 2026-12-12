@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import * as motion from "motion/react-client";
 import ProjectMedia from "@/components/ProjectMedia";
+import HomeHero from "@/components/HomeHero";
 import { useChatContext } from "@/components/ChatProvider";
 import { bySlugs, getAspectRatio, type Project } from "@/lib/projects";
 
@@ -127,6 +128,8 @@ export default function Home() {
   }, [isChatOpen]);
 
   return (
+    <>
+    <HomeHero projects={bySlugs(SINGLE_COLUMN)} />
     <div className="flex flex-col p-6 w-full items-center gap-12 font-[family-name:var(--font-geist-sans)]">
       <main className="flex flex-col w-full max-w-[1800px]">
         <motion.div
@@ -136,7 +139,7 @@ export default function Home() {
           className="w-full"
         >
           <div
-            className={`grid grid-cols-1 gap-12 lg:gap-6 lg:pt-[26vh] pt-8 pb-8 w-full ${
+            className={`grid grid-cols-1 gap-12 lg:gap-6 lg:pt-20 pt-10 pb-8 w-full ${
               isSingleColumn ? "grid-cols-1" : "lg:grid-cols-2"
             }`}
           >
@@ -225,5 +228,6 @@ export default function Home() {
         <div className="p-6 py-6" />
       </main>
     </div>
+    </>
   );
 }

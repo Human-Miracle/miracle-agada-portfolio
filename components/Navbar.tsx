@@ -158,7 +158,9 @@ export default function Navbar() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
-        className="@container flex justify-center px-6 md:px-12 py-3 z-50 bg-background border-b border-foreground/10 lg:h-16 items-center relative min-h-[32px]"
+        className={`@container flex justify-center px-6 md:px-12 py-3 z-50 bg-background border-b border-foreground/10 lg:h-16 items-center relative min-h-[32px] ${
+          pathname === "/" ? "nav-dark" : ""
+        }`}
       >
         <div className="max-w-[1800px] w-full flex items-center relative">
           {/* Equal-weight spacers either side keep the links centred without

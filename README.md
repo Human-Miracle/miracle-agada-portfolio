@@ -35,7 +35,7 @@ When deploying, set `GEMINI_API_KEY` in the host's environment variables too —
 ```
 app/
   layout.tsx              root shell: fonts, metadata, cursor, chat provider, nav, footer
-  page.tsx                home — intro, experience table, 10 project cards
+  page.tsx                home — hero, intro, experience table, 10 project cards
   about/page.tsx          bio, career arc, principles, photowall (styles in about/about.css)
   fun/page.tsx            13 side projects in a responsive column layout
   projects/[slug]/page.tsx   all 11 case studies, rendered from data
@@ -53,6 +53,7 @@ components/
   ProjectMedia.tsx        project card thumbnails (video / image / colour fallback), loaded when near view
   ProjectMediaBlock.tsx   case-study images and videos; videos load near view and pause off-screen
   AboutReveal.tsx         fade-up-on-scroll wrapper for the about page
+  HomeHero.tsx            home hero: WebGL gradient, wordmark, case-study index and caption
   FlowPlayer.tsx          interactive phone-flow player (Gova Pay): autoplay, tabs, notes, screen rail
   ProjectSections.tsx     renders the 13 case-study block types (incl. the Gova Pay flow player)
   ProjectSidebar.tsx      back link + scroll-spy section nav
