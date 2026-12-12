@@ -2046,7 +2046,8 @@
         {
           "type": "image",
           "content": "/projects/govapay/10-handoff-board.webp",
-          "caption": "How the onboarding flow was handed over: every screen, its note and the arrows between them, on one board."
+          "caption": "How the onboarding flow was handed over: every screen, its note and the arrows between them, on one board.",
+          "wide": true
         }
       ]
     }

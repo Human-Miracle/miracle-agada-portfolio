@@ -21,6 +21,8 @@ export type ContentBlock = {
   subcaption?: string | string[];
   border?: boolean;
   audio?: boolean;
+  /** For "image" blocks: run past the column and open full size on click. */
+  wide?: boolean;
   /** For "flow" blocks: the routes the player steps through. */
   flows?: Flow[];
 };

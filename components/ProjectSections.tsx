@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { ProjectMediaBlock, MediaSlot } from "./ProjectMediaBlock";
 import FlowPlayer from "./FlowPlayer";
+import WideImage from "./WideImage";
 import { getSections, type ContentBlock } from "@/lib/projectSections";
 
 function renderBlock(block: ContentBlock, key: number) {
@@ -45,6 +46,14 @@ function renderBlock(block: ContentBlock, key: number) {
     }
 
     case "image":
+      if (block.wide)
+        return (
+          <WideImage
+            key={key}
+            src={block.content as string}
+            caption={block.caption as string}
+          />
+        );
       return (
         <div key={key} className="w-full">
           <ProjectMediaBlock

@@ -253,3 +253,12 @@ section {
     transform: rotate(1turn);
   }
 }
+
+/* Media that runs past the case-study text column into the right gutter. */
+.media-wide { width: 100%; }
+@media (min-width: 768px) {
+  .media-wide {
+    width: min(calc(100% + (100vw - 100%) / 2 - 88px), calc(100% + (1800px - 100%) / 2 - 88px));
+    max-width: 1180px;
+  }
+}
