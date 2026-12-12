@@ -228,6 +228,13 @@
 .hh-rise.d3 { transition-delay: 0.74s; }
 .hh.ready .hh-rise { opacity: 1; translate: 0 0; }
 
+/* On wide layouts the intro sits down between the i and the l, just above
+   the x-height of "rac": pull the wordmark up under it by the ascender
+   height (a share of the wordmark's 22vw size), leaving a small gap. */
+@container hh (min-width: 861px) {
+  .hh .hh-intro { margin-bottom: calc(-0.155 * 22vw + 10px); }
+}
+
 /* Container queries: the hero narrows when the chat panel docks. */
 @container hh (max-width: 1099px) {
   .hh-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 14px; }

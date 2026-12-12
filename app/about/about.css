@@ -342,9 +342,9 @@ html[data-theme="light"] .ab .ab-principles .ab-serif-sm {
   }
 }
 
-@media (min-width: 640px) {
+@media (min-width: 900px) {
   .ab .ab-principles ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -374,4 +374,13 @@ html[data-theme="light"] .ab .ab-principles .ab-serif-sm {
   .ab .ab-wall {
     columns: 4;
   }
+}
+
+/* The closing link is the email address itself: keep it lowercase. */
+.ab .ab-closing .ab-cta {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.ab .ab-closing h2 {
+  max-width: 18ch;
 }
