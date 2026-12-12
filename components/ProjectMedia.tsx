@@ -18,6 +18,7 @@ const PLACEHOLDER_COLORS: Record<string, string> = {
   cognition: "#007FFF50",
   kaykav: "#2B5A9A50",
   govapay: "#5B3FD950",
+  clafiya: "#1D4ED850",
 };
 
 const VIDEO_SLUGS = new Set([
@@ -26,6 +27,7 @@ const VIDEO_SLUGS = new Set([
   "openai",
   "figma",
   "bloc",
+  "clafiya",
 ]);
 
 const IMAGE_SLUGS = new Set([

@@ -1,0 +1,131 @@
+/* Feature-phone USSD demo for the Clafiya case study. */
+.up {
+  --up-dim: color-mix(in srgb, var(--foreground) 60%, transparent);
+  --up-line: color-mix(in srgb, var(--foreground) 16%, transparent);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  margin: 12px 0;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--up-line);
+  background: color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+
+/* the handset */
+.up-phone {
+  width: 236px;
+  padding: 16px 16px 20px;
+  border-radius: 46px 46px 58px 58px;
+  background: linear-gradient(180deg, #eef0f2, #d7dbe0);
+  box-shadow: inset 0 0 0 2px #c4c9d0, 0 30px 60px -30px rgb(0 0 0 / 0.55);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  color: #1b2530;
+}
+.up-ear { width: 56px; height: 5px; margin: 2px auto 12px; border-radius: 4px; background: #b8bec6; }
+.up-screen {
+  display: flex;
+  flex-direction: column;
+  height: 214px;
+  border-radius: 10px;
+  background: #f8fbfa;
+  box-shadow: inset 0 0 0 6px #1b2530;
+  padding: 12px 14px 8px;
+  overflow: hidden;
+}
+.up-status { display: flex; justify-content: space-between; font-size: 9px; color: #6b7682; }
+.up-sig { display: inline-flex; align-items: flex-end; gap: 1.5px; }
+.up-sig i { width: 2px; background: #6b7682; }
+.up-sig i:nth-child(1) { height: 3px; } .up-sig i:nth-child(2) { height: 5px; }
+.up-sig i:nth-child(3) { height: 7px; } .up-sig i:nth-child(4) { height: 9px; }
+.up-body { flex: 1; padding-top: 6px; font-size: 11px; line-height: 1.35; overflow: hidden; }
+.up-dial { display: flex; flex-direction: column; justify-content: center; height: 100%; text-align: center; }
+.up-dial-label { font-size: 10px; color: #6b7682; }
+.up-dial-code { font-size: 22px; font-weight: 600; letter-spacing: 0.04em; }
+.up-loading { display: flex; align-items: center; justify-content: center; gap: 8px; height: 100%; color: #4b5563; }
+.up-spin { width: 12px; height: 12px; border: 2px solid #c8cdd3; border-top-color: #1d4ed8; border-radius: 50%; animation: up-spin 0.7s linear infinite; }
+@keyframes up-spin { to { transform: rotate(360deg); } }
+.up-msg { animation: up-in 0.3s ease both; }
+@keyframes up-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.up .up-text { margin: 0 0 4px !important; font-size: 11px !important; line-height: 1.35 !important; color: #1b2530 !important; }
+.up-msg ol { margin: 0; padding-left: 16px; list-style: decimal; }
+.up-msg li { font-size: 10.5px; }
+.up-input {
+  margin-top: 6px;
+  min-height: 18px;
+  padding: 2px 4px;
+  border-bottom: 1px solid #9aa3ad;
+  font-size: 11px;
+}
+.up-caret { display: inline-block; width: 1px; height: 11px; margin-left: 1px; vertical-align: -1px; background: #1b2530; animation: up-blink 1s steps(1) infinite; }
+.up-input:not(.on) .up-caret { opacity: 0.5; }
+@keyframes up-blink { 50% { opacity: 0; } }
+.up-soft { display: flex; justify-content: space-between; padding-top: 4px; font-size: 10px; font-weight: 600; color: #374151; }
+.up-soft .hit { color: #1d4ed8; }
+.up-brand { margin: 10px 0 8px; text-align: center; font-size: 9px; letter-spacing: 0.2em; color: #8b939c; }
+.up-nav { display: flex; align-items: center; justify-content: space-between; padding: 0 10px 10px; }
+.up-nav span { display: block; }
+.up-call, .up-end { width: 28px; height: 6px; border-radius: 3px; background: #1b2530; }
+.up-end { background: #e04a3a; }
+.up-d { width: 42px; height: 34px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px #c4c9d0; }
+.up-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.up-keys span {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  height: 26px;
+  line-height: 26px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #f9fafb, #e5e8ec);
+  box-shadow: 0 1px 0 #b8bec6;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.1s, transform 0.1s;
+}
+.up-keys small { font-size: 7px; color: #8b939c; }
+.up-keys .hit { background: #1d4ed8; color: #fff; transform: translateY(1px); }
+.up-keys .hit small { color: #dbe4ff; }
+
+/* the side panel */
+.up .up-kicker {
+  margin: 0 0 14px !important;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--up-dim);
+}
+.up-steps { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 4px; }
+.up-steps button {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--up-line);
+  text-align: left;
+  font-size: 18px;
+  color: var(--up-dim);
+  transition: color 0.25s;
+}
+.up-steps em { font-style: normal; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 12px; padding-top: 6px; }
+.up-steps .done button { color: color-mix(in srgb, var(--foreground) 80%, transparent); }
+.up-steps .on button { color: var(--foreground); }
+.up-steps .on em { color: var(--primary); }
+.up .up-note { margin: 0 0 14px !important; max-width: 46ch; font-size: 14px !important; color: var(--up-dim); }
+.up .up-code {
+  margin: 0 !important;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: clamp(28px, 3.4vw, 40px) !important;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.up-code span { font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--up-dim); vertical-align: middle; margin-right: 6px; }
+
+@media (max-width: 760px) {
+  .up { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .up-side { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .up-msg, .up-spin, .up-caret { animation: none; }
+}

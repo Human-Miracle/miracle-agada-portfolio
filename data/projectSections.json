@@ -3532,5 +3532,568 @@
         }
       ]
     }
+  ],
+  "clafiya": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Bringing quality, affordable primary healthcare to every home in Africa, starting with Nigeria, whether or not people have the internet."
+        },
+        {
+          "type": "h4",
+          "content": "Background"
+        },
+        {
+          "type": "p",
+          "content": "Clafiya (which means Community Wellness) was started because of our own experiences seeking primary healthcare in Nigeria, and the challenges we faced. If you have ever needed basic healthcare, or had someone close to you who needed it, and could not get it, you don’t forget it. That pushed us to approach the problem from a systems perspective: prevent, respond and recover."
+        },
+        {
+          "type": "p",
+          "content": "The vision of Clafiya is a world where all Africans have access to quality and affordable primary healthcare, regardless of their socioeconomic status."
+        },
+        {
+          "type": "h4",
+          "content": "Project background"
+        },
+        {
+          "type": "p",
+          "content": "During research we found that many Nigerians do not have access to the internet, or to smartphones. According to GSMA, mobile internet penetration on the African continent was 26%: approximately 272 million people. So we looked for a way for people without the internet to use the product too."
+        },
+        {
+          "type": "stats",
+          "content": "",
+          "items": [
+            {
+              "value": "26%",
+              "label": "mobile internet penetration across Africa (GSMA)"
+            },
+            {
+              "value": "272M",
+              "label": "people on mobile internet, out of more than a billion"
+            },
+            {
+              "value": "5",
+              "label": "USSD screens from dialling the code to registered"
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "goals",
+      "title": "Challenges and Goals",
+      "content": [
+        {
+          "type": "h2",
+          "content": "One service, two ways in: a short code on any phone, and a web app."
+        },
+        {
+          "type": "checklist",
+          "content": "Goals",
+          "items": [
+            "Design an application that lets users register and book primary health services from anywhere in Nigeria.",
+            "Design an application for health workers to accept, decline and view appointments from users.",
+            "Let users pay for any of the different service plans.",
+            "Pair users with health workers near them."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Research",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Who are we designing for, and what do they fall back on?"
+        },
+        {
+          "type": "p",
+          "content": "I worked closely with a UX writer, the engineering team and the business owner. After going over conversations with the team, we considered different approaches, ran some quick research, and confirmed that many Nigerians have neither the internet nor a smartphone."
+        },
+        {
+          "type": "p",
+          "content": "I chose a goal-directed design approach, which helped me move smoothly through the sprints. Qualitative methods proved the most effective: user interviews, brainstorming and usability testing sessions were the tools I reached for whenever I hit a problem. As we kicked off, I asked some simple but useful internal questions to help us move forward."
+        },
+        {
+          "type": "cards",
+          "content": "Questions we asked first",
+          "variant": "question",
+          "items": [
+            {
+              "body": "How can we best serve and reach our users?"
+            },
+            {
+              "body": "What situations will this product be used in?"
+            },
+            {
+              "body": "How can we reach users who don’t use smartphones?"
+            },
+            {
+              "body": "What are the most important functionalities?"
+            },
+            {
+              "body": "What do our primary users need the most?"
+            },
+            {
+              "body": "If all fails, what are users falling back on?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "title": "Design Process",
+      "content": [
+        {
+          "type": "process",
+          "content": "",
+          "process": [
+            {
+              "title": "Empathise",
+              "body": "Learn about your audience"
+            },
+            {
+              "title": "Define",
+              "body": "Sharpen key questions"
+            },
+            {
+              "title": "Ideate",
+              "body": "Brainstorm and create solutions"
+            },
+            {
+              "title": "Prototype",
+              "body": "Create and experiment"
+            },
+            {
+              "title": "Test",
+              "body": "Test ideas and gain user feedback"
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "started",
+      "title": "How I Started",
+      "content": [
+        {
+          "type": "h2",
+          "content": "USSD first."
+        },
+        {
+          "type": "p",
+          "content": "With the insight from our research, I advised that we build a USSD application first. It sidesteps slow internet, and works for the many people who can’t afford a smartphone. Designing for USSD meant understanding the users in depth, along with time-based sessions and the limits on how much copy fits on a screen. I created personas, then started on the user flows and journeys."
+        },
+        {
+          "type": "h4",
+          "content": "Meet the users"
+        },
+        {
+          "type": "personas",
+          "content": "",
+          "personas": [
+            {
+              "role": "Primary user",
+              "name": "Jerry Jalla",
+              "meta": "46 years · Civil Servant",
+              "img": "/projects/clafiya/persona-1.webp",
+              "body": "Jerry lives in the south of Enugu. He just got married and his wife is pregnant. The closest hospital is 40 minutes away, so regular checkups aren’t convenient. Before he got married he didn’t think much about checkups, but now his wife needs consistent, quality care. Jerry registers on Clafiya with a family plan: he gets regular checkups to monitor his vitals, and his wife receives maternal care in between hospital appointments."
+            },
+            {
+              "role": "Secondary user",
+              "name": "Ella Johnson",
+              "meta": "34 years · Community Health Worker",
+              "img": "/projects/clafiya/persona-2.webp",
+              "body": "Ella is a trained medical professional in the southern part of Enugu, working shifts at a public hospital, so she has some free time. She wants to earn extra money to buy a car and get around the city. Clafiya lets her do that while doing what she loves: saving lives. Now Ella gets notified when a patient in her area needs care, and earns the extra cash."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ussd",
+      "title": "USSD Flows",
+      "content": [
+        {
+          "type": "h3",
+          "content": "Registration flow"
+        },
+        {
+          "type": "p",
+          "content": "This flow went through several iterations to make sure it fit users’ needs and felt seamless. Research showed that USSD sessions are time-based: users have only a few seconds before a session ends. So registration had to be short, and the copy had to say clearly what to do at every step."
+        },
+        {
+          "type": "p",
+          "content": "I also designed a way for users to pick up where they stopped if a session ended or broke before they finished. One loophole: when a user made a mistake and backed out to fix it, the system treated it as a drop-off, saved the session and forced them to continue from there. My workaround was to save the data but clear it after 5 minutes if the user didn’t come back to it."
+        },
+        {
+          "type": "image",
+          "content": "/projects/clafiya/flow-registration.webp",
+          "wide": true,
+          "width": 1890,
+          "height": 2080,
+          "caption": "USSD registration flow."
+        },
+        {
+          "type": "h3",
+          "content": "Appointment flow"
+        },
+        {
+          "type": "p",
+          "content": "People could be dialling the short code in an emergency or in distress, so I kept the appointment flow seamless, precise and short. There is also an option to call and book an appointment in an emergency."
+        },
+        {
+          "type": "image",
+          "content": "/projects/clafiya/flow-appointment.webp",
+          "wide": true,
+          "width": 3200,
+          "height": 2123,
+          "caption": "USSD appointment flow."
+        },
+        {
+          "type": "h3",
+          "content": "The session, screen by screen"
+        },
+        {
+          "type": "ussd",
+          "content": "",
+          "code": "*347*58#",
+          "ussd": [
+            {
+              "label": "Welcome",
+              "msg": "Welcome to Clafiya. Get primary healthcare at your doorstep.",
+              "options": [
+                "Get started with Clafiya",
+                "Speak with our Customer Care Rep",
+                "Exit"
+              ],
+              "reply": "1"
+            },
+            {
+              "label": "User’s full name",
+              "msg": "Tell us your full name (e.g. Human Miracle)",
+              "reply": "Jerry Jalla"
+            },
+            {
+              "label": "Location",
+              "msg": "Are you based in the state you are dialling this code from? (Enugu)",
+              "options": [
+                "YES",
+                "NO",
+                "Go back",
+                "Exit"
+              ],
+              "reply": "1"
+            },
+            {
+              "label": "Pick a plan",
+              "msg": "Select your plan",
+              "options": [
+                "Pay as you go",
+                "Subscription",
+                "Go back",
+                "Exit"
+              ],
+              "reply": "2"
+            },
+            {
+              "label": "Successful",
+              "msg": "Welcome to the family, we are glad to have you join us.",
+              "options": [
+                "Book an Appointment",
+                "Back to Main Menu",
+                "Exit"
+              ]
+            }
+          ],
+          "note": "In Nigeria, you could dial the short code to go through the complete flow, and register for Clafiya’s services as you went. Double win."
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "USSD Usability Testing",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Testing on real phones, in the community."
+        },
+        {
+          "type": "p",
+          "content": "To check that the design solved the problems we had found, I worked with the engineering team to build the first USSD prototype, and invited users to test it. For people who couldn’t make it to the hub, we went to a community nearby and had them test it there."
+        },
+        {
+          "type": "p",
+          "content": "I prepared the test document, setting out specific tasks, objectives and questions. I watched users closely and noted how long each task took and any problems they hit, then followed up with interviews about what we did right, what we didn’t, and how to improve the product. Every user gave positive feedback, and the test was an eye-opener: people raised things we hadn’t considered while building. After the test, I went back to the drawing board."
+        },
+        {
+          "type": "gallery",
+          "content": "",
+          "shots": [
+            {
+              "src": "/projects/clafiya/test-1.webp",
+              "alt": "A tester dialling the USSD code on a phone"
+            },
+            {
+              "src": "/projects/clafiya/test-2.webp",
+              "alt": "A mother holding her baby during a test session"
+            },
+            {
+              "src": "/projects/clafiya/test-3.webp",
+              "alt": "A feature phone showing the Clafiya USSD menu"
+            },
+            {
+              "src": "/projects/clafiya/test-4.webp",
+              "alt": "A whiteboard with the short code *347*58#"
+            },
+            {
+              "src": "/projects/clafiya/test-5.webp",
+              "alt": "A group of testers on a sofa"
+            }
+          ],
+          "caption": "Testing sessions at the hub and in a nearby community."
+        },
+        {
+          "type": "image",
+          "content": "/projects/clafiya/test-doc.webp",
+          "wide": true,
+          "width": 2000,
+          "height": 1250,
+          "caption": "The test document I created before we ran the usability test."
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "visual",
+      "title": "Visual Designs",
+      "content": [
+        {
+          "type": "h2",
+          "content": "From short codes to pixels."
+        },
+        {
+          "type": "p",
+          "content": "Getting to this part of the product was a breath of fresh air after working within USSD’s limits. Now I got to push pixels. Fun stuff 😇. This is where I designed the web version of the product, shaped by what we learned in the USSD phase. I also designed the landing page."
+        },
+        {
+          "type": "h3",
+          "content": "Onboarding screens"
+        },
+        {
+          "type": "p",
+          "content": "I designed onboarding with the next billion users in mind. Instructions on the left say what is expected; on the right are the actions to take and the fields to fill."
+        },
+        {
+          "type": "screen-flow",
+          "content": "",
+          "label": "Onboarding",
+          "url": "clafiya.com/get-started",
+          "ratio": "16 / 9",
+          "steps": [
+            {
+              "src": "/projects/clafiya/onboard-1.webp",
+              "title": "Step 01: Create your account",
+              "note": "Instructions sit on the left, so first-time users always know what is being asked; the fields and actions sit on the right."
+            },
+            {
+              "src": "/projects/clafiya/onboard-2.webp",
+              "title": "Step 02: Tell us about yourself",
+              "note": "A few personal details so a health worker knows who they are visiting."
+            },
+            {
+              "src": "/projects/clafiya/onboard-3.webp",
+              "title": "Step 03: Choose a plan",
+              "note": "The Continue button stays disabled until a plan is picked, so nobody gets stuck halfway with an incomplete account."
+            },
+            {
+              "src": "/projects/clafiya/onboard-4.webp",
+              "title": "Step 03: Plan selected",
+              "note": "Picking a plan highlights it and unlocks Continue: pay as you go, or a subscription for the whole family."
+            },
+            {
+              "src": "/projects/clafiya/onboard-5.webp",
+              "title": "Log in",
+              "note": "Returning users get a short, familiar login with the same split layout."
+            },
+            {
+              "src": "/projects/clafiya/onboard-6.webp",
+              "title": "Password reset",
+              "note": "A clear confirmation once the reset email is on its way, with what to do next."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "website",
+      "title": "Clafiya’s Website",
+      "content": [
+        {
+          "type": "p",
+          "content": "The website tells people about Clafiya’s services, highlights the different plans, and walks through the steps to register and book an appointment with a health worker. I used custom illustrations so people could connect with Clafiya: the people in them are Africans, and each one shows a step or scenario clearly."
+        },
+        {
+          "type": "site-scroll",
+          "content": "/projects/clafiya/website.webp",
+          "url": "clafiya.com",
+          "width": 893,
+          "height": 4096,
+          "caption": "The landing page, scrolling top to bottom. Hover to pause."
+        },
+        {
+          "type": "image",
+          "content": "/projects/clafiya/illustration.webp",
+          "wide": true,
+          "width": 2000,
+          "height": 1162,
+          "caption": "One of the custom illustrations made for the site."
+        }
+      ]
+    },
+    {
+      "id": "webapp",
+      "title": "The Web App",
+      "content": [
+        {
+          "type": "p",
+          "content": "Inside the web app, users can see their appointment history, edit their profile, pick or switch subscription plans, and request a health worker."
+        },
+        {
+          "type": "screen-flow",
+          "content": "",
+          "label": "User web app",
+          "url": "app.clafiya.com",
+          "ratio": "16 / 10",
+          "pan": true,
+          "steps": [
+            {
+              "src": "/projects/clafiya/webapp-1.webp",
+              "title": "Dashboard",
+              "note": "Upcoming appointments, the current plan and a one-click way to request a health worker."
+            },
+            {
+              "src": "/projects/clafiya/webapp-2.webp",
+              "title": "Appointment history",
+              "note": "Every past and upcoming visit in one list, with its status."
+            },
+            {
+              "src": "/projects/clafiya/webapp-3.webp",
+              "title": "Appointment details",
+              "note": "Who is coming, when, and for what, with options to reschedule or cancel."
+            },
+            {
+              "src": "/projects/clafiya/webapp-4.webp",
+              "title": "Edit profile",
+              "note": "Users keep their personal and contact details up to date."
+            },
+            {
+              "src": "/projects/clafiya/webapp-5.webp",
+              "title": "Subscription plans",
+              "note": "Pick or switch between plans at any time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile Responsive Version",
+      "content": [
+        {
+          "type": "p",
+          "content": "Most of our users would meet Clafiya on a phone first, so every screen of the web app also works as a mobile layout."
+        },
+        {
+          "type": "phone-rail",
+          "content": "",
+          "shots": [
+            {
+              "src": "/projects/clafiya/mobile-1.webp",
+              "alt": "Clafiya mobile screen: Sign up",
+              "caption": "Sign up"
+            },
+            {
+              "src": "/projects/clafiya/mobile-2.webp",
+              "alt": "Clafiya mobile screen: Log in",
+              "caption": "Log in"
+            },
+            {
+              "src": "/projects/clafiya/mobile-3.webp",
+              "alt": "Clafiya mobile screen: Dashboard",
+              "caption": "Dashboard"
+            },
+            {
+              "src": "/projects/clafiya/mobile-4.webp",
+              "alt": "Clafiya mobile screen: Appointments",
+              "caption": "Appointments"
+            },
+            {
+              "src": "/projects/clafiya/mobile-5.webp",
+              "alt": "Clafiya mobile screen: Profile",
+              "caption": "Profile"
+            },
+            {
+              "src": "/projects/clafiya/mobile-6.webp",
+              "alt": "Clafiya mobile screen: Notifications",
+              "caption": "Notifications"
+            },
+            {
+              "src": "/projects/clafiya/mobile-7.webp",
+              "alt": "Clafiya mobile screen: Subscriptions",
+              "caption": "Subscriptions"
+            },
+            {
+              "src": "/projects/clafiya/mobile-8.webp",
+              "alt": "Clafiya mobile screen: Password reset",
+              "caption": "Password reset"
+            }
+          ],
+          "caption": "The mobile web app. Hover to pause."
+        },
+        {
+          "type": "divider",
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "title": "Key Takeaway",
+      "content": [
+        {
+          "type": "h2",
+          "content": "Designing for something you know little about."
+        },
+        {
+          "type": "p",
+          "content": "This project showed me how hard it can be to design for a platform you know very little about. I came in knowing almost nothing about how USSD works, which made a few screens and flows difficult. It was a challenging but rewarding journey, and my first time designing for USSD."
+        },
+        {
+          "type": "p",
+          "content": "I trust users enjoy this product, and I hope it saves lives and helps bring a solution to the healthcare system in Nigeria."
+        }
+      ]
+    }
   ]
 }

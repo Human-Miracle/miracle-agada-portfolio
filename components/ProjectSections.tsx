@@ -5,7 +5,21 @@ import { ProjectMediaBlock, MediaSlot } from "./ProjectMediaBlock";
 import FlowPlayer from "./FlowPlayer";
 import WideImage from "./WideImage";
 import ScreenFlow from "./ScreenFlow";
-import { Journey, NoteCards, Stats, TextLink, type CardItem, type Stat } from "./CaseBlocks";
+import {
+  Checklist,
+  Gallery,
+  Journey,
+  NoteCards,
+  Personas,
+  PhoneRail,
+  Process,
+  SiteScroll,
+  Stats,
+  TextLink,
+  type CardItem,
+  type Stat,
+} from "./CaseBlocks";
+import UssdPhone from "./UssdPhone";
 import { getSections, type ContentBlock } from "@/lib/projectSections";
 
 function renderBlock(block: ContentBlock, key: number) {
@@ -54,6 +68,8 @@ function renderBlock(block: ContentBlock, key: number) {
             key={key}
             src={block.content as string}
             caption={block.caption as string}
+            width={block.width}
+            height={block.height}
           />
         );
       return (
@@ -201,6 +217,9 @@ function renderBlock(block: ContentBlock, key: number) {
           label={block.label || ""}
           steps={block.steps}
           caption={block.caption as string}
+          url={block.url}
+          ratio={block.ratio}
+          pan={block.pan}
         />
       ) : null;
 
@@ -223,6 +242,43 @@ function renderBlock(block: ContentBlock, key: number) {
     case "link":
       return (
         <TextLink key={key} href={block.content as string} label={block.caption as string} />
+      );
+
+    case "ussd":
+      return block.ussd?.length ? (
+        <UssdPhone key={key} code={block.code || ""} steps={block.ussd} note={block.note} />
+      ) : null;
+
+    case "personas":
+      return <Personas key={key} items={block.personas || []} />;
+
+    case "gallery":
+      return <Gallery key={key} items={block.shots || []} caption={block.caption as string} />;
+
+    case "phone-rail":
+      return <PhoneRail key={key} items={block.shots || []} caption={block.caption as string} />;
+
+    case "site-scroll":
+      return (
+        <SiteScroll
+          key={key}
+          src={block.content as string}
+          url={block.url || ""}
+          caption={block.caption as string}
+          ratio={block.width && block.height ? block.height / block.width : 4}
+        />
+      );
+
+    case "process":
+      return <Process key={key} items={block.process || []} />;
+
+    case "checklist":
+      return (
+        <Checklist
+          key={key}
+          items={(block.items as unknown as string[]) || []}
+          heading={(block.content as string) || undefined}
+        />
       );
 
     default:

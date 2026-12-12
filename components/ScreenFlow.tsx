@@ -20,11 +20,17 @@ export default function ScreenFlow({
   url = "app.blochq.io/get-started",
   steps,
   caption,
+  ratio = "2000 / 1422",
+  pan = false,
 }: {
   label: string;
   url?: string;
   steps: ScreenStep[];
   caption?: string;
+  /** Aspect ratio of the window, e.g. "16 / 9". */
+  ratio?: string;
+  /** Slowly scroll tall screens from top to bottom while they show. */
+  pan?: boolean;
 }) {
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -54,9 +60,9 @@ export default function ScreenFlow({
 
   useEffect(() => {
     if (!playing) return;
-    const t = window.setTimeout(() => setI((v) => (v + 1) % n), STEP_MS);
+    const t = window.setTimeout(() => setI((v) => (v + 1) % n), pan ? STEP_MS * 1.5 : STEP_MS);
     return () => window.clearTimeout(t);
-  }, [playing, i, n]);
+  }, [playing, i, n, pan]);
 
   // Keep the active thumbnail in view inside the rail (not the page).
   useEffect(() => {
@@ -89,8 +95,8 @@ export default function ScreenFlow({
   return (
     <figure
       ref={root}
-      className={`sf media-wide ${instrumentSerif.variable}`}
-      style={{ ["--sf-ms" as string]: `${STEP_MS}ms` }}
+      className={`sf media-wide ${instrumentSerif.variable} ${pan ? "sf-pan" : ""}`}
+      style={{ ["--sf-ms" as string]: `${pan ? STEP_MS * 1.5 : STEP_MS}ms`, ["--sf-ratio" as string]: ratio }}
       aria-roledescription="carousel"
       aria-label={label}
       onKeyDown={onKey}

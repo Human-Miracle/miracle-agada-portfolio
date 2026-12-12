@@ -289,6 +289,32 @@
       "clickable": true,
       "cursor": "case-study",
       "linkType": "internal"
+    },
+    {
+      "heading": "Quality healthcare for all Africans",
+      "title": "Clafiya",
+      "tag": "2021",
+      "image": "/projects/clafiya/clafiya-preview.webp",
+      "gif": "/projects/clafiya/clafiya.mp4",
+      "slug": "clafiya",
+      "role": "Product Designer",
+      "timeline": "June 2021",
+      "team": [
+        "UX Writer",
+        "Engineering team",
+        "Business owner"
+      ],
+      "skills": [
+        "Research and Workshops",
+        "Logo Design",
+        "Visual Design",
+        "Interaction Design",
+        "USSD Flows",
+        "Paper Prototyping"
+      ],
+      "clickable": true,
+      "cursor": "case-study",
+      "linkType": "internal"
     }
   ]
 }

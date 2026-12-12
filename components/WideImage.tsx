@@ -9,7 +9,17 @@ import { createPortal } from "react-dom";
  * and opens at full resolution when clicked (scroll to pan, Esc to close).
  * For boards and diagrams whose detail is too small to read inline.
  */
-export default function WideImage({ src, caption }: { src: string; caption?: string }) {
+export default function WideImage({
+  src,
+  caption,
+  width = 3594,
+  height = 1724,
+}: {
+  src: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+}) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -30,8 +40,8 @@ export default function WideImage({ src, caption }: { src: string; caption?: str
         <Image
           src={src}
           alt={caption || ""}
-          width={3594}
-          height={1724}
+          width={width}
+          height={height}
           sizes="(min-width: 768px) 1180px, 100vw"
           quality={90}
           className="w-full h-auto"

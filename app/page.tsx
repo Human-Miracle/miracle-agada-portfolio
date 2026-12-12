@@ -11,13 +11,14 @@ import { useChatContext } from "@/components/ChatProvider";
 import { bySlugs, getAspectRatio, type Project } from "@/lib/projects";
 
 const LEFT_COLUMN = ["openai", "govapay", "pokergpt"];
-const RIGHT_COLUMN = ["kaykav", "bloc"];
+const RIGHT_COLUMN = ["kaykav", "bloc", "clafiya"];
 const SINGLE_COLUMN = [
   "openai",
   "kaykav",
   "govapay",
   "bloc",
   "pokergpt",
+  "clafiya",
 ];
 
 function ProjectCard({
