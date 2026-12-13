@@ -11,10 +11,17 @@ export const EXPERIENCE: { year: string; org: string; href?: string; role: strin
   { year: "2026", org: "Gen Financial", href: "https://vantar.co", role: "Lead Design Engineer" },
   { year: "2026", org: "Toptal", href: "https://toptal.com", role: "Senior Product Designer" },
   { year: "2025", org: "Moniepoint Group", href: "https://moniepoint.com", role: "Senior Product Designer" },
-  { year: "2024", org: "Gova HQ", href: "https://www.linkedin.com/company/gova-hq/", role: "Co-founder (CPO)" },
+  { year: "2024", org: "Gova HQ", href: "https://www.linkedin.com/company/gova-hq/", role: "Co-founder, CPO" },
   { year: "2023", org: "Medeloop", href: "https://medeloop.ai", role: "Senior Product Designer" },
   { year: "2021", org: "Prembly", href: "https://prembly.com", role: "Lead, Product Design" },
 ];
+
+/** "Lead Design Engineer" → "Lead design engineer"; acronyms (CPO) stay. */
+const sentence = (t: string) =>
+  t
+    .split(" ")
+    .map((w, i) => (/^[A-Z]{2,}[,.]?$/.test(w) ? w : i ? w.toLowerCase() : w))
+    .join(" ");
 
 const WORD = "miracle";
 
@@ -212,8 +219,9 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
               const inner = (
                 <>
                   <span className="k">{e.year}</span>
-                  <b>{e.org}</b>
-                  <em>{e.role}</em>
+                  <b>
+                    {e.org} <em className="hh-paren">({sentence(e.role)})</em>
+                  </b>
                 </>
               );
               return (

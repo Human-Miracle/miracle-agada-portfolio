@@ -139,6 +139,25 @@
 .hh .hh-list li.on .k { color: var(--primary); }
 .hh .hh-list li.on .hh-row { color: #fff !important; }
 
+/* Experience reads as one line: YEAR  COMPANY (Role), the role in the
+   serif italic, sentence case, in the same grey. */
+.hh .hh-exp .hh-row { grid-template-columns: 44px auto; }
+.hh .hh-exp .hh-row b { padding-right: 0; }
+.hh .hh-row em.hh-paren {
+  margin-left: 4px;
+  font-family: var(--hh-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.3em;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.6);
+  opacity: 0.75;
+}
+.hh .hh-list li.on em.hh-paren { color: rgba(255, 255, 255, 0.75); }
+
 /* ---- hover caption: the middle column of the top band on wide screens,
    a full-width row under it on narrower ones ---- */
 .hh-cap {
