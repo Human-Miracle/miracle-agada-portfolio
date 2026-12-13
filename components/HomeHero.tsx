@@ -159,19 +159,25 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
     };
   }, [fitWord]);
 
-  // No hover on phones and tablets: the caption cycles through the work,
-  // and a tap opens the one showing.
+  // The caption cycles through the work on every screen. On desktop it
+  // pauses while the pointer is over either list (hover takes over) and
+  // carries on from there when it leaves; on touch screens a tap opens the
+  // case showing.
+  const hovering = useRef(false);
   useEffect(() => {
-    if (window.matchMedia("(hover: hover)").matches) return;
-    setTouch(true);
+    if (!window.matchMedia("(hover: hover)").matches) setTouch(true);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => {
       const r = heroRef.current?.getBoundingClientRect();
-      if (document.hidden || !r || r.bottom < window.innerHeight * 0.4) return;
+      if (hovering.current || document.hidden || !r || r.bottom < window.innerHeight * 0.4) return;
       setSel((s) => ({ kind: "p", i: s.kind === "p" ? (s.i + 1) % N : 0 }));
     }, 2800);
     return () => clearInterval(id);
   }, [N]);
+  const pause = {
+    onMouseEnter: () => (hovering.current = true),
+    onMouseLeave: () => (hovering.current = false),
+  };
 
   const exp = sel.kind === "e" ? EXPERIENCE[sel.i] : null;
   const p = projects[sel.kind === "p" ? sel.i : 0];
@@ -199,7 +205,7 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
       <canvas ref={canvasRef} className="hh-gl" aria-hidden="true" />
 
       <div className="hh-top">
-        <div className="hh-list hh-exp hh-rise">
+        <div className="hh-list hh-exp hh-rise" {...pause}>
           <p className="hh-mn hh-dim">[ Experience ]</p>
           <ul>
             {EXPERIENCE.map((e, i) => {
@@ -251,7 +257,7 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
           </div>
         </div>
 
-        <nav className="hh-list hh-projects hh-rise d2" aria-label="Case studies">
+        <nav className="hh-list hh-projects hh-rise d2" aria-label="Case studies" {...pause}>
           <p className="hh-mn hh-dim">[ Selected work ]</p>
           <ul>
             {projects.map((x, i) => {

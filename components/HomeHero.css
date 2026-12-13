@@ -65,7 +65,9 @@
   gap: clamp(24px, 3vw, 64px);
   align-items: start;
 }
-.hh-list { width: min(480px, 100%); }
+/* Each list is as wide as its longest row, so the role (or year) sits
+   close to the name instead of across a wide gap. */
+.hh-list { width: fit-content; max-width: 100%; }
 .hh-projects { justify-self: end; }
 
 /* ---- intro: one centred group on the wordmark, set like the caption ---- */
@@ -110,7 +112,7 @@
 .hh .hh-row {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) auto;
-  gap: 12px;
+  column-gap: 12px;
   padding: 1px 0;
   font-family: var(--hh-mono);
   font-size: 11.5px;
@@ -120,7 +122,7 @@
   color: rgba(255, 255, 255, 0.6) !important;
   transition: color 0.25s, padding 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.hh-row b { font-weight: 500; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hh-row b { padding-right: clamp(20px, 2.4vw, 40px); font-weight: 500; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hh-row em {
   font-style: normal;
   text-align: right;
