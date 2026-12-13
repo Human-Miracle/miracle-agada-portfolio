@@ -36,9 +36,10 @@ const SHIPPED: Record<string, string> = {
 const WORD = "miracle";
 
 /* Slow slate-blue gradient: ink → deep slate → steel blue → ice, drifting
-   with fbm noise and sinking as the page scrolls. */
+   with fbm noise and sinking as the page scrolls. In light mode the same
+   drift runs paper → ice → steel blue. */
 const VERT = `attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
-const FRAG = `precision highp float; varying vec2 v; uniform float uT, uS, uA, uI;
+const FRAG = `precision highp float; varying vec2 v; uniform float uT, uS, uA, uI, uL;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
 float fbm(vec2 p){ float a = .5, s = 0.; for(int i=0;i<5;i++){ s += a*n(p); p = p*2.03 + 7.1; a *= .5; } return s; }
@@ -48,7 +49,10 @@ void main(){ vec2 p = v; p.x *= uA; float t = uT*.045;
   vec3 ink = vec3(.039,.055,.075);
   vec3 c = mix(vec3(0.), vec3(.129,.239,.369), smoothstep(.12,.5,m)); c = mix(c, vec3(.329,.522,.722), smoothstep(.45,.8,m)); c = mix(c, vec3(.86,.9,.95), smoothstep(.84,1.08,m));
   c = ink + c * .8 * uI;
-  gl_FragColor = vec4(c, 1.); }`;
+  vec3 paper = vec3(.98,.988,.992);
+  vec3 l = mix(paper, vec3(.87,.91,.955), smoothstep(.1,.5,m)); l = mix(l, vec3(.66,.76,.87), smoothstep(.45,.82,m)); l = mix(l, vec3(.42,.58,.76), smoothstep(.86,1.1,m));
+  l = mix(paper, l, uI);
+  gl_FragColor = vec4(mix(c, l, uL), 1.); }`;
 
 /** Starts the gradient on `canvas`; returns a cleanup, or null if WebGL is unavailable. */
 function startGradient(canvas: HTMLCanvasElement, hero: HTMLElement, reduce: boolean) {
@@ -79,6 +83,7 @@ function startGradient(canvas: HTMLCanvasElement, hero: HTMLElement, reduce: boo
   const uS = gl.getUniformLocation(prog, "uS");
   const uA = gl.getUniformLocation(prog, "uA");
   const uI = gl.getUniformLocation(prog, "uI");
+  const uL = gl.getUniformLocation(prog, "uL");
 
   // The gradient is soft, so one device pixel per CSS pixel is plenty.
   const size = () => {
@@ -119,6 +124,8 @@ function startGradient(canvas: HTMLCanvasElement, hero: HTMLElement, reduce: boo
     gl.uniform1f(uT, reduce ? 12 : (now - t0) / 1000 + 12);
     gl.uniform1f(uS, s);
     gl.uniform1f(uI, ie * (1 - Math.min(1, Math.max(0, (s - 0.35) * 1.6))));
+    // Light theme: the same drift in ice and steel blue on paper.
+    gl.uniform1f(uL, document.documentElement.dataset.theme === "light" ? 1 : 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
   raf = requestAnimationFrame(frame);
