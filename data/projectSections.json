@@ -6001,24 +6001,59 @@
           "content": "Five decisions and their tradeoffs"
         },
         {
-          "type": "p",
-          "content": "**01 — One card per conversation, not one card per story.** The original home screen showed one card per extracted story — technically correct, since stories are the primary content entity. Then testing: a single 15-minute conversation produced five to nine stories, and older testers opened the app to nine cards. The reaction wasn't delight. It was alarm — *\"did I do something wrong? why are there so many?\"* The home surface now shows one card per conversation, because they remember *\"the time I talked about Lagos\"* — not nine database rows. Tradeoff accepted: slightly more taps to reach an individual story. The interface should mirror how the user thinks, not how the schema is normalised."
-        },
-        {
-          "type": "p",
-          "content": "**02 — \"Story hours,\" never tokens.** Internally the system tracks conversation minutes, tokens, narration seconds and per-operation cost attribution. Externally, users see one number: story minutes remaining. The billing unit is time because users understand time and do not understand tokens — and the cost model is built so the two can diverge without the business breaking."
-        },
-        {
-          "type": "p",
-          "content": "**03 — AI narration is on-demand, not automatic.** Narrating every story at processing time would be the cleaner UX. It would also multiply per-conversation cost across content most users never listen to. Narration generates when asked for, then caches — a cost decision made visible in the UI rather than hidden in the bill."
-        },
-        {
-          "type": "p",
-          "content": "**04 — The original recording is downloadable. The AI narration is not.** The user's own voice is their data, and they can take it with them at any time. The AI-generated narration is a service — listen-only. Not a monetisation lever; a statement about who owns what."
-        },
-        {
-          "type": "p",
-          "content": "**05 — Life periods in plain language, never AI topics.** The AI classifies stories into topics — family, business, faith, marriage. That classification is genuinely useful to the model. It's also probabilistic, invisible, and occasionally wrong. So it never touches what the user sees:"
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "cards",
+            "items": [
+              {
+                "k": "Decision 01",
+                "title": "One card per conversation, not one card per story",
+                "body": [
+                  "The original home screen showed one card per extracted story — technically correct, since stories are the primary content entity. Then testing: a single 15-minute conversation produced five to nine stories, and older testers opened the app to nine cards. The reaction wasn't delight. It was alarm — *\"did I do something wrong? why are there so many?\"* The home surface now shows one card per conversation, because they remember *\"the time I talked about Lagos\"* — not nine database rows.",
+                  "Tradeoff accepted: slightly more taps to reach an individual story. The interface should mirror how the user thinks, not how the schema is normalised."
+                ],
+                "art": "one-card",
+                "alt": "Nine small story cards gather into one card titled \"the time I talked about Lagos\"."
+              },
+              {
+                "k": "Decision 02",
+                "title": "\"Story hours,\" never tokens",
+                "body": [
+                  "Internally the system tracks conversation minutes, tokens, narration seconds and per-operation cost attribution. Externally, users see one number: story minutes remaining. The billing unit is time because users understand time and do not understand tokens — and the cost model is built so the two can diverge without the business breaking."
+                ],
+                "art": "story-hours",
+                "alt": "Token counts and costs pour into an hourglass that reads \"42 story minutes left\"."
+              },
+              {
+                "k": "Decision 03",
+                "title": "AI narration is on-demand, not automatic",
+                "body": [
+                  "Narrating every story at processing time would be the cleaner UX. It would also multiply per-conversation cost across content most users never listen to. Narration generates when asked for, then caches — a cost decision made visible in the UI rather than hidden in the bill."
+                ],
+                "art": "on-demand",
+                "alt": "A play button: narration is generated only when tapped, then stamped as cached."
+              },
+              {
+                "k": "Decision 04",
+                "title": "The original recording is downloadable. The AI narration is not",
+                "body": [
+                  "The user's own voice is their data, and they can take it with them at any time. The AI-generated narration is a service — listen-only. Not a monetisation lever; a statement about who owns what."
+                ],
+                "art": "who-owns",
+                "alt": "Your voice recording has a download button; the AI narration is behind a lock, listen only."
+              },
+              {
+                "k": "Decision 05",
+                "title": "Life periods in plain language, never AI topics",
+                "body": [
+                  "The AI classifies stories into topics — family, business, faith, marriage. That classification is genuinely useful to the model. It's also probabilistic, invisible, and occasionally wrong. So it never touches what the user sees:"
+                ],
+                "art": "periods",
+                "alt": "Three life periods sit above a dashed line; the model's topic labels shuffle below it."
+              }
+            ]
+          }
         },
         {
           "type": "fig",
@@ -6424,16 +6459,40 @@
           "content": "Specs are cheap; re-decisions are expensive. Three pivots mattered."
         },
         {
-          "type": "p",
-          "content": "**Pivot 1 — Gemini Live replaced the stitched pipeline.** The spec said speech-to-text → GPT-4.1 Mini → Azure Speech. Clean, provider-agnostic — and a walkie-talkie, not a conversation. Every turn stacks three services' latency, and for a product whose experience goal is *\"a natural phone call,\"* the seams are the product failing. I replaced the whole conversational layer with Gemini Live native audio: speech in, speech out, one model, barge-in support. The cost: the keep-everything-swappable principle got weaker at exactly one layer — knowingly, because that's the layer where experience quality is the entire value proposition. The rest of the pipeline stays behind service abstractions."
-        },
-        {
-          "type": "p",
-          "content": "**Pivot 2 — OpenAI TTS replaced Azure Speech.** Azure account provisioning repeatedly failed; the OpenAI key was already in Secret Manager with a working integration path. The lesson worth keeping: **a dependency you can't provision is a dependency you don't have.**"
-        },
-        {
-          "type": "p",
-          "content": "**Pivot 3 — Direct HTTP over the Firebase callable SDK.** The `cloud_functions` Flutter SDK had a serialization bug that broke callable invocation. Rather than block, I wrote a helper that POSTs directly to the function URL with a Bearer ID token and the exact wire format callables expect — same security posture, same server code, no broken SDK in the critical path."
+          "type": "fig",
+          "content": "",
+          "fig": {
+            "kind": "cards",
+            "items": [
+              {
+                "k": "Pivot 1",
+                "title": "Gemini Live replaced the stitched pipeline",
+                "body": [
+                  "The spec said speech-to-text → GPT-4.1 Mini → Azure Speech. Clean, provider-agnostic — and a walkie-talkie, not a conversation. Every turn stacks three services' latency, and for a product whose experience goal is *\"a natural phone call,\"* the seams are the product failing. I replaced the whole conversational layer with Gemini Live native audio: speech in, speech out, one model, barge-in support. The cost: the keep-everything-swappable principle got weaker at exactly one layer — knowingly, because that's the layer where experience quality is the entire value proposition. The rest of the pipeline stays behind service abstractions."
+                ],
+                "art": "one-model",
+                "alt": "Three stitched services, each adding latency, collapse into one live call: Gemini Live."
+              },
+              {
+                "k": "Pivot 2",
+                "title": "OpenAI TTS replaced Azure Speech",
+                "body": [
+                  "Azure account provisioning repeatedly failed; the OpenAI key was already in Secret Manager with a working integration path. The lesson worth keeping: **a dependency you can't provision is a dependency you don't have.**"
+                ],
+                "art": "key-in-hand",
+                "alt": "Azure Speech stamped \"not provisioned\"; the OpenAI TTS key hangs ready in Secret Manager."
+              },
+              {
+                "k": "Pivot 3",
+                "title": "Direct HTTP over the Firebase callable SDK",
+                "body": [
+                  "The `cloud_functions` Flutter SDK had a serialization bug that broke callable invocation. Rather than block, I wrote a helper that POSTs directly to the function URL with a Bearer ID token and the exact wire format callables expect — same security posture, same server code, no broken SDK in the critical path."
+                ],
+                "art": "direct-post",
+                "alt": "The broken callable SDK link is bypassed by a direct POST with a Bearer ID token to the Cloud Function."
+              }
+            ]
+          }
         }
       ]
     },

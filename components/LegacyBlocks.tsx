@@ -3,6 +3,7 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { instrumentSerif } from "@/lib/serifFont";
 import "./LegacyBlocks.css";
+import { Illustrated } from "./LegacyArt";
 
 /* Legacy case-study figures. Every figure sits in the same numbered frame
    ("FIG. 03 — …") and only animates while it is on screen. */
@@ -1097,6 +1098,8 @@ export function LegacyFig({ fig }: { fig: FigBlock }) {
       return <Gaps {...p} />;
     case "deck":
       return <Deck {...p} />;
+    case "cards":
+      return <Illustrated items={p.items} render={(t) => <Rich text={t} />} />;
     default:
       return null;
   }
