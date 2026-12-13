@@ -2,7 +2,16 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import localFont from "next/font/local";
 import { instrumentSerif, instrumentSerifRoman } from "@/lib/serifFont";
+
+// The wordmark's one weight, preloaded on the home page only.
+const wordmarkFont = localFont({
+  variable: "--font-hh-word",
+  src: "../public/fonts/PasticheGrotesque-Black.woff2",
+  weight: "900",
+  display: "block",
+});
 import type { Project } from "@/lib/projects";
 import "./HomeHero.css";
 
@@ -42,7 +51,7 @@ const VERT = `attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; gl
 const FRAG = `precision highp float; varying vec2 v; uniform float uT, uS, uA, uI, uL;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
-float fbm(vec2 p){ float a = .5, s = 0.; for(int i=0;i<5;i++){ s += a*n(p); p = p*2.03 + 7.1; a *= .5; } return s; }
+float fbm(vec2 p){ float a = .5, s = 0.; for(int i=0;i<4;i++){ s += a*n(p); p = p*2.03 + 7.1; a *= .5; } return s; }
 void main(){ vec2 p = v; p.x *= uA; float t = uT*.045;
   vec2 q = vec2(fbm(p*1.6 + t), fbm(p*1.6 - t + 3.7)); float f = fbm(p*1.3 + q*1.7 + vec2(0., uS*.6));
   float m = smoothstep(.44, 0., abs(v.y - .58 - uS*.3 + (f-.5)*.34)) * (.35 + .75*f) * smoothstep(0., .5, 1.-abs(v.x-.5)*1.5);
@@ -85,10 +94,12 @@ function startGradient(canvas: HTMLCanvasElement, hero: HTMLElement, reduce: boo
   const uI = gl.getUniformLocation(prog, "uI");
   const uL = gl.getUniformLocation(prog, "uL");
 
-  // The gradient is soft, so one device pixel per CSS pixel is plenty.
+  // The gradient is soft and blurry, so it renders at a third of the CSS
+  // size and the browser scales it up: ~9x fewer pixels to shade.
+  const SCALE = 0.34;
   const size = () => {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    const w = Math.max(1, Math.round(canvas.clientWidth * SCALE));
+    const h = Math.max(1, Math.round(canvas.clientHeight * SCALE));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -114,6 +125,8 @@ function startGradient(canvas: HTMLCanvasElement, hero: HTMLElement, reduce: boo
       last = now;
       return;
     }
+    // 30fps is plenty for a slow drift and halves the work.
+    if (now - last < 32) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (intro < 1) intro = Math.min(1, intro + dt / 1.9);
@@ -169,16 +182,34 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
     fitWord();
     window.addEventListener("resize", fitWord);
     let stop: (() => void) | null = null;
-    if (canvasRef.current && heroRef.current) stop = startGradient(canvasRef.current, heroRef.current, reduce);
-    if (!stop) setNoGl(true);
+    let dead = false;
+    // Show the type first; start the gradient once the browser is idle, so
+    // it never competes with the first paint.
+    const startGl = () => {
+      if (dead) return;
+      if (canvasRef.current && heroRef.current) stop = startGradient(canvasRef.current, heroRef.current, reduce);
+      if (!stop) setNoGl(true);
+    };
+    const idle = "requestIdleCallback" in window;
+    const glTimer = idle ? window.requestIdleCallback(startGl, { timeout: 1200 }) : window.setTimeout(startGl, 300);
+    let shown = false;
     const go = () => {
       fitWord();
+      if (shown) return;
+      shown = true;
       requestAnimationFrame(() => setReady(true));
     };
-    if (document.fonts?.ready) document.fonts.ready.then(go);
-    else go();
+    // The wordmark's font is preloaded, so this is normally instant; never
+    // hold the intro for more than a moment on a slow connection.
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(go);
+      window.setTimeout(go, 700);
+    } else go();
     return () => {
+      dead = true;
       window.removeEventListener("resize", fitWord);
+      if (idle) window.cancelIdleCallback(glTimer);
+      else window.clearTimeout(glTimer);
       stop?.();
     };
   }, [fitWord]);
@@ -222,7 +253,7 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
   return (
     <section
       ref={heroRef}
-      className={`hh ${serif.variable} ${instrumentSerifRoman.variable} ${ready ? "ready" : ""} ${noGl ? "no-gl" : ""}`}
+      className={`hh ${serif.variable} ${instrumentSerifRoman.variable} ${wordmarkFont.variable} ${ready ? "ready" : ""} ${noGl ? "no-gl" : ""}`}
       aria-label="Introduction"
     >
       <div className="hh-fallback" aria-hidden="true" />

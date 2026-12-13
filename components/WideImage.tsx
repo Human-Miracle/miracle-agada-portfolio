@@ -64,7 +64,7 @@ export default function WideImage({
             onClick={() => setOpen(false)}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={caption || ""} className="block max-w-none m-auto" />
+            <img src={src} alt={caption || ""} className="block max-w-none m-auto" loading="lazy" decoding="async" />
             <button
               type="button"
               onClick={() => setOpen(false)}

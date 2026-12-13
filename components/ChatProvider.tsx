@@ -3,9 +3,13 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import projectsData from "@/data/projects.json";
-import ChatPanel from "./ChatPanel";
-import SelectionAsk from "./SelectionAsk";
+import dynamic from "next/dynamic";
 import { CHAT_ENABLED } from "@/lib/features";
+
+// Loaded only when the chat is switched on, so it (and its animation
+// library) stays out of every page's JavaScript while it's hidden.
+const ChatPanel = dynamic(() => import("./ChatPanel"), { ssr: false });
+const SelectionAsk = dynamic(() => import("./SelectionAsk"), { ssr: false });
 
 export type PageContext = {
   page: "home" | "about" | "fun" | "project";

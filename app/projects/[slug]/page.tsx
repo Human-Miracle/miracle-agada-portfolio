@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: Params) {
         <ProjectSidebar
           sections={sections.map((s) => ({ id: s.id, title: s.title }))}
         />
-        <ProjectContent project={project} />
+        <ProjectContent project={project} sections={sections} />
         {/* Occupies the grid's third column on desktop; becomes bottom spacing
             once the grid collapses to one column. */}
         <div className="p-6 py-12 pointer-events-none" aria-hidden="true" />

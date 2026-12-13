@@ -66,7 +66,7 @@ export default function TarotCard({ project, index }: { project: Project; index:
           alt=""
           width={800}
           height={800}
-          sizes="(min-width: 1100px) 30vw, (min-width: 640px) 46vw, 90vw"
+          sizes="(min-width: 1100px) 27vw, (min-width: 640px) 41vw, 80vw"
         />
       </div>
       <p className="tc-line">{project.heading}</p>

@@ -15,8 +15,12 @@ export const geistMono = Geist_Mono({
 // ships with the site rather than coming from a CDN.
 // The family has no italic, so `font-style: italic` on a heading would be
 // synthesised by the browser — see globals.css.
+// Not preloaded: five weights on every page cost ~250KB before first paint.
+// They load as soon as the CSS asks for them; the home wordmark preloads its
+// own Black weight (components/HomeHero.tsx).
 export const pasticheGrotesque = localFont({
   variable: "--font-pastiche-grotesque",
+  preload: false,
   src: [
     { path: "../public/fonts/PasticheGrotesque-Regular.woff2", weight: "400", style: "normal" },
     { path: "../public/fonts/PasticheGrotesque-Medium.woff2", weight: "500", style: "normal" },

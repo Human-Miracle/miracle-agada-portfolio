@@ -1,38 +1,23 @@
 "use client";
 
-import * as motion from "motion/react-client";
 import Image from "next/image";
 import ProjectMedia from "./ProjectMedia";
 import ProjectSections from "./ProjectSections";
 import type { Project } from "@/lib/projects";
+import type { ProjectSection } from "@/lib/projectSections";
 
-export default function ProjectContent({ project }: { project: Project }) {
+export default function ProjectContent({ project, sections }: { project: Project; sections: ProjectSection[] }) {
   return (
     <div className="w-fill md:max-w-3xl lg:max-w-4xl py-12 flex flex-col gap-12 md:gap-24">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        className="flex flex-col gap-8"
-      >
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="flex flex-col gap-4"
-        >
+      <div className="fade-in flex flex-col gap-8">
+        <div className="fade-in flex flex-col gap-4">
           <h4>
             {project.title} • {project.tag}
           </h4>
           <h1>{project.heading}</h1>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
-          className="w-full aspect-[16/9] border-1 border-foreground/10"
-        >
+        <div className="fade-in w-full aspect-[16/9] border-1 border-foreground/10" style={{ animationDelay: "0.1s" }}>
           {project.cover ? (
             <Image
               src={project.cover}
@@ -46,14 +31,9 @@ export default function ProjectContent({ project }: { project: Project }) {
           ) : (
             <ProjectMedia project={project} />
           )}
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, ease: "easeOut", delay: 0.2 }}
-          className="flex flex-col md:flex-row gap-6 md:gap-12"
-        >
+        <div className="fade-in flex flex-col md:flex-row gap-6 md:gap-12" style={{ animationDelay: "0.2s" }}>
           <div className="flex w-full flex-col gap-2">
             <h4 className="!opacity-100">Role</h4>
             <p>{project.role}</p>
@@ -78,16 +58,12 @@ export default function ProjectContent({ project }: { project: Project }) {
               ))}
             </div>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.4, ease: "easeOut", delay: 0.3 }}
-      >
-        <ProjectSections project={project.slug} />
-      </motion.div>
+      <div className="fade-in" style={{ animationDelay: "0.3s" }}>
+        <ProjectSections sections={sections} />
+      </div>
     </div>
   );
 }

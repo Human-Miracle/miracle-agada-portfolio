@@ -14,4 +14,5 @@ export const instrumentSerifRoman = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: "normal",
+  preload: false,
 });

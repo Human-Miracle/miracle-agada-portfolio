@@ -292,3 +292,9 @@ section {
     max-width: 1180px;
   }
 }
+
+/* Page fade-in in CSS, so content paints with the HTML instead of waiting
+   for JavaScript to load. */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in 0.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }

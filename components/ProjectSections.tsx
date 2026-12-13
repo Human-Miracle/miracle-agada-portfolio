@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo } from "react";
 import { ProjectMediaBlock, MediaSlot } from "./ProjectMediaBlock";
 import FlowPlayer from "./FlowPlayer";
 import WideImage from "./WideImage";
@@ -22,7 +21,7 @@ import {
 import UssdPhone from "./UssdPhone";
 import { Allocation, Compare, Converter, Illustrations, PhoneFlow, ProductGrid } from "./VantarBlocks";
 import { LegacyFig, Rich } from "./LegacyBlocks";
-import { getSections, type ContentBlock } from "@/lib/projectSections";
+import type { ContentBlock, ProjectSection } from "@/lib/projectSections";
 
 function renderBlock(block: ContentBlock, key: number) {
   switch (block.type) {
@@ -338,8 +337,9 @@ function renderBlock(block: ContentBlock, key: number) {
   }
 }
 
-export default function ProjectSections({ project }: { project: string }) {
-  const sections = useMemo(() => getSections(project), [project]);
+// Sections arrive as a prop from the server page, so each case study ships
+// only its own content instead of the whole projectSections.json.
+export default function ProjectSections({ sections }: { sections: ProjectSection[] }) {
 
   return (
     <div className="flex flex-col gap-12">

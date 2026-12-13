@@ -44,12 +44,12 @@ export default function Connect() {
           <div className="cn-badge">
             <div className="cn-hex">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/connect/stars.svg" alt="" width={64} height={18} />
+              <img src="/connect/stars.svg" alt="" width={64} height={18} loading="lazy" />
               <p className="cn-top">TOP 3% TALENT</p>
               <span className="cn-rule" aria-hidden="true" />
               <span className="cn-by">Vetted by</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/connect/toptal.svg" alt="Toptal" width={100} height={28} />
+              <img src="/connect/toptal.svg" alt="Toptal" width={100} height={28} loading="lazy" />
               <a className="cn-hire" href={TOPTAL} target="_blank" rel="noopener noreferrer">
                 Hire me
               </a>

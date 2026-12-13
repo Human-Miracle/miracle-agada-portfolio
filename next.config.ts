@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
         value: "public, max-age=604800, stale-while-revalidate=2592000",
       },
     ];
-    return ["/projects/:path*", "/fun/:path*", "/about/:path*", "/fonts/:path*"].map(
+    return ["/projects/:path*", "/fun/:path*", "/about/:path*", "/fonts/:path*", "/cards/:path*", "/connect/:path*"].map(
       (source) => ({ source, headers: cache }),
     );
   },

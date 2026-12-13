@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import * as motion from "motion/react-client";
 import { ArrowUpRight, Plus } from "lucide-react";
 import SparkleIcon from "./SparkleIcon";
 import GetInTouch, { LocalClock } from "./GetInTouch";
@@ -169,11 +168,8 @@ export default function Navbar() {
           rather than the viewport. With the chat panel docked, that column is
           384px narrower than the window, and viewport breakpoints kept the
           full nav on well past the point where it still fit. */}
-      <motion.div
+      <div
         ref={barRef}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
         className={`@container sticky top-0 flex justify-center px-6 max-[359px]:px-4 md:px-12 py-3 z-50 bg-background border-b border-foreground/10 lg:h-16 items-center min-h-[32px] transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${navHidden ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="max-w-[1800px] w-full flex items-center relative">
@@ -246,7 +242,7 @@ export default function Navbar() {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* The floating chat button opens MiracLLM on every screen size. It
           lives outside the container above because `container-type` makes an

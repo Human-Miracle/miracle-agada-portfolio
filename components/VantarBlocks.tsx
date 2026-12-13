@@ -129,7 +129,7 @@ export function PhoneFlow({
               <div key={s.src + k} className={`vb-pf-shot ${k === i ? "on" : ""} ${s.tall ? "tall" : ""}`}>
                 {near && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={s.src} alt={k === i ? `${label}: ${s.title}` : ""} draggable={false} />
+                  <img src={s.src} alt={k === i ? `${label}: ${s.title}` : ""} draggable={false} loading="lazy" decoding="async" />
                 )}
               </div>
             );

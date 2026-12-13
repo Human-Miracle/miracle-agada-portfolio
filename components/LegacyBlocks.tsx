@@ -1037,7 +1037,7 @@ export function Deck({ n, title, foot, slides }: { n?: string; title?: string; f
               aria-label={`Slide ${k + 1}: ${s.title}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.src} alt="" loading="lazy" decoding="async" />
+              <img src={s.src.replace("/deck/", "/deck/t/")} alt="" loading="lazy" decoding="async" />
             </button>
           ))}
         </div>

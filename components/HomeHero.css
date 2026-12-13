@@ -213,7 +213,7 @@
   /* Pull the glyph box's bottom padding back so the letters sit ~40px off
      the bottom edge. */
   margin-bottom: calc(40px - 0.14em);
-  font-family: var(--hh-display);
+  font-family: var(--font-hh-word), var(--hh-display);
   font-weight: 900;
   font-size: 22vw;
   line-height: 0.8;
