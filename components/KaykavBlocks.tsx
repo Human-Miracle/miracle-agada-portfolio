@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import { Rich } from "./LegacyBlocks";
+import { Rich } from "./Rich";
 import "./KaykavBlocks.css";
 
 /*

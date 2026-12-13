@@ -1,9 +1,8 @@
 "use client";
 
 import { ProjectMediaBlock, MediaSlot } from "./ProjectMediaBlock";
-import FlowPlayer from "./FlowPlayer";
+import dynamic from "next/dynamic";
 import WideImage from "./WideImage";
-import ScreenFlow from "./ScreenFlow";
 import {
   Checklist,
   Gallery,
@@ -18,10 +17,22 @@ import {
   type CardItem,
   type Stat,
 } from "./CaseBlocks";
-import UssdPhone from "./UssdPhone";
-import { Allocation, Compare, Converter, Illustrations, PhoneFlow, ProductGrid } from "./VantarBlocks";
-import { LegacyFig, Rich } from "./LegacyBlocks";
-import KaykavBlock from "./KaykavBlocks";
+import { Rich } from "./Rich";
+
+/* Blocks that belong to one case study load only on that case study's page,
+   so no page downloads another project's code and styles. They still render
+   on the server, so the HTML is complete before any of this arrives. */
+const FlowPlayer = dynamic(() => import("./FlowPlayer"));
+const ScreenFlow = dynamic(() => import("./ScreenFlow"));
+const UssdPhone = dynamic(() => import("./UssdPhone"));
+const Allocation = dynamic(() => import("./VantarBlocks").then((m) => m.Allocation));
+const Compare = dynamic(() => import("./VantarBlocks").then((m) => m.Compare));
+const Converter = dynamic(() => import("./VantarBlocks").then((m) => m.Converter));
+const Illustrations = dynamic(() => import("./VantarBlocks").then((m) => m.Illustrations));
+const PhoneFlow = dynamic(() => import("./VantarBlocks").then((m) => m.PhoneFlow));
+const ProductGrid = dynamic(() => import("./VantarBlocks").then((m) => m.ProductGrid));
+const LegacyFig = dynamic(() => import("./LegacyBlocks").then((m) => m.LegacyFig));
+const KaykavBlock = dynamic(() => import("./KaykavBlocks"));
 import type { ContentBlock, ProjectSection } from "@/lib/projectSections";
 
 function renderBlock(block: ContentBlock, key: number) {

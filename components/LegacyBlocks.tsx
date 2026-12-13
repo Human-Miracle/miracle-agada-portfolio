@@ -4,6 +4,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type React
 import { instrumentSerif } from "@/lib/serifFont";
 import "./LegacyBlocks.css";
 import { Illustrated } from "./LegacyArt";
+import { Rich } from "./Rich";
 
 /* Legacy case-study figures. Every figure sits in the same numbered frame
    ("FIG. 03 — …") and only animates while it is on screen. */
@@ -48,20 +49,7 @@ function useTicker(n: number, ms: number, run: boolean) {
   return [i, setI] as const;
 }
 
-/** Inline **bold**, *italic* and `code`. */
-export function Rich({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
-  return (
-    <>
-      {parts.map((p, k) => {
-        if (p.startsWith("**") && p.endsWith("**")) return <strong key={k}>{p.slice(2, -2)}</strong>;
-        if (p.startsWith("`") && p.endsWith("`")) return <code key={k}>{p.slice(1, -1)}</code>;
-        if (p.length > 2 && p.startsWith("*") && p.endsWith("*")) return <em key={k}>{p.slice(1, -1)}</em>;
-        return <Fragment key={k}>{p}</Fragment>;
-      })}
-    </>
-  );
-}
+export { Rich };
 
 function Frame({
   n,
