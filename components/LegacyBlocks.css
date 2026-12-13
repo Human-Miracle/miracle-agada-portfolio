@@ -496,6 +496,7 @@
   padding: clamp(12px, 2vw, 22px);
   background: #ebe2d4;
   border-right: 1px solid var(--lg-line);
+  overflow: hidden;
 }
 .la-card:nth-child(even) .la-art { order: 2; border-right: 0; border-left: 1px solid var(--lg-line); }
 .la-svg { display: block; width: 100%; height: auto; max-height: 320px; overflow: visible; }

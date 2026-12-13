@@ -76,7 +76,7 @@ function Mic({ ids, on }: { ids: Ids; on: boolean }) {
 function Agents({ ids, on }: { ids: Ids; on: boolean }) {
   return (
     <>
-      <Fan x={120} y={190} r={110} from={-160} to={-20} n={12} />
+      <Fan x={120} y={180} r={92} from={-160} to={-20} n={12} />
       <Scrap ids={ids} x={12} y={40} w={78} h={92} seed={21}>
         <Mono x={51} y={56} size={7} anchor="middle">
           PLANNER
@@ -152,7 +152,7 @@ function Phone({ ids, on }: { ids: Ids; on: boolean }) {
 function PenToCode({ ids, on }: { ids: Ids; on: boolean }) {
   return (
     <>
-      <Fan x={0} y={0} r={110} from={0} to={90} n={8} />
+      <Fan x={0} y={0} r={84} from={0} to={90} n={8} />
       <Scrap ids={ids} x={30} y={40} w={180} h={108} seed={31} tone="none">
         <path
           className={`sa-draw ${on ? "run" : ""}`}
@@ -197,7 +197,7 @@ function Plates({ ids, on }: { ids: Ids; on: boolean }) {
   ];
   return (
     <>
-      <Fan x={120} y={100} r={130} from={190} to={350} n={12} />
+      <Fan x={120} y={150} r={112} from={195} to={345} n={12} />
       {PLATES.map((p, k) => {
         const [x, y, r] = spread[k];
         return (

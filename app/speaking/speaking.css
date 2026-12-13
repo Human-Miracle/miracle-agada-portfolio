@@ -89,7 +89,7 @@
 .sp-topic::before, .sp-topic::after { content: ""; position: absolute; width: 6px; height: 6px; background: var(--primary); }
 .sp-topic::before { top: -4px; left: -4px; }
 .sp-topic::after { bottom: -4px; right: -4px; }
-.sp-art { background: var(--cream); padding: 10px; margin-bottom: 18px; }
+.sp-art { background: var(--cream); padding: 10px; margin-bottom: 18px; overflow: hidden; }
 .sp-art .sa-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .sp-num { font-family: var(--font-geist-mono), ui-monospace, monospace !important; font-size: 11px !important; letter-spacing: 0.14em; color: var(--primary) !important; margin: 0 4px 8px !important; }
 .sp-topic .sp-h3, .sp-topic .sp-body { margin-left: 4px !important; margin-right: 4px !important; }
