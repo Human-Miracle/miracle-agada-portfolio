@@ -56,20 +56,21 @@
       "image": "/projects/kaykav.png",
       "gif": "/projects/kaykav.gif",
       "slug": "kaykav",
-      "role": "Product Designer & Build Director",
-      "timeline": "July - October 2026",
+      "role": "Product design and build direction",
+      "timeline": "July to October 2026, live since August",
       "team": [
         "2 Founders & Tutors",
         "1 AI Coding Agent"
       ],
       "skills": [
-        "Product Design",
-        "Design Systems",
-        "AI-Directed Engineering"
+        "Product design",
+        "EdTech",
+        "Built with AI"
       ],
       "clickable": true,
       "cursor": "case-study",
-      "linkType": "internal"
+      "linkType": "internal",
+      "cover": "/kk/img/shot-home.webp"
     },
     {
       "heading": "A mobile wallet connecting the banked and the unbanked",

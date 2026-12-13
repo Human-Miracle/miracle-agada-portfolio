@@ -39,7 +39,8 @@ export type ContentBlock = {
     | "compare"
     | "products"
     | "illustrations"
-    | "fig";
+    | "fig"
+    | "kk";
   content: string | string[];
   caption?: string | string[];
   subcaption?: string | string[];
@@ -78,6 +79,8 @@ export type ContentBlock = {
   after?: string;
   products?: Product[];
   illos?: Illo[];
+  /** For "kk" blocks: a KayKav case-study piece (plates, live screens, demos). */
+  kk?: import("@/components/KaykavBlocks").KkBlock;
   /** For "fig" blocks: a numbered Legacy figure and its own fields. */
   fig?: FigBlock;
   /** For "cards" blocks. */

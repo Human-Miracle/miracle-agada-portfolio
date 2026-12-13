@@ -21,6 +21,7 @@ import {
 import UssdPhone from "./UssdPhone";
 import { Allocation, Compare, Converter, Illustrations, PhoneFlow, ProductGrid } from "./VantarBlocks";
 import { LegacyFig, Rich } from "./LegacyBlocks";
+import KaykavBlock from "./KaykavBlocks";
 import type { ContentBlock, ProjectSection } from "@/lib/projectSections";
 
 function renderBlock(block: ContentBlock, key: number) {
@@ -321,6 +322,9 @@ function renderBlock(block: ContentBlock, key: number) {
 
     case "fig":
       return block.fig ? <LegacyFig key={key} fig={block.fig} /> : null;
+
+    case "kk":
+      return block.kk ? <KaykavBlock key={key} b={block.kk} /> : null;
 
     case "illustrations":
       return (
