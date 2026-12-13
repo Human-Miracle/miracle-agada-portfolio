@@ -139,12 +139,13 @@
 .hh .hh-list li.on .k { color: var(--primary); }
 .hh .hh-list li.on .hh-row { color: #fff !important; }
 
-/* Experience reads as one line: YEAR  COMPANY (Role), the role in the
-   serif italic, sentence case, in the same grey. */
-.hh .hh-exp .hh-row { grid-template-columns: 44px auto; }
-.hh .hh-exp .hh-row b { padding-right: 0; }
+/* Both lists read as one line: YEAR  COMPANY (Role) and [01]  CASE
+   (Shipped 2026), the bracket in the serif italic, sentence case, in the
+   same grey. */
+.hh .hh-list .hh-row { grid-template-columns: 44px auto; }
+.hh .hh-list .hh-row b { padding-right: 0; }
 .hh .hh-row em.hh-paren {
-  margin-left: 4px;
+  margin-left: 10px;
   font-family: var(--hh-serif);
   font-style: italic;
   font-weight: 400;

@@ -23,6 +23,16 @@ const sentence = (t: string) =>
     .map((w, i) => (/^[A-Z]{2,}[,.]?$/.test(w) ? w : i ? w.toLowerCase() : w))
     .join(" ");
 
+/** Launch year per case, shown as "(Shipped YEAR)" in the Selected work list. */
+const SHIPPED: Record<string, string> = {
+  vantar: "2026",
+  kaykav: "2026",
+  govapay: "2024",
+  bloc: "2022/2023",
+  legacy: "2026",
+  clafiya: "2021",
+};
+
 const WORD = "miracle";
 
 /* Slow slate-blue gradient: ink → deep slate → steel blue → ice, drifting
@@ -273,8 +283,12 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
               const inner = (
                 <>
                   <span className="k">[{pad(i + 1)}]</span>
-                  <b>{x.title}</b>
-                  <em>{x.tag}</em>
+                  <b>
+                    {x.title}{" "}
+                    <em className="hh-paren">
+                      ({SHIPPED[x.slug] ? `Shipped ${SHIPPED[x.slug]}` : "Shipped"})
+                    </em>
+                  </b>
                 </>
               );
               return (
