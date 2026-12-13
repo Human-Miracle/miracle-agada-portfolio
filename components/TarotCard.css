@@ -1,0 +1,114 @@
+/* Tarot-style project cards: the minimal deck's cream card, ruled ink
+   frame and serif capitals, with a per-project tint in the art window. */
+.tc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2.2vw, 32px);
+  max-width: 1500px;
+  margin: 0 auto;
+}
+@media (min-width: 640px) { .tc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .tc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.tc {
+  --tc-ink: #1b1915;
+  --tc-paper: #f6f1e8;
+  --tc-rule: 1.25px solid var(--tc-ink);
+  display: block;
+  padding: clamp(12px, 1.2vw, 16px);
+  border-radius: 22px;
+  background: var(--tc-paper);
+  color: var(--tc-ink) !important;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 18px 40px -24px rgb(0 0 0 / 0.55);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s;
+}
+.tc:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 30px 60px -28px rgb(0 0 0 / 0.6); }
+.tc:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+
+.tc-frame {
+  display: grid;
+  border: var(--tc-rule);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tc-top,
+.tc-foot {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 58px;
+  align-items: stretch;
+}
+.tc-top { border-bottom: var(--tc-rule); min-height: 54px; }
+.tc-top > *, .tc-foot > * { display: flex; align-items: center; justify-content: center; }
+.tc-top > :nth-child(2), .tc-foot > :nth-child(2) { border-left: var(--tc-rule); border-right: var(--tc-rule); }
+
+.tc .tc-num,
+.tc .tc-name {
+  font-family: var(--font-hh-serif), "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--tc-ink);
+}
+.tc .tc-num { font-size: 22px; }
+.tc .tc-name {
+  padding: 0 10px;
+  font-size: clamp(20px, 1.9vw, 26px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tc-star { color: var(--tc-ink); }
+
+.tc-art {
+  position: relative;
+  margin: 12px;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+.tc-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6%;
+  mix-blend-mode: multiply;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tc:hover .tc-art img { transform: rotate(-3deg) scale(1.04); }
+
+.tc .tc-line {
+  margin: 0 !important;
+  padding: 4px 18px 16px;
+  font-family: var(--font-hh-serif), "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(19px, 1.6vw, 23px) !important;
+  line-height: 1.15 !important;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--tc-ink) !important;
+}
+
+.tc-foot { border-top: var(--tc-rule); min-height: 64px; }
+.tc .tc-kw {
+  justify-content: flex-start;
+  padding: 10px 12px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--tc-ink);
+}
+.tc .tc-kw-r { justify-content: flex-end; text-align: right; }
+.tc-foot { grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); }
+.tc-sun { color: var(--tc-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tc, .tc-art img { transition: none; }
+  .tc:hover { transform: none; }
+  .tc:hover .tc-art img { transform: none; }
+}
