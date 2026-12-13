@@ -11,13 +11,13 @@ const COLUMNS: { title: string; items: Item[] }[] = [
     title: "WORK/",
     items: [
       { label: "Case studies", href: "/#work" },
-      { label: "Method", href: "/about#method" },
+      { label: "Method", href: "/speaking#method" },
     ],
   },
   {
     title: "TEACHING/",
     items: [
-      { label: "Method", href: "/about#teaching" },
+      { label: "Speaking", href: "/speaking" },
       { label: "Join Cohort", href: JOIN_COHORT },
       { label: "Partner", href: PARTNER },
     ],

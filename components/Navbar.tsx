@@ -11,13 +11,12 @@ import { useChatContext } from "./ChatProvider";
 import { CHAT_ENABLED } from "@/lib/features";
 
 /**
- * Nav destinations. Speaking has no page of its own yet, so it points at the
- * Connect section that already carries that tile. Courses leaves the site for
- * KayKav Academy, where the courses are sold.
+ * Nav destinations. Courses leaves the site for KayKav Academy, where the
+ * courses are sold.
  */
 const NAV_ITEMS: { label: string; href: string; external?: boolean }[] = [
   { label: "Work", href: "/" },
-  { label: "Speaking", href: "/#connect" },
+  { label: "Speaking", href: "/speaking" },
   { label: "About", href: "/about" },
   { label: "Courses", href: "https://learn.kaykav.academy/", external: true },
 ];
