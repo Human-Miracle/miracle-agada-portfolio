@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
+import "./TarotCard.css";
 
 /**
  * A project as a tarot-style card: a cream card with thin ink rules, a
  * roman numeral, the name in serif capitals, a tinted window holding the
- * project's engraved-paper illustration, the one-line pitch, and two pairs
+ * project's halftone collage illustration, the one-line pitch, and two pairs
  * of keywords either side of a small sun.
  */
 type Face = { tint: string; left: [string, string]; right: [string, string] };
@@ -62,8 +63,8 @@ export default function TarotCard({ project, index }: { project: Project; index:
         <Image
           src={`/cards/${project.slug}.webp`}
           alt=""
-          width={900}
-          height={900}
+          width={800}
+          height={800}
           sizes="(min-width: 1100px) 30vw, (min-width: 640px) 46vw, 90vw"
         />
       </div>

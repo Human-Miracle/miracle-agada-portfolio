@@ -12,9 +12,11 @@
 
 .tc {
   --tc-ink: #1b1915;
+  display: flex !important;
+  flex-direction: column;
+  height: 100%;
   --tc-paper: #f6f1e8;
   --tc-rule: 1.25px solid var(--tc-ink);
-  display: block;
   padding: clamp(12px, 1.2vw, 16px);
   border-radius: 22px;
   background: var(--tc-paper);
@@ -26,7 +28,9 @@
 .tc:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 
 .tc-frame {
+  flex: 1;
   display: grid;
+  grid-template-rows: auto auto 1fr auto;
   border: var(--tc-rule);
   border-radius: 12px;
   overflow: hidden;
@@ -74,7 +78,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 6%;
+  padding: 3%;
   mix-blend-mode: multiply;
   transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -90,6 +94,7 @@
   text-align: center;
   text-wrap: balance;
   color: var(--tc-ink) !important;
+  align-self: center;
 }
 
 .tc-foot { border-top: var(--tc-rule); min-height: 64px; }
