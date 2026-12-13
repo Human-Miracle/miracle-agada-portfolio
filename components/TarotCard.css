@@ -72,6 +72,7 @@
   aspect-ratio: 1 / 1;
   border-radius: 10px;
   overflow: hidden;
+  background: var(--tc-tint, #e8e2d8);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
 }
 .tc-art img {
@@ -111,6 +112,36 @@
 .tc .tc-kw-r { justify-content: flex-end; text-align: right; }
 .tc-foot { grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); }
 .tc-sun { color: var(--tc-ink); }
+
+/* Dark mode: the same card printed on ink. Cream rules and type, the
+   project's tint carried into the numeral, sparkle and sun, and the art
+   kept on its tinted paper plate, dimmed slightly so it doesn't glare. */
+html:not([data-theme="light"]) .tc {
+  --tc-ink: #ece4d6;
+  --tc-paper: #131921;
+  --tc-rule: 1px solid rgb(236 228 214 / 0.22);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.045), transparent 60%),
+    var(--tc-paper);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 24px 50px -28px rgb(0 0 0 / 0.9);
+}
+html:not([data-theme="light"]) .tc:hover {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--tc-tint) 35%, transparent),
+    0 34px 70px -30px rgb(0 0 0 / 0.95),
+    0 0 60px -30px color-mix(in srgb, var(--tc-tint) 45%, transparent);
+}
+html:not([data-theme="light"]) .tc .tc-num,
+html:not([data-theme="light"]) .tc-star,
+html:not([data-theme="light"]) .tc-sun { color: var(--tc-tint); }
+html:not([data-theme="light"]) .tc .tc-line { color: rgb(236 228 214 / 0.9) !important; }
+html:not([data-theme="light"]) .tc .tc-kw { color: rgb(236 228 214 / 0.6); }
+html:not([data-theme="light"]) .tc-art {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  filter: brightness(0.93) contrast(1.04);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .tc, .tc-art img { transition: none; }

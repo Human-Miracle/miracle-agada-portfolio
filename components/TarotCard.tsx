@@ -1,3 +1,4 @@
+import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
@@ -59,7 +60,7 @@ export default function TarotCard({ project, index }: { project: Project; index:
           <Sparkle />
         </span>
       </div>
-      <div className="tc-art" style={{ background: face.tint }}>
+      <div className="tc-art">
         <Image
           src={`/cards/${project.slug}.webp`}
           alt=""
@@ -89,6 +90,7 @@ export default function TarotCard({ project, index }: { project: Project; index:
 
   const common = {
     className: "tc",
+    style: { "--tc-tint": face.tint } as React.CSSProperties,
     "data-cursor": project.cursor,
     "aria-label": `${project.title}: ${project.heading}`,
   };
