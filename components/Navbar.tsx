@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import * as motion from "motion/react-client";
 import { ArrowUpRight, Plus } from "lucide-react";
 import SparkleIcon from "./SparkleIcon";
-import ThemeToggle from "./ThemeToggle";
+import GetInTouch, { LocalClock } from "./GetInTouch";
 import { useChatContext } from "./ChatProvider";
 import { CHAT_ENABLED } from "@/lib/features";
 
@@ -205,14 +205,15 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* The light / dark switch took the MiracLLM pill's place; the chat
-              still opens from the floating button. */}
-          <div className="hidden @min-[820px]:flex flex-1 justify-end items-center">
-            <ThemeToggle />
+          {/* The site stays dark: a local clock and a "Get in touch" button sit
+              where the light / dark switch was. */}
+          <div className="hidden @min-[820px]:flex flex-1 justify-end items-center gap-6">
+            <LocalClock className="hidden @min-[1100px]:inline-flex" />
+            <GetInTouch />
           </div>
 
           <div className="@min-[820px]:hidden flex flex-1 justify-end gap-3 @min-[300px]:gap-4 items-center pl-3">
-            <ThemeToggle />
+            <GetInTouch compact className="max-[374px]:hidden" />
             <div ref={buttonRef}>
               <MenuIcon isOpen={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />
             </div>
@@ -240,6 +241,9 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
               />
             ))}
+            <div className="min-[375px]:hidden pt-1" onClick={() => setMenuOpen(false)}>
+              <GetInTouch compact />
+            </div>
           </div>
         </div>
       </motion.div>
