@@ -7,3 +7,11 @@ export const instrumentSerif = Instrument_Serif({
   weight: "400",
   style: "italic",
 });
+
+/** Instrument Serif upright: the bracketed text in the hero's lists. */
+export const instrumentSerifRoman = Instrument_Serif({
+  variable: "--font-hh-serif-roman",
+  subsets: ["latin"],
+  weight: "400",
+  style: "normal",
+});

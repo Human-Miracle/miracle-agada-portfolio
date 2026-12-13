@@ -140,14 +140,14 @@
 .hh .hh-list li.on .hh-row { color: #fff !important; }
 
 /* Both lists read as one line: YEAR  COMPANY (Role) and [01]  CASE
-   (Shipped 2026), the bracket in the serif italic, sentence case, in the
+   (Shipped 2026), the bracket in the upright serif, sentence case, in the
    same grey. */
 .hh .hh-list .hh-row { grid-template-columns: 44px auto; }
 .hh .hh-list .hh-row b { padding-right: 0; }
 .hh .hh-row em.hh-paren {
   margin-left: 10px;
-  font-family: var(--hh-serif);
-  font-style: italic;
+  font-family: var(--font-hh-serif-roman), "Instrument Serif", Georgia, serif;
+  font-style: normal;
   font-weight: 400;
   font-size: 1.3em;
   line-height: 1;

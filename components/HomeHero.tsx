@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { instrumentSerif } from "@/lib/serifFont";
+import { instrumentSerif, instrumentSerifRoman } from "@/lib/serifFont";
 import type { Project } from "@/lib/projects";
 import "./HomeHero.css";
 
@@ -215,7 +215,7 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
   return (
     <section
       ref={heroRef}
-      className={`hh ${serif.variable} ${ready ? "ready" : ""} ${noGl ? "no-gl" : ""}`}
+      className={`hh ${serif.variable} ${instrumentSerifRoman.variable} ${ready ? "ready" : ""} ${noGl ? "no-gl" : ""}`}
       aria-label="Introduction"
     >
       <div className="hh-fallback" aria-hidden="true" />
