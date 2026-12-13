@@ -32,7 +32,7 @@ function Mic({ ids, on }: { ids: Ids; on: boolean }) {
   return (
     <>
       <g className={`sa-spin ${on ? "run" : ""}`}>
-        <Fan x={160} y={118} r={150} from={0} to={360} n={28} />
+        <Fan x={160} y={118} r={114} from={0} to={360} n={28} />
       </g>
       <circle cx={160} cy={118} r={92} fill="#ebe2d4" />
       {[0, 1, 2].map((k) => (

@@ -183,15 +183,22 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
     window.addEventListener("resize", fitWord);
     let stop: (() => void) | null = null;
     let dead = false;
-    // Show the type first; start the gradient once the browser is idle, so
-    // it never competes with the first paint.
+    // Show the type first. The still gradient is painted by CSS; the moving
+    // one starts only after the page has loaded and the browser is idle, so
+    // compiling it never competes with loading or the first interactions.
     const startGl = () => {
       if (dead) return;
       if (canvasRef.current && heroRef.current) stop = startGradient(canvasRef.current, heroRef.current, reduce);
       if (!stop) setNoGl(true);
     };
     const idle = "requestIdleCallback" in window;
-    const glTimer = idle ? window.requestIdleCallback(startGl, { timeout: 1200 }) : window.setTimeout(startGl, 300);
+    let glTimer = 0;
+    const schedule = () => {
+      if (dead) return;
+      glTimer = idle ? window.requestIdleCallback(startGl, { timeout: 2500 }) : window.setTimeout(startGl, 600);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
     let shown = false;
     const go = () => {
       fitWord();
@@ -208,6 +215,7 @@ export default function HomeHero({ projects }: { projects: Project[] }) {
     return () => {
       dead = true;
       window.removeEventListener("resize", fitWord);
+      window.removeEventListener("load", schedule);
       if (idle) window.cancelIdleCallback(glTimer);
       else window.clearTimeout(glTimer);
       stop?.();

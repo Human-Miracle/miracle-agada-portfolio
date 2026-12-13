@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import LogoMark from "./LogoMark";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import SparkleIcon from "./SparkleIcon";
@@ -180,17 +180,7 @@ export default function Navbar() {
               href="/"
               className="flex items-center cursor-pointer !opacity-100 shrink-0"
             >
-              {/* Intrinsic size is the asset's own viewBox; the height
-                  utilities drive the rendered size and `w-auto` keeps the
-                  5.9:1 lockup ratio. */}
-              <Image
-                src="/logo.svg"
-                alt="Miracle Agada — Product Designer + Engineer"
-                width={1643}
-                height={278}
-                priority
-                className="logo-mark h-[26px] w-auto @min-[300px]:h-[30px] @min-[820px]:h-[34px]"
-              />
+              <LogoMark className="logo-mark block h-[26px] w-auto @min-[300px]:h-[30px] @min-[820px]:h-[34px]" />
             </Link>
           </div>
 

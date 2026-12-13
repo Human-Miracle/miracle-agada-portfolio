@@ -14,10 +14,11 @@ export const metadata: Metadata = {
 const INVITE = `mailto:${EMAIL}?subject=${encodeURIComponent("Speaking invitation")}`;
 
 const STATS = [
-  { n: "2,000+", l: "people trained through talks and workshops" },
-  { n: "76", l: "builders across two KayKav cohorts" },
-  { n: "12+", l: "products those builders shipped to live URLs" },
-  { n: "6+", l: "countries, across 3 continents" },
+  { n: "5,712+", l: "people trained through talks and workshops" },
+  { n: "150", l: "students across the KayKav cohorts" },
+  { n: "1,000+", l: "students learning to solve problems with AI" },
+  { n: "70+", l: "live products across the cohorts" },
+  { n: "7", l: "countries, across 3 continents" },
 ];
 
 const TOPICS = [
@@ -44,7 +45,7 @@ const TOPICS = [
 const STEPS = [
   { k: "Test", p: "StudioOS", body: "Built alone. The first run of the two-agent workflow, and where the method’s mistakes were made.", status: "Live, serving real families" },
   { k: "Confirm", p: "TailorTab", body: "Co-built with my co-founder Mudia on the same method, with StudioOS’s mistakes corrected before anyone was charged.", status: "Feature-complete and deployed" },
-  { k: "Teach", p: "KayKav", body: "The method became the curriculum. Two cohorts, 76 builders, 12+ products shipped to live URLs.", status: "Two cohorts run" },
+  { k: "Teach", p: "KayKav", body: "The method became the curriculum: 150 students across the cohorts, and 70+ live products they shipped.", status: "Cohorts running" },
 ];
 
 const PARTS = [
@@ -67,7 +68,7 @@ const GATES = [
 const APPEARANCES = [
   { where: "NAPS Career Summit 2026", what: "Panelist, Digital Health", when: "1 May 2026" },
   { where: "CoLab Innovation Hub, Kaduna", what: "Design thinking, UX and visual design training", when: "Workshop" },
-  { where: "KayKav Academy", what: "Cohort instruction: two cohorts, 76 builders", when: "Ongoing" },
+  { where: "KayKav Academy", what: "Cohort instruction: 150 students across the cohorts", when: "Ongoing" },
 ];
 
 export default function SpeakingPage() {
