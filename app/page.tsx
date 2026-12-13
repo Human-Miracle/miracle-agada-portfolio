@@ -8,10 +8,10 @@ import { bySlugs } from "@/lib/projects";
 
 const SINGLE_COLUMN = [
   "vantar",
-  "kaykav",
-  "govapay",
-  "bloc",
   "legacy",
+  "govapay",
+  "kaykav",
+  "bloc",
   "clafiya",
 ];
 
