@@ -544,64 +544,7 @@
               "n": "1,443",
               "p": "at the last recorded run, across 203 commits from July to October 2026."
             },
-            "facts": [
-              [
-                "Role",
-                "Product design and build direction"
-              ],
-              [
-                "Team",
-                "Two founders and tutors, with an AI coding agent"
-              ],
-              [
-                "Timeline",
-                "July to October 2026"
-              ],
-              [
-                "Stack",
-                "Next.js, Supabase, Paystack"
-              ]
-            ],
-            "tags": [
-              "Product design",
-              "EdTech",
-              "Built with AI"
-            ],
-            "visit": "https://learn.kaykav.academy",
-            "jump": [
-              [
-                "the-brief",
-                "The brief"
-              ],
-              [
-                "buying",
-                "Buying"
-              ],
-              [
-                "learning",
-                "Learning"
-              ],
-              [
-                "quizzes",
-                "Quizzes"
-              ],
-              [
-                "fair-by-design",
-                "Fair by design"
-              ],
-              [
-                "running-it",
-                "Running it"
-              ],
-              [
-                "two-looks",
-                "Two looks"
-              ],
-              [
-                "how-it-was-built",
-                "How it was built"
-              ]
-            ]
+            "visit": "https://learn.kaykav.academy"
           }
         }
       ]
@@ -615,7 +558,7 @@
           "content": "",
           "kk": {
             "kind": "eyebrow",
-            "text": "Chapter 01 · The brief"
+            "text": "Chapter 01"
           }
         },
         {
@@ -689,7 +632,7 @@
           "content": "",
           "kk": {
             "kind": "eyebrow",
-            "text": "Chapter 02 · Buying"
+            "text": "Chapter 02"
           }
         },
         {
@@ -763,7 +706,7 @@
           "content": "",
           "kk": {
             "kind": "eyebrow",
-            "text": "Chapter 03 · Learning"
+            "text": "Chapter 03"
           }
         },
         {
@@ -821,7 +764,7 @@
           "content": "",
           "kk": {
             "kind": "eyebrow",
-            "text": "Chapter 04 · Quizzes"
+            "text": "Chapter 04"
           }
         },
         {
@@ -859,7 +802,7 @@
           "content": "",
           "kk": {
             "kind": "eyebrow",
-            "text": "Chapter 05 · Fair by design"
+            "text": "Chapter 05"
           }
         },
         {
@@ -917,7 +860,7 @@
           "content": "",
           "kk": {
             "kind": "eyebrow",
-            "text": "Chapter 06 · Running it"
+            "text": "Chapter 06"
           }
         },
         {
@@ -967,7 +910,7 @@
           "content": "",
           "kk": {
             "kind": "eyebrow",
-            "text": "Chapter 07 · Two looks"
+            "text": "Chapter 07"
           }
         },
         {
@@ -1009,7 +952,7 @@
           "content": "",
           "kk": {
             "kind": "eyebrow",
-            "text": "Chapter 08 · How it was built"
+            "text": "Chapter 08"
           }
         },
         {
@@ -1172,65 +1115,12 @@
                 "KayKav Academy, our school for creatives"
               ],
               [
-                "Role",
-                "Product design, end to end, and build direction"
-              ],
-              [
-                "Timeline",
-                "July to October 2026, live since August"
-              ],
-              [
                 "Stack",
                 "Next.js, Supabase, Cloudflare Stream, Paystack, Tailwind"
               ],
               [
                 "Courses on it",
                 "Built, Not Prompted · Druids Alpha Masterclass · Building a Better Creative Business"
-              ],
-              [
-                "Live",
-                "learn.kaykav.academy"
-              ]
-            ]
-          }
-        },
-        {
-          "type": "kk",
-          "content": "",
-          "kk": {
-            "kind": "rail",
-            "chapters": [
-              [
-                "the-brief",
-                "The brief"
-              ],
-              [
-                "buying",
-                "Buying"
-              ],
-              [
-                "learning",
-                "Learning"
-              ],
-              [
-                "quizzes",
-                "Quizzes"
-              ],
-              [
-                "fair-by-design",
-                "Fair by design"
-              ],
-              [
-                "running-it",
-                "Running it"
-              ],
-              [
-                "two-looks",
-                "Two looks"
-              ],
-              [
-                "how-it-was-built",
-                "How it was built"
               ]
             ]
           }

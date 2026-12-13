@@ -11,8 +11,7 @@ import "./KaykavBlocks.css";
  * blue for screenshots, gold for live screens, because in KayKav's system
  * gold is the action), live screens running the platform's real components,
  * the cheat-the-player simulation, the two-looks switch, the commit chart,
- * the incident log and a course rail that only ticks a chapter off after
- * time spent on it.
+ * and the incident log.
  */
 
 export type KkImg = { src: string; w?: number; h?: number; alt: string };
@@ -33,8 +32,7 @@ export type KkBlock = {
     | "chart"
     | "numbers"
     | "log"
-    | "credits"
-    | "rail";
+    | "credits";
   text?: string;
   caption?: string;
   tone?: "navy" | "blue" | "gold-soft" | "paper";
@@ -61,8 +59,6 @@ export type KkBlock = {
   shell?: KkImg;
   /* log */
   entries?: KkEntry[];
-  /* rail */
-  chapters?: string[][];
 };
 
 const SIZES = "(min-width: 1200px) 896px, (min-width: 768px) 768px, 100vw";
@@ -81,12 +77,16 @@ function Glance({ b }: { b: KkBlock }) {
   };
   return (
     <section className="kk-glance" aria-label="At a glance">
-      <div className="kk-g-top">
-        <ul className="kk-tags" aria-label="Project type">
-          {b.tags?.map((t) => <li key={t}>{t}</li>)}
-        </ul>
-        <span>{b.meta}</span>
-      </div>
+      {(b.tags?.length || b.meta) && (
+        <div className="kk-g-top">
+          {b.tags?.length ? (
+            <ul className="kk-tags" aria-label="Project type">
+              {b.tags.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+          ) : null}
+          <span>{b.meta}</span>
+        </div>
+      )}
       <div className="kk-g-grid">
         <ol className="kk-g-arc">
           {b.arc?.map(([k, p]) => (
@@ -104,25 +104,27 @@ function Glance({ b }: { b: KkBlock }) {
           </div>
         )}
       </div>
-      <div className="kk-g-foot">
-        <dl className="kk-g-facts">
-          {b.facts?.map(([k, v]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <nav className="kk-g-jump" aria-label="Chapters">
-          <span>Jump to a chapter</span>
-          {b.jump?.map(([id, label], i) => (
-            <a key={id} href={`#${id}`} onClick={jump(id)}>
-              <b>{String(i + 1).padStart(2, "0")}</b>
-              {label}
-            </a>
-          ))}
-        </nav>
-      </div>
+      {(b.facts?.length || b.jump?.length) ? (
+        <div className="kk-g-foot">
+          <dl className="kk-g-facts">
+            {b.facts?.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <nav className="kk-g-jump" aria-label="Chapters">
+            <span>Jump to a chapter</span>
+            {b.jump?.map(([id, label], i) => (
+              <a key={id} href={`#${id}`} onClick={jump(id)}>
+                <b>{String(i + 1).padStart(2, "0")}</b>
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      ) : null}
       {b.visit && (
         <a className="kk-visit" href={b.visit} target="_blank" rel="noopener noreferrer">
           {b.visit.replace(/^https?:\/\//, "")} <span aria-hidden="true">↗</span>
@@ -614,118 +616,6 @@ function Credits({ b }: { b: KkBlock }) {
   );
 }
 
-/* ---------------- the course rail ---------------- */
-function Rail({ b }: { b: KkBlock }) {
-  const chapters = b.chapters ?? [];
-  const N = chapters.length;
-  const [prog, setProg] = useState<number[]>(() => chapters.map(() => 0));
-  const [cur, setCur] = useState(-1);
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    const els = chapters.map(([id]) => document.getElementById(id));
-    // About a third of reading speed: enough to have read the gist, not to
-    // have skimmed past.
-    const need = els.map((el) => {
-      const words = (el?.textContent?.match(/\S+/g) || []).length;
-      return Math.max(6, Math.min(14, words * 0.045));
-    });
-    const t = chapters.map(() => 0);
-    let last = performance.now();
-    let raf = 0;
-    let q = -1;
-    let c0 = -2;
-    let s0: boolean | null = null;
-    const root = document.documentElement;
-    const tick = (now: number) => {
-      raf = requestAnimationFrame(tick);
-      const dt = Math.min(0.25, (now - last) / 1000);
-      last = now;
-      if (document.hidden) return;
-      const vh = window.innerHeight;
-      const mid = vh * 0.45;
-      let c = -1;
-      for (let i = 0; i < N; i++) {
-        const r = els[i]?.getBoundingClientRect();
-        if (r && r.top <= mid && r.bottom > mid) {
-          c = i;
-          break;
-        }
-      }
-      const first = els[0]?.getBoundingClientRect();
-      const lastEl = els[N - 1]?.getBoundingClientRect();
-      const s = !!first && !!lastEl && first.top < vh * 0.5 && lastEl.bottom > vh * 0.3;
-      if (s !== s0) {
-        s0 = s;
-        setShow(s);
-        root.style.setProperty("--kk-rail", s ? "56px" : "0px");
-      }
-      if (c !== c0) {
-        c0 = c;
-        setCur(c);
-      }
-      if (c >= 0 && t[c] < need[c]) {
-        t[c] = Math.min(need[c], t[c] + dt);
-        const qq = (now / 250) | 0;
-        if (qq !== q || t[c] >= need[c]) {
-          q = qq;
-          setProg(t.map((v, i) => v / need[i]));
-        }
-      }
-    };
-    raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      root.style.removeProperty("--kk-rail");
-    };
-  }, [chapters, N]);
-
-  const done = prog.filter((p) => p >= 1).length;
-  const go = (id: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-  return (
-    <>
-      <p className="kk-done" aria-live="polite">
-        {done === N ? (
-          <>
-            You read all <b>{N} of {N}</b> chapters, and the bar ticked each one only after you spent time on it. That
-            is the same rule the platform uses for video.
-          </>
-        ) : (
-          <>
-            You&rsquo;ve read <b>{done} of {N}</b> chapters. Like the platform, this page only counts time you actually
-            spent, so scrolling past doesn&rsquo;t count.
-          </>
-        )}
-      </p>
-      <nav className={`kk-rail ${show ? "show" : ""}`} aria-label="Case study chapters">
-        <p className="kk-rail-k">
-          <span>Course progress</span>
-          <b>
-            {done} of {N} read
-          </b>
-        </p>
-        <ol>
-          {chapters.map(([id, label], i) => (
-            <li key={id} className={`${i === cur ? "is-cur" : ""} ${prog[i] >= 1 ? "done" : ""}`}>
-              <a
-                href={`#${id}`}
-                onClick={go(id)}
-                aria-label={`Chapter ${i + 1}: ${label}, ${prog[i] >= 1 ? "read" : "not read yet"}`}
-              >
-                <i style={{ "--p": Math.min(1, prog[i]).toFixed(3) } as React.CSSProperties} />
-                <span>{label}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-    </>
-  );
-}
-
 export default function KaykavBlock({ b }: { b: KkBlock }) {
   switch (b.kind) {
     case "eyebrow":
@@ -763,8 +653,6 @@ export default function KaykavBlock({ b }: { b: KkBlock }) {
       return <Log b={b} />;
     case "credits":
       return <Credits b={b} />;
-    case "rail":
-      return <Rail b={b} />;
     default:
       return <Fragment>{b.text ? <Rich text={b.text} /> : null}</Fragment>;
   }

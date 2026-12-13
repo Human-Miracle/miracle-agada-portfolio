@@ -50,7 +50,7 @@ export default function ProjectSidebar({
   }, []);
 
   return (
-    <aside className="md:sticky md:top-[max(var(--nav-offset,0px),var(--kk-rail,0px))] md:transition-[top] md:duration-300 md:h-fit px-0 pt-12 pb-0 md:py-12 min-w-40">
+    <aside className="md:sticky md:top-[var(--nav-offset,0px)] md:transition-[top] md:duration-300 md:h-fit px-0 pt-12 pb-0 md:py-12 min-w-40">
       <NavLink href="/">
         <div className="flex items-center gap-2 hover:!opacity-100 group">
           <ArrowBack />
